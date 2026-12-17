@@ -11556,6 +11556,1064 @@
           }
         ]
       }
+    },
+    "/o/{organization_id}/devices/assign": {
+      "post": {
+        "summary": "Assign devices to policies",
+        "description": "Assigns one or more devices to one or more policies. Devices keep the policies they already have. Fails if the organization allows only one policy per device. <br><b>Permission Required:</b> Assign/Unassign Device Policies.",
+        "operationId": "AssignDevicesToPolicy",
+        "tags": [
+          "devices"
+        ],
+        "requestBody": {
+          "description": "Devices and the policies to assign them to",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/device_entities.AssignRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/devices/unassign": {
+      "post": {
+        "summary": "Unassign devices from policies",
+        "description": "Unassigns one or more devices from one or more policies. Fails if an agent ID or policy ID is not found. <br><b>Permission Required:</b> Assign/Unassign Device Policies.",
+        "operationId": "UnassignDevicesFromPolicy",
+        "tags": [
+          "devices"
+        ],
+        "requestBody": {
+          "description": "Devices and the policies to remove them from",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/device_entities.AssignRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/devices/{agent_id}/managed-users": {
+      "get": {
+        "summary": "List the managed admin accounts of a Mac",
+        "description": "Lists the managed admin accounts on a Mac: local admin users whose password Addigy manages and rotates. Passwords are never returned. <br><b>Permission Required:</b> View Mac Users.",
+        "operationId": "GetDeviceManagedUsers",
+        "tags": [
+          "devices"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "description": "Agent ID of the Mac",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account_name",
+            "in": "query",
+            "required": false,
+            "description": "Return only the account with this exact short user name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/device_users_service.ManagedUserResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Rotate the password of a managed admin account",
+        "description": "Rotates the password of a LAPS managed admin account on a Mac. The response does not contain the new password. <br><b>Permission Required:</b> Rotate Managed Admin Password.",
+        "operationId": "RotateDeviceManagedUserPassword",
+        "tags": [
+          "devices"
+        ],
+        "requestBody": {
+          "description": "Managed admin account to rotate",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/device_managed_users.RequestBody"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "description": "Agent ID of the Mac",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/device_users_service.ManagedUserResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/devices/{agent_id}/managed-users/{account_name}/password": {
+      "get": {
+        "summary": "Reveals the managed admin password associated with a specific device.",
+        "description": "Reveals the managed admin password associated with a specific device. Will also rotate the password on the device in one hour.\n<b>Permission Required: </b>View Managed Admin Password.",
+        "operationId": "RevealDeviceManagedUserPassword",
+        "tags": [
+          "devices"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "description": "Agent ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account_name",
+            "in": "path",
+            "required": true,
+            "description": "Account Name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/device_users_service.ManagedUserResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/devices/{agent_id}/policy-assignments": {
+      "get": {
+        "summary": "List the policies of a device",
+        "description": "Returns the IDs of the policies that a device is assigned to. <br><b>Permission Required:</b> View Devices.",
+        "operationId": "GetDevicePolicyAssignments",
+        "tags": [
+          "devices"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "description": "Agent ID of the device",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/devices/{agent_id}/tickets": {
+      "get": {
+        "summary": "List a device's tickets",
+        "description": "Lists the tickets linked to a device in the organization's connected ticketing system. Fails if the device is not found or is disabled.",
+        "operationId": "GetDeviceTickets",
+        "tags": [
+          "tickets"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "description": "Addigy agent ID of the device",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ticketing_service.Ticket"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/devices/{agent_id}/tickets/{ticket_id}/close": {
+      "put": {
+        "summary": "Close a device's ticket",
+        "description": "Closes a device's ticket in the organization's connected ticketing system.",
+        "operationId": "CloseDeviceTicket",
+        "tags": [
+          "tickets"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "description": "Addigy agent ID of the device",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "description": "Numeric ticket ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/devices/{sn}": {
+      "delete": {
+        "summary": "Remove a device from Addigy",
+        "description": "Removes a device from Addigy by its serial number. It uninstalls the Addigy agent, unenrolls the device from MDM, and deletes its facts, policy assignments and escrowed FileVault keys. <br><b>Permission Required:</b> Delete Devices.",
+        "operationId": "DeleteDevice",
+        "tags": [
+          "devices"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sn",
+            "in": "path",
+            "required": true,
+            "description": "Full serial number of the device. A partial value removes every device whose serial number contains it, ignoring case.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/temp-admins/devices/{agent_id}/accounts/{account_name}": {
+      "post": {
+        "summary": "Schedule temporary admin rights for a Mac user",
+        "description": "Gives a user on a Mac temporary admin rights from `start_time` to `end_time`. Requires the TempAdmin feature. <br><b>Permission Required:</b> Manage Mac Users Privileges.",
+        "operationId": "ScheduleTempAdminSession",
+        "tags": [
+          "temp-admin"
+        ],
+        "requestBody": {
+          "description": "Start and end of the session and the reason",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/temp_admins.TempAdminPromotionRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "description": "Agent ID of the Mac",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account_name",
+            "in": "path",
+            "required": true,
+            "description": "Short name of the local Mac account to promote",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/temp_admins.TempAdminPromotionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Cancel a TempAdmin session for a Mac user",
+        "description": "Cancels the TempAdmin session of a user on a Mac and sends the Mac a command that removes the user's temporary admin rights. Requires the TempAdmin feature. <br><b>Permission Required:</b> Manage Mac Users Privileges.",
+        "operationId": "CancelTempAdminSession",
+        "tags": [
+          "temp-admin"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "description": "Agent ID of the Mac",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account_name",
+            "in": "path",
+            "required": true,
+            "description": "Short name of the local Mac account that has the session",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/temp_admins.TempAdminDemotionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/tickets/{ticket_id}/notes": {
+      "get": {
+        "summary": "List the notes on a ticket",
+        "description": "Lists the notes on a ticket in the organization's connected ticketing system.",
+        "operationId": "GetTicketNotes",
+        "tags": [
+          "tickets"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "description": "Numeric ticket ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include_internal",
+            "in": "query",
+            "required": true,
+            "description": "Whether to also return internal notes",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ticketing_service.TicketNote"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Add a note to a ticket",
+        "description": "Adds a note to a ticket in the organization's connected ticketing system. Returns the new note.",
+        "operationId": "AddOrganizationNoteToTicket",
+        "tags": [
+          "tickets"
+        ],
+        "requestBody": {
+          "description": "Note to add",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ticketing_service.OrganizationTicketNoteRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "description": "Numeric ticket ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ticketing_service.TicketNote"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/devices/commands/run": {
+      "post": {
+        "summary": "Run a shell command or script on devices",
+        "description": "Runs a one-off shell command or script on one or more devices. The call fails if any device is not found or is disabled. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "RunDevicesCommand",
+        "tags": [
+          "commands"
+        ],
+        "requestBody": {
+          "description": "Devices and the command to run",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/scripts_service.DevicesRunCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/scripts_service.Command"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/devices/{agent_id}/commands/{action_id}/output": {
+      "get": {
+        "summary": "Get the output of a command on a device",
+        "description": "Returns the output of a shell command or script sent to one device: standard output, standard error and exit status. Returns an error until the device reports the result.",
+        "operationId": "GetCommandOutput",
+        "tags": [
+          "commands"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "description": "Agent ID of the device",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action_id",
+            "in": "path",
+            "required": true,
+            "description": "Action ID of the command on this device",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scripts_service.CommandOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -29558,6 +30616,308 @@
                 "type": "integer"
               }
             }
+          }
+        }
+      },
+      "device_entities.AssignRequest": {
+        "type": "object",
+        "required": [
+          "agent_ids",
+          "policy_ids"
+        ],
+        "properties": {
+          "agent_ids": {
+            "description": "Agent IDs of the devices.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "policy_ids": {
+            "description": "Policy IDs.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "response_entities.ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 400
+          },
+          "error_chain": {
+            "type": "object"
+          },
+          "message": {
+            "type": "string",
+            "example": "error message"
+          }
+        }
+      },
+      "device_users_service.ManagedUserResponse": {
+        "type": "object",
+        "properties": {
+          "accountName": {
+            "type": "string"
+          },
+          "agentId": {
+            "description": "Agent ID of the Mac that has the managed account.",
+            "type": "string"
+          },
+          "createdDate": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "isRevealed": {
+            "description": "Whether the current password was revealed. Resets to false when the password is rotated.",
+            "type": "boolean"
+          },
+          "lastRevealDate": {
+            "type": "string"
+          },
+          "lastRotationDate": {
+            "type": "string"
+          },
+          "managementType": {
+            "description": "How Addigy manages the account, for example `laps`.",
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "updatedDate": {
+            "type": "string"
+          }
+        }
+      },
+      "device_managed_users.RequestBody": {
+        "type": "object",
+        "properties": {
+          "accountName": {
+            "description": "Required. Short user name of the managed admin account.",
+            "type": "string"
+          }
+        }
+      },
+      "ticketing_service.Ticket": {
+        "type": "object",
+        "properties": {
+          "attachments": {
+            "type": "array",
+            "items": {}
+          },
+          "date": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "description": "Numeric ticket ID in the ticketing system.",
+            "type": "integer"
+          },
+          "is_closed": {
+            "type": "boolean"
+          },
+          "platform": {
+            "description": "Ticketing system that stores the ticket.",
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "userid": {
+            "description": "ID of the user or device linked to the ticket, as the ticketing system reports it. Some ConnectWise tickets have `device` instead.",
+            "type": "string"
+          }
+        }
+      },
+      "temp_admins.TempAdminPromotionRequest": {
+        "type": "object",
+        "required": [
+          "end_time",
+          "start_time"
+        ],
+        "properties": {
+          "device_local_time": {
+            "description": "If true, `start_time` and `end_time` are read as clock times in the Mac's own time zone, whatever offset they carry.",
+            "type": "boolean",
+            "example": false
+          },
+          "end_time": {
+            "description": "End of the session, as an RFC 3339 timestamp. Must be in the future and 10 to 60 minutes after `start_time`.",
+            "type": "string",
+            "example": "2024-07-08T19:30:00.000Z"
+          },
+          "reason": {
+            "description": "Reason the user gets admin rights. Shown in the system event for the session.",
+            "type": "string",
+            "example": "Install Slack"
+          },
+          "start_time": {
+            "description": "Start of the session, as an RFC 3339 timestamp.",
+            "type": "string",
+            "example": "2024-07-08T19:00:00.000Z"
+          }
+        }
+      },
+      "temp_admins.TempAdminPromotionResponse": {
+        "type": "object",
+        "required": [
+          "end_time",
+          "start_time"
+        ],
+        "properties": {
+          "action_id": {
+            "description": "Action ID of the command sent to the Mac.",
+            "type": "string"
+          },
+          "device_local_time": {
+            "description": "When true, the times are clock times in the Mac's own time zone.",
+            "type": "boolean",
+            "example": false
+          },
+          "end_time": {
+            "description": "End of the session. In UTC unless `device_local_time` is true.",
+            "type": "string",
+            "example": "2024-07-08T19:30:00.000Z"
+          },
+          "reason": {
+            "description": "Reason from the request.",
+            "type": "string",
+            "example": "Install Slack"
+          },
+          "start_time": {
+            "description": "Start of the session. In UTC unless `device_local_time` is true.",
+            "type": "string",
+            "example": "2024-07-08T19:00:00.000Z"
+          }
+        }
+      },
+      "temp_admins.TempAdminDemotionResponse": {
+        "type": "object",
+        "properties": {
+          "action_id": {
+            "description": "Action ID of the command sent to the Mac.",
+            "type": "string"
+          }
+        }
+      },
+      "ticketing_service.TicketNote": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "id": {
+            "description": "Note ID in the ticketing system.",
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          },
+          "user_id": {
+            "description": "ID of the user or device that wrote the note, as the ticketing system reports it. ConnectWise notes have `device` or `None` instead.",
+            "type": "string"
+          }
+        }
+      },
+      "ticketing_service.OrganizationTicketNoteRequest": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "description": "Text of the note.",
+            "type": "string"
+          }
+        }
+      },
+      "scripts_service.Command": {
+        "type": "object",
+        "properties": {
+          "action_id": {
+            "description": "Action ID of the command on this device.",
+            "type": "string"
+          },
+          "agent_id": {
+            "description": "Agent ID of the device the command was sent to.",
+            "type": "string"
+          },
+          "command": {
+            "description": "Command or script that was sent.",
+            "type": "string"
+          },
+          "job_id": {
+            "description": "ID shared by all the commands sent in one request.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "Organization ID.",
+            "type": "string"
+          },
+          "status": {
+            "description": "Status when the command was queued. Always `pending`.",
+            "type": "string"
+          }
+        }
+      },
+      "scripts_service.DevicesRunCommandRequest": {
+        "type": "object",
+        "required": [
+          "agent_ids",
+          "command"
+        ],
+        "properties": {
+          "agent_ids": {
+            "description": "Agent IDs of the devices to run the command on. At least one is required.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "background": {
+            "description": "If true, the command is sent as a background command. Defaults to false.",
+            "type": "boolean"
+          },
+          "command": {
+            "description": "Shell command or full script text to run.",
+            "type": "string",
+            "format": "script"
+          },
+          "run_as_client": {
+            "description": "If true, the command is sent as a client command. Defaults to false.",
+            "type": "boolean"
+          }
+        }
+      },
+      "scripts_service.CommandOutput": {
+        "type": "object",
+        "properties": {
+          "exitstatus": {
+            "description": "Exit code of the command.",
+            "type": "integer"
+          },
+          "stderr": {
+            "description": "Standard error output of the command.",
+            "type": "string"
+          },
+          "stdout": {
+            "description": "Standard output of the command.",
+            "type": "string"
           }
         }
       }

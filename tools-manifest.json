@@ -5588,6 +5588,387 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "o_devices_assign",
+      "description": "Assign devices to policies. Required: organization_id, agent_ids, policy_ids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/devices/assign",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Agent IDs of the devices",
+          "required": true
+        },
+        {
+          "name": "policy_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Policy IDs",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_unassign",
+      "description": "Unassign devices from policies. Required: organization_id, agent_ids, policy_ids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/devices/unassign",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Agent IDs of the devices",
+          "required": true
+        },
+        {
+          "name": "policy_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Policy IDs",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_managed-users",
+      "description": "List the managed admin accounts of a Mac. Required: organization_id, agent_id. Optional: account_name.",
+      "method": "GET",
+      "path": "/o/{organization_id}/devices/{agent_id}/managed-users",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        },
+        {
+          "name": "account_name",
+          "type": "string",
+          "location": "query",
+          "description": "Return only the account with this exact short user name"
+        }
+      ]
+    },
+    {
+      "name": "o_devices_rotate-managed-user-password",
+      "description": "Rotate the password of a managed admin account. Required: organization_id, agent_id, accountName.",
+      "method": "PATCH",
+      "path": "/o/{organization_id}/devices/{agent_id}/managed-users",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        },
+        {
+          "name": "accountName",
+          "type": "string",
+          "location": "body",
+          "description": "Short user name of the managed admin account",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_reveal-managed-user-password",
+      "description": "Reveals the managed admin password associated with a specific device. Required: organization_id, agent_id, account_name.",
+      "method": "GET",
+      "path": "/o/{organization_id}/devices/{agent_id}/managed-users/{account_name}/password",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        },
+        {
+          "name": "account_name",
+          "type": "string",
+          "location": "path",
+          "description": "Account name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_policy-assignments",
+      "description": "List the policies of a device. Required: organization_id, agent_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/devices/{agent_id}/policy-assignments",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_tickets",
+      "description": "List a device's tickets. Required: organization_id, agent_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/devices/{agent_id}/tickets",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_close-ticket",
+      "description": "Close a device's ticket. Required: organization_id, agent_id, ticket_id.",
+      "method": "PUT",
+      "path": "/o/{organization_id}/devices/{agent_id}/tickets/{ticket_id}/close",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        },
+        {
+          "name": "ticket_id",
+          "type": "string",
+          "location": "path",
+          "description": "Ticket id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_delete",
+      "description": "Remove a device from Addigy. Required: organization_id, sn. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/devices/{sn}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "sn",
+          "type": "string",
+          "location": "path",
+          "description": "Sn",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_temp-admins_schedule",
+      "description": "Schedule temporary admin rights for a Mac user. Required: organization_id, agent_id, account_name, end_time, start_time. Optional: device_local_time, reason.",
+      "method": "POST",
+      "path": "/o/{organization_id}/temp-admins/devices/{agent_id}/accounts/{account_name}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        },
+        {
+          "name": "account_name",
+          "type": "string",
+          "location": "path",
+          "description": "Account name",
+          "required": true
+        },
+        {
+          "name": "device_local_time",
+          "type": "boolean",
+          "location": "body",
+          "description": "If true, `start_time` and `end_time` are read as clock times in the Mac's own time zone, whatever..."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "location": "body",
+          "description": "End of the session, as an RFC 3339 timestamp",
+          "required": true
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "location": "body",
+          "description": "Reason the user gets admin rights"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the session, as an RFC 3339 timestamp",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_temp-admins_cancel",
+      "description": "Cancel a TempAdmin session for a Mac user. Required: organization_id, agent_id, account_name. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/temp-admins/devices/{agent_id}/accounts/{account_name}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        },
+        {
+          "name": "account_name",
+          "type": "string",
+          "location": "path",
+          "description": "Account name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_tickets_notes",
+      "description": "List the notes on a ticket. Required: organization_id, ticket_id, include_internal.",
+      "method": "GET",
+      "path": "/o/{organization_id}/tickets/{ticket_id}/notes",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "ticket_id",
+          "type": "string",
+          "location": "path",
+          "description": "Ticket id",
+          "required": true
+        },
+        {
+          "name": "include_internal",
+          "type": "boolean",
+          "location": "query",
+          "description": "Whether to also return internal notes",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_tickets_add-note",
+      "description": "Add a note to a ticket. Required: organization_id, ticket_id, message.",
+      "method": "POST",
+      "path": "/o/{organization_id}/tickets/{ticket_id}/notes",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "ticket_id",
+          "type": "string",
+          "location": "path",
+          "description": "Ticket id",
+          "required": true
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "location": "body",
+          "description": "Text of the note",
+          "required": true
+        }
+      ]
     }
   ]
 }
