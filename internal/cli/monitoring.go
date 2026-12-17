@@ -20,5 +20,6 @@ func newMonitoringCmd(flags *rootFlags) *cobra.Command {
 	cmd.AddCommand(newMonitoringDeletePolicyCmd(flags))
 	cmd.AddCommand(newMonitoringListCmd(flags))
 	cmd.AddCommand(newMonitoringUpdateCmd(flags))
+	cmd.AddCommand(newMonitoringAlertsQueryCmd(flags))
 	return cmd
 }

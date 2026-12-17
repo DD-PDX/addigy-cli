@@ -5588,6 +5588,121 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "o_monitoring_alerts_acknowledge",
+      "description": "Acknowledge received alerts (they stay open). Requires Update Alert Status permission. Required: organization_id, alert_ids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/monitoring/alerts/acknowledge",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization ID",
+          "required": true
+        },
+        {
+          "name": "alert_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Received alert ids to act on; none may already be resolved",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_monitoring_alerts_mute",
+      "description": "Acknowledge received alerts and mute them for days_to_mute days. Requires Update Alert Status permission. Required: organization_id, alert_ids, days_to_mute.",
+      "method": "POST",
+      "path": "/o/{organization_id}/monitoring/alerts/mute",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization ID",
+          "required": true
+        },
+        {
+          "name": "alert_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Received alert ids to act on; none may already be resolved",
+          "required": true
+        },
+        {
+          "name": "days_to_mute",
+          "type": "integer",
+          "location": "body",
+          "description": "Days to mute; must be > 0",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_monitoring_alerts_resolve",
+      "description": "Resolve received alerts and close any linked Addigy ticket. Requires Update Alert Status permission. Required: organization_id, alert_ids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/monitoring/alerts/resolve",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization ID",
+          "required": true
+        },
+        {
+          "name": "alert_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Received alert ids to act on; none may already be resolved",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "monitoring_alerts-query",
+      "description": "Find received alerts by name, device, status or date. Required: page, per_page, sort_field, sort_direction (the API rejects requests without sorting). Optional: query.",
+      "method": "POST",
+      "path": "/oa/monitoring/alerts/query",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Items per page, 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters: agent_ids, category, start_date, end_date, ids, name_contains (regex), remediation_status, statuses (Unattended/Acknowledged/Resolved/Open)"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by",
+          "required": true
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "asc or desc",
+          "required": true
+        }
+      ]
     }
   ]
 }

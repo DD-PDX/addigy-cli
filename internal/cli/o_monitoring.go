@@ -16,5 +16,6 @@ func newOMonitoringCmd(flags *rootFlags) *cobra.Command {
 	cmd.AddCommand(newOMonitoringCreateOCmd(flags))
 	cmd.AddCommand(newOMonitoringDeleteCmd(flags))
 	cmd.AddCommand(newOMonitoringUpdateCmd(flags))
+	cmd.AddCommand(newOMonitoringAlertsCmd(flags))
 	return cmd
 }

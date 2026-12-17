@@ -11556,6 +11556,185 @@
           }
         ]
       }
+    },
+    "/o/{organization_id}/monitoring/alerts/{action}": {
+      "post": {
+        "summary": "Acknowledge, mute or resolve received alerts",
+        "description": "Acknowledges, mutes or resolves alerts that devices raised. `mute` also acknowledges the alerts and mutes them for `days_to_mute` days. `resolve` also closes any linked ticket. Permission Required: Update Alert Status.",
+        "operationId": "PerformReceivedAlertAction",
+        "tags": [
+          "monitoring"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "in": "path",
+            "required": true,
+            "description": "Action to take on the alerts",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "acknowledge",
+                "mute",
+                "resolve"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "alert_ids"
+                ],
+                "properties": {
+                  "alert_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "IDs of the received alerts to act on. None of them can already be resolved.",
+                    "minItems": 1
+                  },
+                  "days_to_mute": {
+                    "type": "integer",
+                    "description": "Days to mute. Required for mute, must be > 0.",
+                    "example": 7
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/oa/monitoring/alerts/query": {
+      "post": {
+        "summary": "Find received alerts by device, status or date",
+        "description": "Lists the alerts that devices raised from monitoring items, filtered by device, alert ID, status, category, remediation status, name or date range. Note: the live API rejects requests without both sort_field and sort_direction, although Addigy's spec marks them optional.",
+        "operationId": "GetReceivedAlertsByFilter",
+        "tags": [
+          "monitoring"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "page",
+                  "per_page",
+                  "sort_field",
+                  "sort_direction"
+                ],
+                "properties": {
+                  "page": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "per_page": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "sort_field": {
+                    "type": "string"
+                  },
+                  "sort_direction": {
+                    "type": "string",
+                    "enum": [
+                      "asc",
+                      "desc"
+                    ]
+                  },
+                  "query": {
+                    "type": "object",
+                    "properties": {
+                      "agent_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "category": {
+                        "type": "string"
+                      },
+                      "name_contains": {
+                        "type": "string",
+                        "description": "Case-insensitive regex"
+                      },
+                      "remediation_status": {
+                        "type": "string",
+                        "enum": [
+                          "Pending",
+                          "Done",
+                          "Failed"
+                        ]
+                      },
+                      "statuses": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Unattended, Acknowledged, Resolved; Open = Unattended + Acknowledged"
+                      },
+                      "start_date": {
+                        "type": "string",
+                        "example": "2026-12-01"
+                      },
+                      "end_date": {
+                        "type": "string",
+                        "example": "2026-12-31"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
     }
   },
   "components": {
