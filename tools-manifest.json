@@ -7823,6 +7823,572 @@
           "description": "UDIDs of the devices to return"
         }
       ]
+    },
+    {
+      "name": "mdm_device_erase",
+      "description": "Erases an MDM device. Required: device_uuid. Optional: disallow_proximity_setup, obliteration_behavior, pin, preserve_data_plan. Destructive.",
+      "method": "POST",
+      "path": "/mdm/commands/erase-device",
+      "params": [
+        {
+          "name": "device_uuid",
+          "type": "string",
+          "location": "body",
+          "description": "device_uuid",
+          "required": true
+        },
+        {
+          "name": "disallow_proximity_setup",
+          "type": "boolean",
+          "location": "body",
+          "description": "disallow_proximity_setup"
+        },
+        {
+          "name": "obliteration_behavior",
+          "type": "string",
+          "location": "body",
+          "description": "obliteration_behavior"
+        },
+        {
+          "name": "pin",
+          "type": "string",
+          "location": "body",
+          "description": "pin"
+        },
+        {
+          "name": "preserve_data_plan",
+          "type": "boolean",
+          "location": "body",
+          "description": "preserve_data_plan"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_lock",
+      "description": "Lock a device. Required: agent_id. Optional: message, phone_number, pin. Destructive.",
+      "method": "POST",
+      "path": "/mdm/commands/device/lock",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "location": "body",
+          "description": "Text shown on the lock screen"
+        },
+        {
+          "name": "phone_number",
+          "type": "string",
+          "location": "body",
+          "description": "Phone number shown on the lock screen"
+        },
+        {
+          "name": "pin",
+          "type": "string",
+          "location": "body",
+          "description": "Six-digit PIN, digits only"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_shutdown",
+      "description": "Shutdown MDM device. Required: agent_id. Destructive.",
+      "method": "POST",
+      "path": "/mdm/commands/device/shutdown",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_lost-mode-enable",
+      "description": "Turn on Lost Mode on an iPhone or iPad. Required: agent_id. Optional: footnote, message, phone_number.",
+      "method": "POST",
+      "path": "/mdm/commands/device/lost-mode/enable",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "footnote",
+          "type": "string",
+          "location": "body",
+          "description": "Footnote shown on the screen of the lost device"
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "location": "body",
+          "description": "Text shown on the screen of the lost device"
+        },
+        {
+          "name": "phone_number",
+          "type": "string",
+          "location": "body",
+          "description": "Phone number shown on the screen of the lost device"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_lost-mode-disable",
+      "description": "Turn off Lost Mode on an iPhone or iPad. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/lost-mode/disable",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_lost-mode-play-sound",
+      "description": "Play the Lost Mode sound on a device. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/lost-mode/play-sound",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_location",
+      "description": "Get the last known location of a device. Optional: agent_id, device_uuid.",
+      "method": "GET",
+      "path": "/mdm/commands/device/lost-mode/location",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "query",
+          "description": "Addigy agent ID of the device"
+        },
+        {
+          "name": "device_uuid",
+          "type": "string",
+          "location": "query",
+          "description": "UDID of the device"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_request-location",
+      "description": "Ask a device to report its location. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/lost-mode/location",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_clear-passcode",
+      "description": "Clear the passcode of an iPhone or iPad. Optional: agent_id, device_uuid. Destructive.",
+      "method": "DELETE",
+      "path": "/mdm/commands/device-passcode",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "query",
+          "description": "Addigy agent ID of the device"
+        },
+        {
+          "name": "device_uuid",
+          "type": "string",
+          "location": "query",
+          "description": "UDID of the device"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_clear-restrictions-password",
+      "description": "Clear the restrictions passcode of an iPhone or iPad. Optional: agent_id, device_uuid. Destructive.",
+      "method": "DELETE",
+      "path": "/mdm/commands/device/restrictions/password",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "query",
+          "description": "Addigy agent ID of the device"
+        },
+        {
+          "name": "device_uuid",
+          "type": "string",
+          "location": "query",
+          "description": "UDID of the device"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_rotate-filevault-key",
+      "description": "Rotate the FileVault recovery key of a Mac. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/filevault/key/rotate",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_unlock-user",
+      "description": "Unlock a user account on a Mac. Required: agent_id, username.",
+      "method": "POST",
+      "path": "/mdm/commands/device-user/unlock",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "location": "body",
+          "description": "Short name of the local user account to unlock",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_remote-desktop-enable",
+      "description": "Turn on Remote Desktop on a Mac. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/remote-desktop/enable",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_remote-desktop-disable",
+      "description": "Turn off Remote Desktop on a Mac. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/remote-desktop/disable",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_airplay-start",
+      "description": "Start AirPlay screen mirroring. Required: agent_id, scan_time. Optional: destination_device_id, destination_name, password.",
+      "method": "POST",
+      "path": "/mdm/commands/device/airplay/request",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "destination_device_id",
+          "type": "string",
+          "location": "body",
+          "description": "Device ID of the AirPlay destination"
+        },
+        {
+          "name": "destination_name",
+          "type": "string",
+          "location": "body",
+          "description": "Name of the AirPlay destination to mirror to"
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "location": "body",
+          "description": "Password of the AirPlay destination, if one is required"
+        },
+        {
+          "name": "scan_time",
+          "type": "integer",
+          "location": "body",
+          "description": "Seconds the device scans for the destination, from 10 to 300",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_airplay-stop",
+      "description": "Stop AirPlay screen mirroring. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/airplay/stop",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_refresh-users",
+      "description": "Refresh the user list of a Mac or Shared iPad. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/user/list",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_app-analytics",
+      "description": "Turn app analytics sharing on or off. Required: agent_id, app_analytics.",
+      "method": "POST",
+      "path": "/mdm/settings/app_analytics",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "app_analytics",
+          "type": "boolean",
+          "location": "body",
+          "description": "True turns app analytics on",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_bluetooth",
+      "description": "Turn Bluetooth on or off. Required: agent_id, bluetooth.",
+      "method": "POST",
+      "path": "/mdm/settings/bluetooth",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "bluetooth",
+          "type": "boolean",
+          "location": "body",
+          "description": "True turns Bluetooth on",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_data-roaming",
+      "description": "Turn data roaming on or off. Required: agent_id, data_roaming.",
+      "method": "POST",
+      "path": "/mdm/settings/data_roaming",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "data_roaming",
+          "type": "boolean",
+          "location": "body",
+          "description": "True turns data roaming on",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_diagnostic-submission",
+      "description": "Turn diagnostic submission on or off. Required: agent_id, diagnostic_submission.",
+      "method": "POST",
+      "path": "/mdm/settings/diagnostic_submission",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "diagnostic_submission",
+          "type": "boolean",
+          "location": "body",
+          "description": "True turns diagnostic submission on",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_personal-hotspot",
+      "description": "Turn Personal Hotspot on or off. Required: agent_id, personal-hotspot.",
+      "method": "POST",
+      "path": "/mdm/settings/personal_hotspot",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "personal-hotspot",
+          "type": "boolean",
+          "location": "body",
+          "description": "True turns Personal Hotspot on",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_voice-roaming",
+      "description": "Turn voice roaming on or off. Required: agent_id, voice-roaming.",
+      "method": "POST",
+      "path": "/mdm/settings/voice_roaming",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "voice-roaming",
+          "type": "boolean",
+          "location": "body",
+          "description": "True turns voice roaming on",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_device-name",
+      "description": "Rename a device. Required: agent_id, device_name. Optional: host_name.",
+      "method": "POST",
+      "path": "/mdm/settings/device/name",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "device_name",
+          "type": "string",
+          "location": "body",
+          "description": "New name of the device",
+          "required": true
+        },
+        {
+          "name": "host_name",
+          "type": "string",
+          "location": "body",
+          "description": "New host name of the device"
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_wallpaper",
+      "description": "Set the wallpaper of a device. Required: agent_id, image, where.",
+      "method": "POST",
+      "path": "/mdm/settings/wallpaper",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "location": "body",
+          "description": "Wallpaper image, Base64-encoded",
+          "required": true
+        },
+        {
+          "name": "where",
+          "type": "integer",
+          "location": "body",
+          "description": "Where to show the image: `1` for the Lock Screen, `2` for the Home Screen, `3` for both",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_profiles_update-payloads",
+      "description": "Update an MDM configuration profile. Required: body.",
+      "method": "PUT",
+      "path": "/mdm/configurations/profiles/payloads",
+      "params": [
+        {
+          "name": "body",
+          "type": "object",
+          "location": "body",
+          "description": "Free-form JSON request body",
+          "required": true
+        }
+      ]
     }
   ]
 }

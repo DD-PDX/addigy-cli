@@ -16009,6 +16009,1687 @@
           }
         ]
       }
+    },
+    "/mdm/commands/erase-device": {
+      "post": {
+        "summary": "Erases an MDM device",
+        "description": "This command erases the specified MDM device.<br>\n<b>Permission Required: </b>Execute Commands.<br>\n<b>Information: </b>The MDM Erase Device command works on macOS, iOS, iPadOS, and tvOS. This command does not require supervision.<br>\n<b>General Requirements: </b>The Device UUID is required for all os's<br>\n<b>macOS Requirements: </b><br>\nPin - The six-character PIN for Find My. This value is available in macOS 10.8 and later. <b>This is a required field for devices that don't support EACS (computers without Apple M1 chip or the Apple T2 Security Chip)</b><br>\nObliterationBehavior - This key defines the fallback behavior for erasing a device. In macOS 12 and later, this command uses Erase All Content and Settings (EACS) on Mac computers with the Apple M1 chip or the Apple T2 Security Chip. On those devices, if EACS can\u2019t run, the device can use obliteration (macOS 11.x behavior). This key has no effect on machines prior to the T2 chip. Upon receiving this command, the device performs preflight checks to determine if the device is in a state that allows EACS.<br>\nThe following values for obliteration_behavior define the device\u2019s fallback behavior:<br>\nDoNotObliterate - If EACS preflight fails, the device responds to the server with an Error status and doesn\u2019t attempt to erase itself. If EACS preflight succeeds but EACS fails, then the device doesn\u2019t attempt to erase itself.<br>\nObliterateWithWarning - If EACS preflight fails, the device responds with an Acknowledged status and then attempts to erase itself. If EACS preflight succeeds but EACS fails, then the device attempts to erase itself.<br>\nAlways - The system doesn\u2019t attempt EACS. T2 and later devices always obliterate.<br>\nDefault - If EACS preflight fails, the device responds to the server with an Error status and then attempts to erase itself. If EACS preflight succeeds but EACS fails, then the device attempts to erase itself.<br>\n<b>iOS and iPadOS Requirements: </b><br>\nDisallowProximitySetup - If true, disable Proximity Setup on the next reboot and skip the pane in Setup Assistant. This value is available in iOS 11 and later. Prior to iOS 14, don\u2019t use this option with any other option.<br>\nPreserveDataPlan - If true, preserve the data plan on an iPhone or iPad with eSIM functionality, if one exists. This value is available in iOS 11 and later.<br>",
+        "operationId": "EraseDevice",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Erase Device Request",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.EraseDeviceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Command": {
+                          "$ref": "#/components/schemas/mdm_service_devices.EraseDeviceCommandExample"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/lock": {
+      "post": {
+        "summary": "Lock a device",
+        "description": "Locks a Mac, iPhone or iPad by sending the MDM DeviceLock command. For an iPhone or iPad, send at least one of `pin`, `message` or `phone_number`, even as an empty string. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "LockDevice",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Device and lock screen options",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service.DeviceLockCommandRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Command": {
+                          "$ref": "#/components/schemas/mdm_commands.LockDeviceCommandExample"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/shutdown": {
+      "post": {
+        "summary": "Shutdown MDM device",
+        "description": "Sends a command to Shut Down the specified MDM device.\nPlease provide the device agent ID (agent_id) or the device UUID (device_uuid).\n<br><b>Permission Required: </b>Execute Commands.",
+        "operationId": "ShutdownDevice",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Shutdown Device Request. Exactly one of device_uuid or agent_id must be provided.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.MdmCommandRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/lost-mode/enable": {
+      "post": {
+        "summary": "Turn on Lost Mode on an iPhone or iPad",
+        "description": "Turns on Lost Mode on an iPhone or iPad by sending the MDM EnableLostMode command. Requires iOS or iPadOS 9.3 or later. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "EnableLostMode",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Device and the text to show on its screen",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.EnableLostModeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Command": {
+                          "$ref": "#/components/schemas/mdm_commands.EnableLostModeCommandExample"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/lost-mode/disable": {
+      "post": {
+        "summary": "Turn off Lost Mode on an iPhone or iPad",
+        "description": "Turns off Lost Mode on an iPhone or iPad by sending the MDM DisableLostMode command. Requires iOS or iPadOS 9.3 or later. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "DisableLostMode",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Device to take out of Lost Mode",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.LostModeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Command": {
+                          "$ref": "#/components/schemas/mdm_commands.DisableLostModeCommandExample"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/lost-mode/play-sound": {
+      "post": {
+        "summary": "Play the Lost Mode sound on a device",
+        "description": "Plays the Lost Mode sound on an iPhone or iPad by sending the MDM PlayLostModeSound command. Requires iOS or iPadOS 10.3 or later. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "PlaySoundLostMode",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Device to play the sound on",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.LostModeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/lost-mode/location": {
+      "get": {
+        "summary": "Get the last known location of a device",
+        "description": "Returns the last location that an iPhone or iPad reported in response to the MDM DeviceLocation command, with the Lost Mode dates and screen text. Does not send a command to the device. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "GetLastDeviceLocation",
+        "tags": [
+          "mdm commands"
+        ],
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "query",
+            "required": false,
+            "description": "Addigy agent ID of the device. Required if `device_uuid` is not set.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device_uuid",
+            "in": "query",
+            "required": false,
+            "description": "UDID of the device. Required if `agent_id` is not set.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.LostMode"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Ask a device to report its location",
+        "description": "Asks an iPhone or iPad to report its location by sending the MDM DeviceLocation command. The response does not include the location. Requires iOS or iPadOS 9.3 or later. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "RequestDeviceLocation",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Device to locate",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.LostModeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Command": {
+                          "$ref": "#/components/schemas/mdm_commands.DisableLostModeCommandExample"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device-passcode": {
+      "delete": {
+        "summary": "Clear the passcode of an iPhone or iPad",
+        "description": "Clears the lock screen passcode of an iPhone or iPad by sending the MDM ClearPasscode command. Fails if Addigy has no unlock token for the device. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "ClearDevicePasscode",
+        "tags": [
+          "mdm commands"
+        ],
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "query",
+            "required": false,
+            "description": "Addigy agent ID of the device. Required if `device_uuid` is not set.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device_uuid",
+            "in": "query",
+            "required": false,
+            "description": "UDID of the device. Required if `agent_id` is not set.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Command": {
+                          "$ref": "#/components/schemas/mdm_commands.ClearPasscodeCommandExample"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/restrictions/password": {
+      "delete": {
+        "summary": "Clear the restrictions passcode of an iPhone or iPad",
+        "description": "Clears the restrictions passcode of an iPhone or iPad by sending the MDM ClearRestrictionsPassword command. Requires iOS or iPadOS 8.0 or later. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "ClearRestrictionsPassword",
+        "tags": [
+          "mdm commands"
+        ],
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "query",
+            "required": false,
+            "description": "Addigy agent ID of the device. Required if `device_uuid` is not set.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "device_uuid",
+            "in": "query",
+            "required": false,
+            "description": "UDID of the device. Required if `agent_id` is not set.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Command": {
+                          "$ref": "#/components/schemas/mdm_commands.DisableLostModeCommandExample"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/filevault/key/rotate": {
+      "post": {
+        "summary": "Rotate the FileVault recovery key of a Mac",
+        "description": "Rotates the personal FileVault recovery key of a Mac by sending the MDM RotateFileVaultKey command. Fails if Addigy has no FileVault recovery key for the Mac. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "RotateFileVaultKey",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Device whose FileVault key to rotate",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.MdmCommandRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Command": {
+                          "$ref": "#/components/schemas/mdm_commands.RotateFileVaultKeyCommandExample"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device-user/unlock": {
+      "post": {
+        "summary": "Unlock a user account on a Mac",
+        "description": "Unlocks a locked local user account on a Mac by sending the MDM UnlockUserAccount command. Requires macOS 10.13 or later. The user must be in the device's stored user list. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "UnlockUserAccount",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Device and the user account to unlock",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.UnlockUserAccountRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/remote-desktop/enable": {
+      "post": {
+        "summary": "Turn on Remote Desktop on a Mac",
+        "description": "Turns on Remote Desktop on a Mac by sending the MDM EnableRemoteDesktop command. Requires macOS 10.14.4 or later. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "EnableRemoteDesktop",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Device to turn on Remote Desktop for",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.MdmCommandRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/remote-desktop/disable": {
+      "post": {
+        "summary": "Turn off Remote Desktop on a Mac",
+        "description": "Turns off Remote Desktop on a Mac by sending the MDM DisableRemoteDesktop command. Requires macOS 10.14.4 or later. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "DisableRemoteDesktop",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Device to turn off Remote Desktop for",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.MdmCommandRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/airplay/request": {
+      "post": {
+        "summary": "Start AirPlay screen mirroring",
+        "description": "Asks a Mac, iPhone or iPad to mirror its screen to an AirPlay destination by sending the MDM RequestMirroring command. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "RequestAirplayMirroring",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Device and AirPlay destination",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.AirplayMirroringCommandRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Command": {
+                          "$ref": "#/components/schemas/mdm_service_devices.RequestAirplayMirroringExample"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/airplay/stop": {
+      "post": {
+        "summary": "Stop AirPlay screen mirroring",
+        "description": "Stops AirPlay screen mirroring on a Mac, iPhone or iPad by sending the MDM StopMirroring command. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "StopAirplayMirroring",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Device to stop mirroring on",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.MdmCommandRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/commands/device/user/list": {
+      "post": {
+        "summary": "Refresh the user list of a Mac or Shared iPad",
+        "description": "Asks a Mac or Shared iPad to report its user accounts by sending the MDM UserList command. The response does not include the users. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "RequestDeviceUsersList",
+        "tags": [
+          "mdm commands"
+        ],
+        "requestBody": {
+          "description": "Device to ask for its user list",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.MdmCommandRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/settings/app_analytics": {
+      "post": {
+        "summary": "Turn app analytics sharing on or off",
+        "description": "Turns app analytics sharing on or off on a device by sending an MDM Settings command. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "SetAppAnalytics",
+        "tags": [
+          "mdm settings"
+        ],
+        "requestBody": {
+          "description": "Device and app analytics state",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.AppAnalyticsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/settings/bluetooth": {
+      "post": {
+        "summary": "Turn Bluetooth on or off",
+        "description": "Turns Bluetooth on or off on a device by sending an MDM Settings command. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "SetBluetooth",
+        "tags": [
+          "mdm settings"
+        ],
+        "requestBody": {
+          "description": "Device and Bluetooth state",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.BluetoothDeviceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/settings/data_roaming": {
+      "post": {
+        "summary": "Turn data roaming on or off",
+        "description": "Turns data roaming on or off on a device by sending an MDM Settings command. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "SetDataRoaming",
+        "tags": [
+          "mdm settings"
+        ],
+        "requestBody": {
+          "description": "Device and data roaming state",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.DataRoamingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/settings/diagnostic_submission": {
+      "post": {
+        "summary": "Turn diagnostic submission on or off",
+        "description": "Turns diagnostic submission on or off on a device by sending an MDM Settings command. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "SetDiagnosticSubmission",
+        "tags": [
+          "mdm settings"
+        ],
+        "requestBody": {
+          "description": "Device and diagnostic submission state",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.DiagnosticSubmissionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/settings/personal_hotspot": {
+      "post": {
+        "summary": "Turn Personal Hotspot on or off",
+        "description": "Turns Personal Hotspot on or off on a device by sending an MDM Settings command. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "SetPersonalHotspot",
+        "tags": [
+          "mdm settings"
+        ],
+        "requestBody": {
+          "description": "Device and Personal Hotspot state",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.PersonalHotspotRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/settings/voice_roaming": {
+      "post": {
+        "summary": "Turn voice roaming on or off",
+        "description": "Turns voice roaming on or off on a device by sending an MDM Settings command. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "SetVoiceRoaming",
+        "tags": [
+          "mdm settings"
+        ],
+        "requestBody": {
+          "description": "Device and voice roaming state",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.VoiceRoamingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/settings/device/name": {
+      "post": {
+        "summary": "Rename a device",
+        "description": "Renames a device by sending an MDM Settings command. The command is queued for the device. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "SetDeviceName",
+        "tags": [
+          "mdm settings"
+        ],
+        "requestBody": {
+          "description": "Device and its new name",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.DeviceNameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/settings/wallpaper": {
+      "post": {
+        "summary": "Set the wallpaper of a device",
+        "description": "Sets the wallpaper of a device by sending an MDM Settings command. <br><b>Permission Required:</b> Execute Commands.",
+        "operationId": "SetWallpaper",
+        "tags": [
+          "mdm settings"
+        ],
+        "requestBody": {
+          "description": "Device, image and where to show it",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/mdm_service_devices.WallpaperRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mdm_service_devices.MDMCommandPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid input or missing device identifier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/mdm/configurations/profiles/payloads": {
+      "put": {
+        "summary": "Update an MDM configuration profile",
+        "description": "Updates an MDM configuration profile by replacing its payloads. Send the complete payload, not only the changed keys. A payload with a stored `payload_uuid` must keep its `payload_identifier`, `payload_type` and `addigy_payload_type`. For a custom profile, change `decoded_profile_content`, the profile XML. <br><b>Permission Required:</b> Edit Device Settings.",
+        "operationId": "UpdateMdmProfilePayloads",
+        "tags": [
+          "mdm configuration profiles"
+        ],
+        "requestBody": {
+          "description": "Complete payloads of the profile",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/mdm_configurations.Profile"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "payloads": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/mdm_configurations.MDMProfiles"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/mdm_configurations.Profile"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "payloads": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/mdm_configurations.MDMProfiles"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -34014,6 +35695,22 @@
           }
         }
       },
+      "response_entities.ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 400
+          },
+          "error_chain": {
+            "type": "object"
+          },
+          "message": {
+            "type": "string",
+            "example": "error message"
+          }
+        }
+      },
       "device_entities.AssignRequest": {
         "type": "object",
         "required": [
@@ -34036,22 +35733,6 @@
             "items": {
               "type": "string"
             }
-          }
-        }
-      },
-      "response_entities.ErrorResponse": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "example": 400
-          },
-          "error_chain": {
-            "type": "object"
-          },
-          "message": {
-            "type": "string",
-            "example": "error message"
           }
         }
       },
@@ -34138,6 +35819,35 @@
           }
         }
       },
+      "temp_admins.TempAdminPromotionRequest": {
+        "type": "object",
+        "required": [
+          "end_time",
+          "start_time"
+        ],
+        "properties": {
+          "device_local_time": {
+            "description": "If true, `start_time` and `end_time` are read as clock times in the Mac's own time zone, whatever offset they carry.",
+            "type": "boolean",
+            "example": false
+          },
+          "end_time": {
+            "description": "End of the session, as an RFC 3339 timestamp. Must be in the future and 10 to 60 minutes after `start_time`.",
+            "type": "string",
+            "example": "2024-07-08T19:30:00.000Z"
+          },
+          "reason": {
+            "description": "Reason the user gets admin rights. Shown in the system event for the session.",
+            "type": "string",
+            "example": "Install Slack"
+          },
+          "start_time": {
+            "description": "Start of the session, as an RFC 3339 timestamp.",
+            "type": "string",
+            "example": "2024-07-08T19:00:00.000Z"
+          }
+        }
+      },
       "temp_admins.TempAdminPromotionResponse": {
         "type": "object",
         "required": [
@@ -34166,35 +35876,6 @@
           },
           "start_time": {
             "description": "Start of the session. In UTC unless `device_local_time` is true.",
-            "type": "string",
-            "example": "2024-07-08T19:00:00.000Z"
-          }
-        }
-      },
-      "temp_admins.TempAdminPromotionRequest": {
-        "type": "object",
-        "required": [
-          "end_time",
-          "start_time"
-        ],
-        "properties": {
-          "device_local_time": {
-            "description": "If true, `start_time` and `end_time` are read as clock times in the Mac's own time zone, whatever offset they carry.",
-            "type": "boolean",
-            "example": false
-          },
-          "end_time": {
-            "description": "End of the session, as an RFC 3339 timestamp. Must be in the future and 10 to 60 minutes after `start_time`.",
-            "type": "string",
-            "example": "2024-07-08T19:30:00.000Z"
-          },
-          "reason": {
-            "description": "Reason the user gets admin rights. Shown in the system event for the session.",
-            "type": "string",
-            "example": "Install Slack"
-          },
-          "start_time": {
-            "description": "Start of the session, as an RFC 3339 timestamp.",
             "type": "string",
             "example": "2024-07-08T19:00:00.000Z"
           }
@@ -34240,35 +35921,6 @@
           }
         }
       },
-      "scripts_service.Command": {
-        "type": "object",
-        "properties": {
-          "action_id": {
-            "description": "Action ID of the command on this device.",
-            "type": "string"
-          },
-          "agent_id": {
-            "description": "Agent ID of the device the command was sent to.",
-            "type": "string"
-          },
-          "command": {
-            "description": "Command or script that was sent.",
-            "type": "string"
-          },
-          "job_id": {
-            "description": "ID shared by all the commands sent in one request.",
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "Organization ID.",
-            "type": "string"
-          },
-          "status": {
-            "description": "Status when the command was queued. Always `pending`.",
-            "type": "string"
-          }
-        }
-      },
       "scripts_service.DevicesRunCommandRequest": {
         "type": "object",
         "required": [
@@ -34296,6 +35948,35 @@
           "run_as_client": {
             "description": "If true, the command is sent as a client command. Defaults to false.",
             "type": "boolean"
+          }
+        }
+      },
+      "scripts_service.Command": {
+        "type": "object",
+        "properties": {
+          "action_id": {
+            "description": "Action ID of the command on this device.",
+            "type": "string"
+          },
+          "agent_id": {
+            "description": "Agent ID of the device the command was sent to.",
+            "type": "string"
+          },
+          "command": {
+            "description": "Command or script that was sent.",
+            "type": "string"
+          },
+          "job_id": {
+            "description": "ID shared by all the commands sent in one request.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "Organization ID.",
+            "type": "string"
+          },
+          "status": {
+            "description": "Status when the command was queued. Always `pending`.",
+            "type": "string"
           }
         }
       },
@@ -34481,59 +36162,6 @@
           }
         }
       },
-      "policy_service.PbaConfiguration": {
-        "type": "object",
-        "properties": {
-          "assist_onboarding": {
-            "description": "True when the app is part of Assist onboarding.",
-            "type": "boolean"
-          },
-          "auto_update": {
-            "description": "True when the configuration moves to new versions of the app. False pins the version.",
-            "type": "boolean"
-          },
-          "enforcement_days": {
-            "description": "Number of days users can defer the install after the version is set.",
-            "type": "integer"
-          },
-          "id": {
-            "description": "Prebuilt App configuration ID.",
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "ID of the organization that owns the configuration.",
-            "type": "string"
-          },
-          "policy_id": {
-            "description": "ID of the policy that has the app.",
-            "type": "string"
-          },
-          "prebuilt_app_id": {
-            "description": "Prebuilt App ID.",
-            "type": "string"
-          },
-          "prebuilt_app_version_id": {
-            "description": "ID of the Prebuilt App version that the configuration uses.",
-            "type": "string"
-          },
-          "provider": {
-            "description": "Kind of configuration, such as `prebuilt-app` for a policy install or `prebuilt-app-self-service` for a Self Service app.",
-            "type": "string"
-          },
-          "run_removal_script": {
-            "description": "True when the app's removal script runs on devices when the app is removed from the policy.",
-            "type": "boolean"
-          },
-          "update_only": {
-            "description": "True when devices update the app only where it is already installed. Applies only when the app version has an `app_path`.",
-            "type": "boolean"
-          },
-          "version_set_date": {
-            "description": "Unix time, in seconds, when the current version was set.",
-            "type": "integer"
-          }
-        }
-      },
       "policy_prebuilt_app_configurations.CreateConfigurationRequest": {
         "type": "object",
         "required": [
@@ -34585,6 +36213,59 @@
             "description": "When true, devices only update the app where it is already installed. Must be false for Self Service.",
             "type": "boolean",
             "default": false
+          }
+        }
+      },
+      "policy_service.PbaConfiguration": {
+        "type": "object",
+        "properties": {
+          "assist_onboarding": {
+            "description": "True when the app is part of Assist onboarding.",
+            "type": "boolean"
+          },
+          "auto_update": {
+            "description": "True when the configuration moves to new versions of the app. False pins the version.",
+            "type": "boolean"
+          },
+          "enforcement_days": {
+            "description": "Number of days users can defer the install after the version is set.",
+            "type": "integer"
+          },
+          "id": {
+            "description": "Prebuilt App configuration ID.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the organization that owns the configuration.",
+            "type": "string"
+          },
+          "policy_id": {
+            "description": "ID of the policy that has the app.",
+            "type": "string"
+          },
+          "prebuilt_app_id": {
+            "description": "Prebuilt App ID.",
+            "type": "string"
+          },
+          "prebuilt_app_version_id": {
+            "description": "ID of the Prebuilt App version that the configuration uses.",
+            "type": "string"
+          },
+          "provider": {
+            "description": "Kind of configuration, such as `prebuilt-app` for a policy install or `prebuilt-app-self-service` for a Self Service app.",
+            "type": "string"
+          },
+          "run_removal_script": {
+            "description": "True when the app's removal script runs on devices when the app is removed from the policy.",
+            "type": "boolean"
+          },
+          "update_only": {
+            "description": "True when devices update the app only where it is already installed. Applies only when the app version has an `app_path`.",
+            "type": "boolean"
+          },
+          "version_set_date": {
+            "description": "Unix time, in seconds, when the current version was set.",
+            "type": "integer"
           }
         }
       },
@@ -34771,120 +36452,156 @@
           }
         }
       },
-      "smart_software.CreateSmartSoftwareRequest": {
+      "instructions_service.CustomSoftware": {
         "type": "object",
-        "required": [
-          "base_identifier",
-          "version"
-        ],
         "properties": {
           "archived": {
-            "description": "When true, the item is archived.",
-            "type": "boolean",
-            "example": false
+            "type": "boolean"
           },
           "base_identifier": {
-            "description": "Name shared by all versions. The item name `<base_identifier> (<version>)` must be unique in the organization (case-insensitive).",
-            "type": "string",
-            "example": "zoom.us"
+            "type": "string"
           },
           "category": {
-            "description": "Category of the item. Defaults to `General`.",
-            "type": "string",
-            "example": "Productivity"
+            "type": "string"
           },
           "condition": {
-            "description": "Bash script that decides, with `run_on_success`, whether the installation script runs. If neither this nor `predefined_conditions` is set, the installation script runs once per device.",
-            "type": "string",
-            "example": "ls /Applications/zoom.us.app"
+            "type": "string"
           },
           "description": {
-            "description": "Description of the software.",
-            "type": "string",
-            "example": "Zoom is a video conferencing software"
+            "type": "string"
           },
           "downloads": {
-            "description": "Files the device downloads before the installation script runs.",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/smart_software.Download"
+              "$ref": "#/components/schemas/instructions_service.Download"
             }
           },
+          "fact_identifier": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "install": {
+            "type": "boolean"
+          },
           "installation_script": {
-            "description": "Bash script that installs the software. It runs in the item's folder under `/Library/Addigy/ansible/packages/`, which holds the downloads.",
-            "type": "string",
-            "example": "/bin/installer -pkg /path/to/zoom.pkg -target /"
+            "type": "string"
+          },
+          "instruction_id": {
+            "description": "Smart Software ID of this version. Each version has its own ID.",
+            "type": "string"
+          },
+          "is_onboarding_config": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the organization that owns the item.",
+            "type": "string"
+          },
+          "os_type": {
+            "type": "string"
+          },
+          "policy_restricted": {
+            "type": "boolean"
           },
           "predefined_conditions": {
-            "description": "Built-in checks added to the start of the condition script.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
-              }
-            ]
+            "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
+          },
+          "price_per_device": {
+            "type": "number"
           },
           "priority": {
-            "description": "Priority of the item. Defaults to 0.",
-            "type": "number",
-            "example": 10
+            "type": "number"
           },
           "profiles": {
-            "description": "Privacy, service management and system extension profiles deployed with the software.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/instructions_service.Profile"
             }
           },
+          "provider": {
+            "type": "string"
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "public_software_instruction_id": {
+            "description": "For public software, ID of the original public software item. Self Service assignments use this ID.",
+            "type": "string"
+          },
           "remove_script": {
-            "description": "Bash script that uninstalls the software.",
-            "type": "string",
-            "example": "rm -rf /Applications/zoom.us.app"
+            "type": "string"
           },
           "run_on_success": {
-            "description": "True runs the installation script when the condition passes. False runs it when the condition fails.",
-            "type": "boolean",
-            "example": true
+            "type": "boolean"
+          },
+          "set_group_name": {
+            "type": "boolean"
           },
           "software_icon": {
-            "description": "Icon of the item. Omit to use the default Smart Software icon.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.SoftwareIconRequest"
-              }
-            ]
+            "$ref": "#/components/schemas/instructions_service.Download"
           },
           "status_on_skipped": {
-            "description": "Status reported when the item is skipped: `finished` or `failed`. Defaults to `finished`.",
-            "type": "string",
-            "enum": [
-              "finished",
-              "failed"
-            ],
-            "example": "finished"
+            "type": "string"
           },
-          "version": {
-            "description": "Version number of two or more dot-separated numbers, such as `1.0`.",
-            "type": "string",
-            "example": "1.0"
-          }
+          "tcc_version": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "user_email": {
+            "type": "string"
+          },
+          "version": {}
         }
       },
-      "instructions_service.SoftwareIconRequest": {
+      "instructions_service.Download": {
         "type": "object",
         "properties": {
+          "content_type": {
+            "type": "string",
+            "example": "application/octet-stream"
+          },
+          "created": {
+            "type": "string",
+            "example": "2021-01-01T00:00:00Z"
+          },
+          "file_path": {
+            "type": "string",
+            "example": "https://example.com/path/to/zoom.pkg"
+          },
+          "filename": {
+            "type": "string",
+            "example": "zoom.pkg"
+          },
           "id": {
             "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
             "type": "string",
-            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
+            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3"
+          },
+          "md5_hash": {
+            "type": "string",
+            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e"
           },
           "provider": {
-            "description": "Source of the icon. `cloud-storage` for a file in the organization's files, or `web` for a URL. Required when `id` is set.",
             "type": "string",
-            "enum": [
-              "cloud-storage",
-              "web"
-            ],
-            "example": "cloud-storage"
+            "example": "web"
+          },
+          "size": {
+            "type": "integer",
+            "example": 1337
+          },
+          "user_email": {
+            "type": "string",
+            "example": "email@addigy.com"
           }
         }
       },
@@ -35145,6 +36862,48 @@
           }
         }
       },
+      "instructions_service.OsVersionCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "operator": {
+            "description": "Operator that compares the device's macOS version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
+            "type": "string",
+            "enum": [
+              "eq",
+              "lt",
+              "gt",
+              "lte",
+              "gte"
+            ],
+            "example": "gte"
+          },
+          "version": {
+            "description": "macOS version of two or more dot-separated numbers, such as `13.0`. Required when `enabled` is true.",
+            "type": "string",
+            "example": "10.15.7"
+          }
+        }
+      },
+      "instructions_service.ProcessNotRunningCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "process_name": {
+            "description": "Regular expression for a process name. The install is skipped while a running process name matches it. Required when `enabled` is true.",
+            "type": "string",
+            "example": "zoom.us"
+          }
+        }
+      },
       "instructions_service.ProfileExistsCondition": {
         "type": "object",
         "properties": {
@@ -35157,6 +36916,21 @@
             "description": "Identifier of the configuration profile, as a regular expression matched against the installed profiles. Required when `enabled` is true.",
             "type": "string",
             "example": "com.addigy.example.profile"
+          }
+        }
+      },
+      "instructions_service.FileExistenceCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "path": {
+            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
+            "type": "string",
+            "example": "/Applications/zoom.us.app.file"
           }
         }
       },
@@ -35197,48 +36971,6 @@
           }
         }
       },
-      "instructions_service.OsVersionCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "operator": {
-            "description": "Operator that compares the device's macOS version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
-            "type": "string",
-            "enum": [
-              "eq",
-              "lt",
-              "gt",
-              "lte",
-              "gte"
-            ],
-            "example": "gte"
-          },
-          "version": {
-            "description": "macOS version of two or more dot-separated numbers, such as `13.0`. Required when `enabled` is true.",
-            "type": "string",
-            "example": "10.15.7"
-          }
-        }
-      },
-      "instructions_service.FileExistenceCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "path": {
-            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
-            "type": "string",
-            "example": "/Applications/zoom.us.app.file"
-          }
-        }
-      },
       "instructions_service.RequiredArchitectureCondition": {
         "type": "object",
         "properties": {
@@ -35254,18 +36986,120 @@
           }
         }
       },
-      "instructions_service.ProcessNotRunningCondition": {
+      "smart_software.CreateSmartSoftwareRequest": {
         "type": "object",
+        "required": [
+          "base_identifier",
+          "version"
+        ],
         "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
+          "archived": {
+            "description": "When true, the item is archived.",
+            "type": "boolean",
+            "example": false
+          },
+          "base_identifier": {
+            "description": "Name shared by all versions. The item name `<base_identifier> (<version>)` must be unique in the organization (case-insensitive).",
+            "type": "string",
+            "example": "zoom.us"
+          },
+          "category": {
+            "description": "Category of the item. Defaults to `General`.",
+            "type": "string",
+            "example": "Productivity"
+          },
+          "condition": {
+            "description": "Bash script that decides, with `run_on_success`, whether the installation script runs. If neither this nor `predefined_conditions` is set, the installation script runs once per device.",
+            "type": "string",
+            "example": "ls /Applications/zoom.us.app"
+          },
+          "description": {
+            "description": "Description of the software.",
+            "type": "string",
+            "example": "Zoom is a video conferencing software"
+          },
+          "downloads": {
+            "description": "Files the device downloads before the installation script runs.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/smart_software.Download"
+            }
+          },
+          "installation_script": {
+            "description": "Bash script that installs the software. It runs in the item's folder under `/Library/Addigy/ansible/packages/`, which holds the downloads.",
+            "type": "string",
+            "example": "/bin/installer -pkg /path/to/zoom.pkg -target /"
+          },
+          "predefined_conditions": {
+            "description": "Built-in checks added to the start of the condition script.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
+              }
+            ]
+          },
+          "priority": {
+            "description": "Priority of the item. Defaults to 0.",
+            "type": "number",
+            "example": 10
+          },
+          "profiles": {
+            "description": "Privacy, service management and system extension profiles deployed with the software.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.Profile"
+            }
+          },
+          "remove_script": {
+            "description": "Bash script that uninstalls the software.",
+            "type": "string",
+            "example": "rm -rf /Applications/zoom.us.app"
+          },
+          "run_on_success": {
+            "description": "True runs the installation script when the condition passes. False runs it when the condition fails.",
             "type": "boolean",
             "example": true
           },
-          "process_name": {
-            "description": "Regular expression for a process name. The install is skipped while a running process name matches it. Required when `enabled` is true.",
+          "software_icon": {
+            "description": "Icon of the item. Omit to use the default Smart Software icon.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.SoftwareIconRequest"
+              }
+            ]
+          },
+          "status_on_skipped": {
+            "description": "Status reported when the item is skipped: `finished` or `failed`. Defaults to `finished`.",
             "type": "string",
-            "example": "zoom.us"
+            "enum": [
+              "finished",
+              "failed"
+            ],
+            "example": "finished"
+          },
+          "version": {
+            "description": "Version number of two or more dot-separated numbers, such as `1.0`.",
+            "type": "string",
+            "example": "1.0"
+          }
+        }
+      },
+      "instructions_service.SoftwareIconRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
+            "type": "string",
+            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
+          },
+          "provider": {
+            "description": "Source of the icon. `cloud-storage` for a file in the organization's files, or `web` for a URL. Required when `id` is set.",
+            "type": "string",
+            "enum": [
+              "cloud-storage",
+              "web"
+            ],
+            "example": "cloud-storage"
           }
         }
       },
@@ -35276,159 +37110,6 @@
             "description": "ID of a file in the organization's files.",
             "type": "string",
             "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
-          }
-        }
-      },
-      "instructions_service.CustomSoftware": {
-        "type": "object",
-        "properties": {
-          "archived": {
-            "type": "boolean"
-          },
-          "base_identifier": {
-            "type": "string"
-          },
-          "category": {
-            "type": "string"
-          },
-          "condition": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "downloads": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/instructions_service.Download"
-            }
-          },
-          "fact_identifier": {
-            "type": "string"
-          },
-          "identifier": {
-            "type": "string"
-          },
-          "install": {
-            "type": "boolean"
-          },
-          "installation_script": {
-            "type": "string"
-          },
-          "instruction_id": {
-            "description": "Smart Software ID of this version. Each version has its own ID.",
-            "type": "string"
-          },
-          "is_onboarding_config": {
-            "type": "boolean"
-          },
-          "label": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "ID of the organization that owns the item.",
-            "type": "string"
-          },
-          "os_type": {
-            "type": "string"
-          },
-          "policy_restricted": {
-            "type": "boolean"
-          },
-          "predefined_conditions": {
-            "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
-          },
-          "price_per_device": {
-            "type": "number"
-          },
-          "priority": {
-            "type": "number"
-          },
-          "profiles": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/instructions_service.Profile"
-            }
-          },
-          "provider": {
-            "type": "string"
-          },
-          "public": {
-            "type": "boolean"
-          },
-          "public_software_instruction_id": {
-            "description": "For public software, ID of the original public software item. Self Service assignments use this ID.",
-            "type": "string"
-          },
-          "remove_script": {
-            "type": "string"
-          },
-          "run_on_success": {
-            "type": "boolean"
-          },
-          "set_group_name": {
-            "type": "boolean"
-          },
-          "software_icon": {
-            "$ref": "#/components/schemas/instructions_service.Download"
-          },
-          "status_on_skipped": {
-            "type": "string"
-          },
-          "tcc_version": {
-            "type": "integer"
-          },
-          "type": {
-            "type": "string"
-          },
-          "user_email": {
-            "type": "string"
-          },
-          "version": {}
-        }
-      },
-      "instructions_service.Download": {
-        "type": "object",
-        "properties": {
-          "content_type": {
-            "type": "string",
-            "example": "application/octet-stream"
-          },
-          "created": {
-            "type": "string",
-            "example": "2021-01-01T00:00:00Z"
-          },
-          "file_path": {
-            "type": "string",
-            "example": "https://example.com/path/to/zoom.pkg"
-          },
-          "filename": {
-            "type": "string",
-            "example": "zoom.pkg"
-          },
-          "id": {
-            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
-            "type": "string",
-            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3"
-          },
-          "md5_hash": {
-            "type": "string",
-            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e"
-          },
-          "provider": {
-            "type": "string",
-            "example": "web"
-          },
-          "size": {
-            "type": "integer",
-            "example": 1337
-          },
-          "user_email": {
-            "type": "string",
-            "example": "email@addigy.com"
           }
         }
       },
@@ -35565,6 +37246,20 @@
           }
         }
       },
+      "response_entities.PaginatedResponse-instructions_service_CustomSoftware": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.CustomSoftware"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
       "smart_software.SmartSoftwareQueryRequest": {
         "type": "object",
         "required": [
@@ -35652,20 +37347,6 @@
             "description": "Partial name to match. Ignored when shorter than 3 characters.",
             "type": "string",
             "example": "Smart"
-          }
-        }
-      },
-      "response_entities.PaginatedResponse-instructions_service_CustomSoftware": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/instructions_service.CustomSoftware"
-            }
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/response_entities.Metadata"
           }
         }
       },
@@ -35757,74 +37438,6 @@
             "description": "Script text, trimmed of leading and trailing whitespace.",
             "type": "string",
             "format": "script"
-          }
-        }
-      },
-      "community.CommunityScriptsQueryRequest": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "description": "Required. Page to return, starting at 1.",
-            "type": "integer",
-            "minimum": 1,
-            "example": 1
-          },
-          "per_page": {
-            "description": "Required. Number of items per page, from 1 to 100.",
-            "type": "integer",
-            "maximum": 100,
-            "minimum": 1,
-            "example": 10
-          },
-          "query": {
-            "description": "Search text and filters. Empty returns every community script that is not disabled.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/community.ScriptsFilter"
-              }
-            ]
-          },
-          "sort_direction": {
-            "description": "Required. Sort direction. One of `asc` or `desc`.",
-            "type": "string",
-            "enum": [
-              "asc",
-              "desc"
-            ]
-          },
-          "sort_fields": {
-            "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`. The last field sets the order.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "community.ScriptsFilter": {
-        "type": "object",
-        "properties": {
-          "ids": {
-            "description": "Return only these community script IDs.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "script_id_author": {
-            "description": "ID of a community script. Its author is added to `submitter_emails`.",
-            "type": "string"
-          },
-          "search_text": {
-            "description": "Words for a full-text search.",
-            "type": "string"
-          },
-          "submitter_emails": {
-            "description": "Return only scripts shared by these email addresses.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           }
         }
       },
@@ -35936,6 +37549,74 @@
           },
           "user_name": {
             "type": "string"
+          }
+        }
+      },
+      "community.CommunityScriptsQueryRequest": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Search text and filters. Empty returns every community script that is not disabled.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/community.ScriptsFilter"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Required. Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_fields": {
+            "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`. The last field sets the order.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "community.ScriptsFilter": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "description": "Return only these community script IDs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "script_id_author": {
+            "description": "ID of a community script. Its author is added to `submitter_emails`.",
+            "type": "string"
+          },
+          "search_text": {
+            "description": "Words for a full-text search.",
+            "type": "string"
+          },
+          "submitter_emails": {
+            "description": "Return only scripts shared by these email addresses.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -36056,7 +37737,7 @@
           }
         }
       },
-      "community_service.DarwinAmd64": {
+      "community_service.LinuxArm": {
         "type": "object",
         "properties": {
           "is_supported": {
@@ -36076,7 +37757,7 @@
           }
         }
       },
-      "community_service.LinuxArm": {
+      "community_service.DarwinAmd64": {
         "type": "object",
         "properties": {
           "is_supported": {
@@ -36193,72 +37874,6 @@
           }
         }
       },
-      "end_users.PaginatedEndUsersRequestQuery": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "description": "Required. Page to return, starting at 1.",
-            "type": "integer",
-            "minimum": 1,
-            "example": 1
-          },
-          "per_page": {
-            "description": "Required. Number of items per page, from 1 to 100.",
-            "type": "integer",
-            "maximum": 100,
-            "minimum": 1,
-            "example": 10
-          },
-          "query": {
-            "description": "Filters for the end users to return.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/end_users.EndUsersFilter"
-              }
-            ]
-          },
-          "sort_direction": {
-            "description": "Sort direction. One of `asc` or `desc`.",
-            "type": "string",
-            "enum": [
-              "asc",
-              "desc"
-            ]
-          },
-          "sort_field": {
-            "description": "Field to sort by, for example `display_name`. Leave empty for no sort order.",
-            "type": "string",
-            "example": "display_name"
-          }
-        }
-      },
-      "end_users.EndUsersFilter": {
-        "type": "object",
-        "properties": {
-          "active": {
-            "description": "If true, returns only active end users. If false, returns only inactive ones.",
-            "type": "boolean"
-          },
-          "group_ids": {
-            "description": "Return only end users in these end user groups, by group ID.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "search": {
-            "description": "Text to find in the display name, user name or email. The match ignores case.",
-            "type": "string"
-          },
-          "tenant_ids": {
-            "description": "Return only end users synced by these SCIM integrations, by external ID.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
       "end_users.EndUsersQueryResponse": {
         "type": "object",
         "properties": {
@@ -36367,7 +37982,20 @@
           }
         }
       },
-      "device_users_service.UserEmail": {
+      "device_users_service.UserTenant": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "description": "External ID of the SCIM integration that synced this record.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the Addigy organization that the record belongs to.",
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserPhoneNumber": {
         "type": "object",
         "properties": {
           "display": {
@@ -36384,7 +38012,7 @@
           }
         }
       },
-      "device_users_service.UserIm": {
+      "device_users_service.UserEmail": {
         "type": "object",
         "properties": {
           "display": {
@@ -36421,11 +38049,14 @@
           }
         }
       },
-      "device_users_service.UserGroup": {
+      "device_users_service.UserEntitlement": {
         "type": "object",
         "properties": {
           "display": {
             "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
           },
           "type": {
             "type": "string"
@@ -36436,6 +38067,23 @@
         }
       },
       "device_users_service.UserRole": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserIm": {
         "type": "object",
         "properties": {
           "display": {
@@ -36466,14 +38114,34 @@
           }
         }
       },
-      "device_users_service.UserPhoneNumber": {
+      "device_users_service.UserName": {
+        "type": "object",
+        "properties": {
+          "family_name": {
+            "type": "string"
+          },
+          "formatted": {
+            "type": "string"
+          },
+          "given_name": {
+            "type": "string"
+          },
+          "honorific_prefix": {
+            "type": "string"
+          },
+          "honorific_suffix": {
+            "type": "string"
+          },
+          "middle_name": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserGroup": {
         "type": "object",
         "properties": {
           "display": {
             "type": "string"
-          },
-          "primary": {
-            "type": "boolean"
           },
           "type": {
             "type": "string"
@@ -36517,56 +38185,69 @@
           }
         }
       },
-      "device_users_service.UserTenant": {
+      "end_users.PaginatedEndUsersRequestQuery": {
         "type": "object",
         "properties": {
-          "connection_id": {
-            "description": "External ID of the SCIM integration that synced this record.",
-            "type": "string"
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
           },
-          "organization_id": {
-            "description": "ID of the Addigy organization that the record belongs to.",
-            "type": "string"
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Filters for the end users to return.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/end_users.EndUsersFilter"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_field": {
+            "description": "Field to sort by, for example `display_name`. Leave empty for no sort order.",
+            "type": "string",
+            "example": "display_name"
           }
         }
       },
-      "device_users_service.UserName": {
+      "end_users.EndUsersFilter": {
         "type": "object",
         "properties": {
-          "family_name": {
-            "type": "string"
-          },
-          "formatted": {
-            "type": "string"
-          },
-          "given_name": {
-            "type": "string"
-          },
-          "honorific_prefix": {
-            "type": "string"
-          },
-          "honorific_suffix": {
-            "type": "string"
-          },
-          "middle_name": {
-            "type": "string"
-          }
-        }
-      },
-      "device_users_service.UserEntitlement": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string"
-          },
-          "primary": {
+          "active": {
+            "description": "If true, returns only active end users. If false, returns only inactive ones.",
             "type": "boolean"
           },
-          "type": {
+          "group_ids": {
+            "description": "Return only end users in these end user groups, by group ID.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "description": "Text to find in the display name, user name or email. The match ignores case.",
             "type": "string"
           },
-          "value": {
-            "type": "string"
+          "tenant_ids": {
+            "description": "Return only end users synced by these SCIM integrations, by external ID.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -36684,6 +38365,40 @@
           }
         }
       },
+      "end_users.EndUserDevicesQueryResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.EndUserDevice"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "device_users_service.EndUserDevice": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Agent ID of the device assigned to the end user.",
+            "type": "string"
+          },
+          "end_user_id": {
+            "description": "ID of the end user that the device is assigned to.",
+            "type": "string"
+          },
+          "last_updated": {
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the organization that the assignment belongs to.",
+            "type": "string"
+          }
+        }
+      },
       "end_users.PaginatedEndUserDevicesRequestQuery": {
         "type": "object",
         "properties": {
@@ -36742,37 +38457,51 @@
           }
         }
       },
-      "end_users.EndUserDevicesQueryResponse": {
+      "end_users.PaginatedEndUsersImportMetadataQuery": {
         "type": "object",
         "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/device_users_service.EndUserDevice"
-            }
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
           },
-          "metadata": {
-            "$ref": "#/components/schemas/response_entities.Metadata"
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Filters for the imports to return.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/end_users.EndUsersImportMetadataQuery"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Sort direction: `desc` for descending, any other value for ascending.",
+            "type": "string",
+            "example": "asc"
+          },
+          "sort_field": {
+            "description": "Field to sort by, such as `filename`, `requested_timestamp`, `processed_timestamp` or `status`. Leave empty for no sort order.",
+            "type": "string",
+            "example": "name"
           }
         }
       },
-      "device_users_service.EndUserDevice": {
+      "end_users.EndUsersImportMetadataQuery": {
         "type": "object",
         "properties": {
-          "agent_id": {
-            "description": "Agent ID of the device assigned to the end user.",
-            "type": "string"
-          },
-          "end_user_id": {
-            "description": "ID of the end user that the device is assigned to.",
-            "type": "string"
-          },
-          "last_updated": {
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "ID of the organization that the assignment belongs to.",
-            "type": "string"
+          "file_ids": {
+            "description": "Return only these imports, by `file_id`. Omit to return every import. An empty list returns no imports.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -36834,54 +38563,6 @@
           },
           "row_number": {
             "type": "integer"
-          }
-        }
-      },
-      "end_users.PaginatedEndUsersImportMetadataQuery": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "description": "Required. Page to return, starting at 1.",
-            "type": "integer",
-            "minimum": 1,
-            "example": 1
-          },
-          "per_page": {
-            "description": "Required. Number of items per page, from 1 to 100.",
-            "type": "integer",
-            "maximum": 100,
-            "minimum": 1,
-            "example": 10
-          },
-          "query": {
-            "description": "Filters for the imports to return.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/end_users.EndUsersImportMetadataQuery"
-              }
-            ]
-          },
-          "sort_direction": {
-            "description": "Sort direction: `desc` for descending, any other value for ascending.",
-            "type": "string",
-            "example": "asc"
-          },
-          "sort_field": {
-            "description": "Field to sort by, such as `filename`, `requested_timestamp`, `processed_timestamp` or `status`. Leave empty for no sort order.",
-            "type": "string",
-            "example": "name"
-          }
-        }
-      },
-      "end_users.EndUsersImportMetadataQuery": {
-        "type": "object",
-        "properties": {
-          "file_ids": {
-            "description": "Return only these imports, by `file_id`. Omit to return every import. An empty list returns no imports.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           }
         }
       },
@@ -37393,26 +39074,6 @@
           }
         }
       },
-      "ddm_updates.PendingUpdatesRequest": {
-        "type": "object",
-        "required": [
-          "device_uuids"
-        ],
-        "properties": {
-          "device_uuids": {
-            "description": "UDIDs of the devices to check. From 1 to 100 values, none empty.",
-            "type": "array",
-            "maxItems": 100,
-            "minItems": 1,
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "7DA2F7D1-4C0B-5E5A-9C55-2F3B8E1A0C11"
-            ]
-          }
-        }
-      },
       "dm_checkin_service.PendingUpdate": {
         "type": "object",
         "properties": {
@@ -37433,6 +39094,67 @@
           },
           "target_local_date_time": {
             "type": "string"
+          }
+        }
+      },
+      "ddm_updates.PendingUpdatesRequest": {
+        "type": "object",
+        "required": [
+          "device_uuids"
+        ],
+        "properties": {
+          "device_uuids": {
+            "description": "UDIDs of the devices to check. From 1 to 100 values, none empty.",
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "7DA2F7D1-4C0B-5E5A-9C55-2F3B8E1A0C11"
+            ]
+          }
+        }
+      },
+      "dm_checkin_service.DeviceStatusesRequest": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "description": "Cursor for the next page, from the `X-Next-After` header of the previous response.",
+            "type": "string"
+          },
+          "includeUserChannel": {
+            "description": "Whether to also return user-channel entries, which have a `user_id`. Defaults to `false`.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Maximum number of status reports per page, 1 to 2000. Defaults to `500`.",
+            "type": "integer",
+            "maximum": 2000,
+            "minimum": 1,
+            "example": 500
+          },
+          "policyIds": {
+            "description": "Policy IDs whose devices to return. Used only when `udids` is empty.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "statuses": {
+            "description": "Status sections to include, such as `device` or `softwareUpdate`.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "udids": {
+            "description": "UDIDs of the devices to return. Takes precedence over `policyIds`.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -37489,41 +39211,170 @@
           }
         }
       },
-      "dm_checkin_service.Mdm": {
+      "dm_checkin_service.PasscodeStatusItem": {
         "type": "object",
         "properties": {
-          "app": {
+          "is-compliant": {
+            "type": "boolean"
+          },
+          "is-present": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dm_checkin_service.SoftwareUpdateStatusItem": {
+        "type": "object",
+        "properties": {
+          "beta-enrollment": {
+            "type": "string"
+          },
+          "failure-reason": {
+            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdateFailureReason"
+          },
+          "install-reason": {
+            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdateInstallReason"
+          },
+          "install-state": {
+            "type": "string"
+          },
+          "pending-version": {
+            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdatePendingVersion"
+          }
+        }
+      },
+      "dm_checkin_service.SoftwareUpdateInstallReason": {
+        "type": "object",
+        "properties": {
+          "declaration-id": {
+            "description": "Identifier of the declaration that caused the software update.",
+            "type": "string"
+          },
+          "reason": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/dm_checkin_service.MdmApp"
+              "type": "string"
             }
           }
         }
       },
-      "dm_checkin_service.MdmApp": {
+      "dm_checkin_service.SoftwareUpdatePendingVersion": {
         "type": "object",
         "properties": {
-          "external-version-id": {
-            "description": "External version ID of the app, as the device reports it.",
+          "build-version": {
+            "type": "string"
+          },
+          "os-version": {
+            "type": "string"
+          },
+          "softwareupdate.target-local-date-time": {
+            "type": "string"
+          },
+          "target-local-date-time": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.SoftwareUpdateFailureReason": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.StatusItemError": {
+        "type": "object",
+        "properties": {
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.StatusErrorReason"
+            }
+          },
+          "statusItem": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.StatusErrorReason": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "dm_checkin_service.Services": {
+        "type": "object",
+        "properties": {
+          "background-task": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.BackgroundTask"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.BackgroundTask": {
+        "type": "object",
+        "properties": {
+          "code-signature": {
             "type": "string"
           },
           "identifier": {
             "type": "string"
           },
-          "name": {
+          "launchd": {
+            "$ref": "#/components/schemas/dm_checkin_service.Launchd"
+          },
+          "path": {
             "type": "string"
           },
           "removed": {
             "type": "boolean"
           },
-          "short-version": {
-            "type": "string"
-          },
           "state": {
             "type": "string"
           },
-          "version": {
+          "type": {
             "type": "string"
+          },
+          "uid": {
+            "description": "Numeric user ID of the background task, as the device reports it.",
+            "type": "integer"
+          }
+        }
+      },
+      "dm_checkin_service.Launchd": {
+        "type": "object",
+        "properties": {
+          "checksum": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "program": {
+            "type": "string"
+          },
+          "program-arguments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -37563,145 +39414,6 @@
             "type": "string"
           },
           "version": {
-            "type": "string"
-          }
-        }
-      },
-      "dm_checkin_service.StatusErrorReason": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "details": {
-            "type": "object",
-            "additionalProperties": true
-          }
-        }
-      },
-      "dm_checkin_service.StatusItemError": {
-        "type": "object",
-        "properties": {
-          "reasons": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/dm_checkin_service.StatusErrorReason"
-            }
-          },
-          "statusItem": {
-            "type": "string"
-          }
-        }
-      },
-      "dm_checkin_service.Device": {
-        "type": "object",
-        "properties": {
-          "identifier": {
-            "$ref": "#/components/schemas/dm_checkin_service.Identifier"
-          },
-          "model": {
-            "$ref": "#/components/schemas/dm_checkin_service.Model"
-          },
-          "operating-system": {
-            "$ref": "#/components/schemas/dm_checkin_service.OperatingSystem"
-          },
-          "power": {
-            "$ref": "#/components/schemas/dm_checkin_service.Power"
-          }
-        }
-      },
-      "dm_checkin_service.Model": {
-        "type": "object",
-        "properties": {
-          "family": {
-            "type": "string"
-          },
-          "identifier": {
-            "type": "string"
-          },
-          "marketing-name": {
-            "type": "string"
-          },
-          "number": {
-            "type": "string"
-          }
-        }
-      },
-      "dm_checkin_service.OperatingSystem": {
-        "type": "object",
-        "properties": {
-          "build-version": {
-            "type": "string"
-          },
-          "family": {
-            "type": "string"
-          },
-          "version": {
-            "type": "string"
-          }
-        }
-      },
-      "dm_checkin_service.Power": {
-        "type": "object",
-        "properties": {
-          "battery-health": {
-            "type": "string"
-          }
-        }
-      },
-      "dm_checkin_service.Identifier": {
-        "type": "object",
-        "properties": {
-          "serial-number": {
-            "type": "string"
-          },
-          "udid": {
-            "description": "UDID of the device, as the device reports it.",
-            "type": "string"
-          }
-        }
-      },
-      "dm_checkin_service.Security": {
-        "type": "object",
-        "properties": {
-          "certificate": {
-            "$ref": "#/components/schemas/dm_checkin_service.Certificate"
-          }
-        }
-      },
-      "dm_checkin_service.Certificate": {
-        "type": "object",
-        "properties": {
-          "list": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/dm_checkin_service.SecurityCertificateList"
-            }
-          }
-        }
-      },
-      "dm_checkin_service.SecurityCertificateList": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "string"
-          },
-          "declaration-identifier": {
-            "type": "string"
-          },
-          "identifier": {
-            "type": "string"
-          },
-          "is-identity": {
-            "type": "boolean"
-          },
-          "removed": {
-            "type": "boolean"
-          },
-          "subject-summary": {
             "type": "string"
           }
         }
@@ -37867,184 +39579,661 @@
           }
         }
       },
-      "dm_checkin_service.PasscodeStatusItem": {
+      "dm_checkin_service.Mdm": {
         "type": "object",
         "properties": {
-          "is-compliant": {
-            "type": "boolean"
-          },
-          "is-present": {
-            "type": "boolean"
-          }
-        }
-      },
-      "dm_checkin_service.SoftwareUpdateStatusItem": {
-        "type": "object",
-        "properties": {
-          "beta-enrollment": {
-            "type": "string"
-          },
-          "failure-reason": {
-            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdateFailureReason"
-          },
-          "install-reason": {
-            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdateInstallReason"
-          },
-          "install-state": {
-            "type": "string"
-          },
-          "pending-version": {
-            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdatePendingVersion"
-          }
-        }
-      },
-      "dm_checkin_service.SoftwareUpdateFailureReason": {
-        "type": "object",
-        "properties": {
-          "count": {
-            "type": "integer"
-          },
-          "reason": {
-            "type": "string"
-          },
-          "timestamp": {
-            "type": "string"
-          }
-        }
-      },
-      "dm_checkin_service.SoftwareUpdateInstallReason": {
-        "type": "object",
-        "properties": {
-          "declaration-id": {
-            "description": "Identifier of the declaration that caused the software update.",
-            "type": "string"
-          },
-          "reason": {
+          "app": {
             "type": "array",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/dm_checkin_service.MdmApp"
             }
           }
         }
       },
-      "dm_checkin_service.SoftwareUpdatePendingVersion": {
+      "dm_checkin_service.MdmApp": {
         "type": "object",
         "properties": {
-          "build-version": {
-            "type": "string"
-          },
-          "os-version": {
-            "type": "string"
-          },
-          "softwareupdate.target-local-date-time": {
-            "type": "string"
-          },
-          "target-local-date-time": {
-            "type": "string"
-          }
-        }
-      },
-      "dm_checkin_service.Services": {
-        "type": "object",
-        "properties": {
-          "background-task": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/dm_checkin_service.BackgroundTask"
-            }
-          }
-        }
-      },
-      "dm_checkin_service.BackgroundTask": {
-        "type": "object",
-        "properties": {
-          "code-signature": {
+          "external-version-id": {
+            "description": "External version ID of the app, as the device reports it.",
             "type": "string"
           },
           "identifier": {
             "type": "string"
           },
-          "launchd": {
-            "$ref": "#/components/schemas/dm_checkin_service.Launchd"
-          },
-          "path": {
+          "name": {
             "type": "string"
           },
           "removed": {
             "type": "boolean"
           },
+          "short-version": {
+            "type": "string"
+          },
           "state": {
             "type": "string"
           },
-          "type": {
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Device": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "$ref": "#/components/schemas/dm_checkin_service.Identifier"
+          },
+          "model": {
+            "$ref": "#/components/schemas/dm_checkin_service.Model"
+          },
+          "operating-system": {
+            "$ref": "#/components/schemas/dm_checkin_service.OperatingSystem"
+          },
+          "power": {
+            "$ref": "#/components/schemas/dm_checkin_service.Power"
+          }
+        }
+      },
+      "dm_checkin_service.OperatingSystem": {
+        "type": "object",
+        "properties": {
+          "build-version": {
             "type": "string"
           },
-          "uid": {
-            "description": "Numeric user ID of the background task, as the device reports it.",
+          "family": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Power": {
+        "type": "object",
+        "properties": {
+          "battery-health": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Identifier": {
+        "type": "object",
+        "properties": {
+          "serial-number": {
+            "type": "string"
+          },
+          "udid": {
+            "description": "UDID of the device, as the device reports it.",
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Model": {
+        "type": "object",
+        "properties": {
+          "family": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "marketing-name": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Security": {
+        "type": "object",
+        "properties": {
+          "certificate": {
+            "$ref": "#/components/schemas/dm_checkin_service.Certificate"
+          }
+        }
+      },
+      "dm_checkin_service.Certificate": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.SecurityCertificateList"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.SecurityCertificateList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string"
+          },
+          "declaration-identifier": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "is-identity": {
+            "type": "boolean"
+          },
+          "removed": {
+            "type": "boolean"
+          },
+          "subject-summary": {
+            "type": "string"
+          }
+        }
+      },
+      "mdm_service_devices.EraseDeviceRequest": {
+        "type": "object",
+        "properties": {
+          "device_uuid": {
+            "type": "string"
+          },
+          "disallow_proximity_setup": {
+            "type": "boolean",
+            "default": false
+          },
+          "obliteration_behavior": {
+            "type": "string"
+          },
+          "pin": {
+            "type": "string"
+          },
+          "preserve_data_plan": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "mdm_service_devices.MDMCommandPayload": {
+        "type": "object",
+        "properties": {
+          "Command": {
+            "description": "Command payload sent to the device."
+          },
+          "CommandUUID": {
+            "description": "ID of the queued MDM command.",
+            "type": "string"
+          },
+          "CreatedDate": {
+            "description": "Date and time the command was queued.",
+            "type": "string"
+          },
+          "DeviceUDID": {
+            "description": "UDID of the device the command is for.",
+            "type": "string"
+          },
+          "ErrorChain": {
+            "description": "Errors the device reported for the command.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/mdm_service_devices.MdmConnectError"
+            }
+          },
+          "ExecutionDeadline": {
+            "type": "string"
+          },
+          "ExpirationDate": {
+            "type": "string"
+          },
+          "LastUpdated": {
+            "type": "string"
+          },
+          "ManagedUserID": {
+            "description": "MDM user ID of the device user that the command is for. Empty for a command on the device channel.",
+            "type": "string"
+          },
+          "Name": {
+            "description": "Name of the command, for example `Device Lock`.",
+            "type": "string"
+          },
+          "StartingDeadline": {
+            "type": "string"
+          },
+          "Status": {
+            "description": "Status of the command. `pending` while the command waits for the device. Later values include `Acknowledged`, `Error`, `CommandFormatError`, `NotNow` and `canceled`.",
+            "type": "string"
+          },
+          "Weight": {
             "type": "integer"
           }
         }
       },
-      "dm_checkin_service.Launchd": {
+      "mdm_service_devices.MdmConnectError": {
         "type": "object",
         "properties": {
-          "checksum": {
+          "error_code": {
+            "type": "integer"
+          },
+          "error_domain": {
             "type": "string"
           },
-          "label": {
+          "localized_description": {
             "type": "string"
           },
-          "program": {
+          "us_english_description": {
             "type": "string"
-          },
-          "program-arguments": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           }
         }
       },
-      "dm_checkin_service.DeviceStatusesRequest": {
+      "mdm_service_devices.EraseDeviceCommandExample": {
         "type": "object",
         "properties": {
-          "after": {
-            "description": "Cursor for the next page, from the `X-Next-After` header of the previous response.",
-            "type": "string"
-          },
-          "includeUserChannel": {
-            "description": "Whether to also return user-channel entries, which have a `user_id`. Defaults to `false`.",
+          "DisallowProximitySetup": {
             "type": "boolean"
           },
-          "limit": {
-            "description": "Maximum number of status reports per page, 1 to 2000. Defaults to `500`.",
-            "type": "integer",
-            "maximum": 2000,
-            "minimum": 1,
-            "example": 500
+          "ObliterationBehavior": {
+            "type": "string"
           },
-          "policyIds": {
-            "description": "Policy IDs whose devices to return. Used only when `udids` is empty.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "PIN": {
+            "type": "string"
           },
-          "statuses": {
-            "description": "Status sections to include, such as `device` or `softwareUpdate`.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "udids": {
-            "description": "UDIDs of the devices to return. Takes precedence over `policyIds`.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "PreserveDataPlan": {
+            "type": "boolean"
           }
         }
+      },
+      "mdm_service.DeviceLockCommandRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          },
+          "message": {
+            "description": "Text shown on the lock screen.",
+            "type": "string"
+          },
+          "phone_number": {
+            "description": "Phone number shown on the lock screen.",
+            "type": "string"
+          },
+          "pin": {
+            "description": "Six-digit PIN, digits only. Required for a Mac.",
+            "type": "string"
+          }
+        }
+      },
+      "mdm_commands.LockDeviceCommandExample": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "phone_number": {
+            "type": "string"
+          },
+          "pin": {
+            "type": "string"
+          }
+        }
+      },
+      "mdm_service_devices.MdmCommandRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          }
+        }
+      },
+      "mdm_service_devices.EnableLostModeRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          },
+          "footnote": {
+            "description": "Footnote shown on the screen of the lost device.",
+            "type": "string"
+          },
+          "message": {
+            "description": "Text shown on the screen of the lost device. Send `message`, `phone_number` or both.",
+            "type": "string"
+          },
+          "phone_number": {
+            "description": "Phone number shown on the screen of the lost device. Send `message`, `phone_number` or both.",
+            "type": "string"
+          }
+        }
+      },
+      "mdm_commands.EnableLostModeCommandExample": {
+        "type": "object",
+        "properties": {
+          "Footnote": {
+            "type": "string"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "PhoneNumber": {
+            "type": "string"
+          },
+          "RequestRequiresNetworkTether": {
+            "type": "boolean"
+          },
+          "RequestType": {
+            "type": "string"
+          }
+        }
+      },
+      "mdm_service_devices.LostModeRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          }
+        }
+      },
+      "mdm_commands.DisableLostModeCommandExample": {
+        "type": "object",
+        "properties": {
+          "RequestRequiresNetworkTether": {
+            "type": "boolean"
+          },
+          "RequestType": {
+            "type": "string"
+          }
+        }
+      },
+      "mdm_service_devices.LostMode": {
+        "type": "object",
+        "properties": {
+          "footnote": {
+            "description": "Footnote shown on the device screen in Lost Mode.",
+            "type": "string"
+          },
+          "last_disabled": {
+            "description": "Date and time Lost Mode was last disabled. Lost Mode is enabled if `last_enabled` is set and this value is empty or earlier than `last_enabled`.",
+            "type": "string"
+          },
+          "last_enabled": {
+            "description": "Date and time Lost Mode was last enabled.",
+            "type": "string"
+          },
+          "last_location": {
+            "description": "Last location the device reported in Lost Mode.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/mdm_service_devices.LocationInfo"
+              }
+            ]
+          },
+          "message": {
+            "description": "Message shown on the device screen in Lost Mode.",
+            "type": "string"
+          },
+          "phone_number": {
+            "description": "Phone number shown on the device screen in Lost Mode.",
+            "type": "string"
+          }
+        }
+      },
+      "mdm_service_devices.LocationInfo": {
+        "type": "object",
+        "properties": {
+          "altitude": {
+            "type": "number"
+          },
+          "course": {
+            "type": "number"
+          },
+          "horizontal_accuracy": {
+            "type": "number"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "speed": {
+            "type": "number"
+          },
+          "timestamp": {
+            "description": "Date and time the device recorded this location.",
+            "type": "string"
+          },
+          "vertical_accuracy": {
+            "type": "number"
+          }
+        }
+      },
+      "mdm_commands.ClearPasscodeCommandExample": {
+        "type": "object",
+        "properties": {
+          "RequestRequiresNetworkTether": {
+            "type": "boolean"
+          },
+          "RequestType": {
+            "type": "string"
+          },
+          "UnlockToken": {
+            "type": "string"
+          }
+        }
+      },
+      "mdm_commands.RotateFileVaultKeyCommandExample": {
+        "type": "object",
+        "properties": {
+          "FileVaultUnlock": {
+            "type": "object",
+            "properties": {
+              "Password": {
+                "type": "string",
+                "example": "8GBP-75ZV-V83B-N9FJ-VVR2-A7OA"
+              },
+              "PrivateKeyExport": {},
+              "PrivateKeyExportPassword": {
+                "type": "string"
+              }
+            }
+          },
+          "KeyType": {
+            "type": "string",
+            "example": "personal"
+          },
+          "NewCertificate": {},
+          "ReplyEncryptionCertificate": {
+            "type": "string"
+          },
+          "RequestRequiresNetworkTether": {
+            "type": "boolean"
+          },
+          "RequestType": {
+            "type": "string",
+            "example": "RotateFileVaultKey"
+          }
+        }
+      },
+      "mdm_service_devices.UnlockUserAccountRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          },
+          "username": {
+            "description": "Required. Short name of the local user account to unlock.",
+            "type": "string"
+          }
+        }
+      },
+      "mdm_service_devices.RequestAirplayMirroringExample": {
+        "type": "object",
+        "properties": {
+          "DestinationDeviceID": {
+            "description": "Device ID of the AirPlay destination, as sent in `destination_device_id`.",
+            "type": "string",
+            "example": "AA:BB:CC:DD:EE:FF"
+          },
+          "DestinationName": {
+            "type": "string",
+            "example": "My Apple TV"
+          },
+          "Password": {
+            "type": "string",
+            "example": "optionalPassword"
+          },
+          "ScanTime": {
+            "type": "integer",
+            "maximum": 300,
+            "minimum": 10,
+            "example": 30
+          }
+        }
+      },
+      "mdm_service_devices.AirplayMirroringCommandRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          },
+          "destination_device_id": {
+            "description": "Device ID of the AirPlay destination.",
+            "type": "string",
+            "example": "AA:BB:CC:DD:EE:FF"
+          },
+          "destination_name": {
+            "description": "Name of the AirPlay destination to mirror to.",
+            "type": "string",
+            "example": "My Apple TV"
+          },
+          "password": {
+            "description": "Password of the AirPlay destination, if one is required.",
+            "type": "string",
+            "example": "optionalPassword"
+          },
+          "scan_time": {
+            "description": "Required. Seconds the device scans for the destination, from 10 to 300.",
+            "type": "integer",
+            "maximum": 300,
+            "minimum": 10,
+            "example": 30
+          }
+        }
+      },
+      "mdm_service_devices.AppAnalyticsRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          },
+          "app_analytics": {
+            "description": "True turns app analytics on. False or omitted turns it off.",
+            "type": "boolean"
+          }
+        }
+      },
+      "mdm_service_devices.BluetoothDeviceRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          },
+          "bluetooth": {
+            "description": "True turns Bluetooth on. False or omitted turns it off.",
+            "type": "boolean"
+          }
+        }
+      },
+      "mdm_service_devices.DataRoamingRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          },
+          "data_roaming": {
+            "description": "True turns data roaming on. False or omitted turns it off.",
+            "type": "boolean"
+          }
+        }
+      },
+      "mdm_service_devices.DiagnosticSubmissionRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          },
+          "diagnostic_submission": {
+            "description": "True turns diagnostic submission on. False or omitted turns it off.",
+            "type": "boolean"
+          }
+        }
+      },
+      "mdm_service_devices.PersonalHotspotRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          },
+          "personal-hotspot": {
+            "description": "True turns Personal Hotspot on. False or omitted turns it off.",
+            "type": "boolean"
+          }
+        }
+      },
+      "mdm_service_devices.VoiceRoamingRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          },
+          "voice-roaming": {
+            "description": "True turns voice roaming on. False or omitted turns it off.",
+            "type": "boolean"
+          }
+        }
+      },
+      "mdm_service_devices.DeviceNameRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          },
+          "device_name": {
+            "description": "New name of the device.",
+            "type": "string"
+          },
+          "host_name": {
+            "description": "New host name of the device.",
+            "type": "string"
+          }
+        }
+      },
+      "mdm_service_devices.WallpaperRequest": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          },
+          "image": {
+            "description": "Wallpaper image, Base64-encoded.",
+            "type": "string"
+          },
+          "where": {
+            "description": "Required. Where to show the image: `1` for the Lock Screen, `2` for the Home Screen, `3` for both.",
+            "type": "integer"
+          }
+        }
+      },
+      "mdm_configurations.Profile": {
+        "type": "object"
       }
     },
     "securitySchemes": {
