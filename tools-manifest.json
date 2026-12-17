@@ -8961,6 +8961,749 @@
           "description": "Policy IDs"
         }
       ]
+    },
+    {
+      "name": "configuration_whoami",
+      "description": "Get the organization and name of the calling API key.",
+      "method": "GET",
+      "path": "/configuration/whoami",
+      "params": []
+    },
+    {
+      "name": "events_query",
+      "description": "Get system events. Optional: from_date_time, options, page, per_page, queries, search_after, sort_direction, to_date_time.",
+      "method": "POST",
+      "path": "/events/query",
+      "params": [
+        {
+          "name": "from_date_time",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the time range, as an RFC 3339 date-time"
+        },
+        {
+          "name": "options",
+          "type": "object",
+          "location": "body",
+          "description": "`highlight` marks the matched text in `highlights` when listing events"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page"
+        },
+        {
+          "name": "queries",
+          "type": "object",
+          "location": "body",
+          "description": "Text searches that every returned event must match"
+        },
+        {
+          "name": "search_after",
+          "type": "integer",
+          "location": "body",
+          "description": "Paging cursor for listing events: the `search_after` value from the previous response"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort order of the listed events by date: `desc` for newest first or `asc` for oldest first"
+        },
+        {
+          "name": "to_date_time",
+          "type": "string",
+          "location": "body",
+          "description": "End of the time range, as an RFC 3339 date-time"
+        }
+      ]
+    },
+    {
+      "name": "managed-app-configurations_assign",
+      "description": "Assign or unassign a managed app configuration. Required: bundle_id, location_id. Optional: is_assigned.",
+      "method": "PUT",
+      "path": "/managed-app-configurations/assign",
+      "params": [
+        {
+          "name": "bundle_id",
+          "type": "string",
+          "location": "body",
+          "description": "Bundle ID of the app",
+          "required": true
+        },
+        {
+          "name": "is_assigned",
+          "type": "boolean",
+          "location": "body",
+          "description": "If true, assigns the configuration to the app"
+        },
+        {
+          "name": "location_id",
+          "type": "string",
+          "location": "body",
+          "description": "Apps & Books location ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "managed-app-configurations_search",
+      "description": "List the managed app configurations of a location. Required: location_id.",
+      "method": "GET",
+      "path": "/managed-app-configurations/search",
+      "params": [
+        {
+          "name": "location_id",
+          "type": "string",
+          "location": "query",
+          "description": "Apps & Books location ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_files_delete",
+      "description": "Delete an uploaded file. Required: organization_id, file_id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/files/{file_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "file_id",
+          "type": "string",
+          "location": "path",
+          "description": "File id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_files_get",
+      "description": "Get one uploaded file by ID. Required: file_id.",
+      "method": "GET",
+      "path": "/oa/files/{file_id}",
+      "params": [
+        {
+          "name": "file_id",
+          "type": "string",
+          "location": "path",
+          "description": "File id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_exports_sources",
+      "description": "Get the data sources available for export.",
+      "method": "GET",
+      "path": "/oa/exports/sources",
+      "params": []
+    },
+    {
+      "name": "oa_exports_download",
+      "description": "Export the data of a source. Required: source_id, date_start, date_end. Optional: policy_ids.",
+      "method": "GET",
+      "path": "/oa/exports/sources/{source_id}/download",
+      "params": [
+        {
+          "name": "source_id",
+          "type": "string",
+          "location": "path",
+          "description": "Source id",
+          "required": true
+        },
+        {
+          "name": "date_start",
+          "type": "string",
+          "location": "query",
+          "description": "First day to export, as `YYYY-MM-DD`",
+          "required": true
+        },
+        {
+          "name": "date_end",
+          "type": "string",
+          "location": "query",
+          "description": "Last day to export, as `YYYY-MM-DD`",
+          "required": true
+        },
+        {
+          "name": "policy_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Policy IDs to filter the data by, separated by commas"
+        }
+      ]
+    },
+    {
+      "name": "oa_installed-apps_query",
+      "description": "List installed applications reported by the Addigy agent. Required: page, per_page, sort_direction, sort_field. Optional: query.",
+      "method": "POST",
+      "path": "/oa/installed-apps/agent/query",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the Macs and applications to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction",
+          "required": true
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by, such as `name`",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "prebuilt-apps_cves_summary",
+      "description": "Get a CVE summary for prebuilt apps. Optional: policy_ids, top_apps_limit.",
+      "method": "POST",
+      "path": "/prebuilt-apps/cves/dashboard-summary",
+      "params": [
+        {
+          "name": "policy_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Policy IDs to limit the summary to"
+        },
+        {
+          "name": "top_apps_limit",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of apps to return in `top_apps`, at least 1"
+        }
+      ]
+    },
+    {
+      "name": "prebuilt-apps_cves_table",
+      "description": "Get CVEs affecting prebuilt apps. Optional: kev_only, page, per_page, policy_ids, search_text, severity, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/prebuilt-apps/cves/table",
+      "params": [
+        {
+          "name": "kev_only",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, returns only CVEs in CISA's Known Exploited Vulnerabilities catalog"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page number, starting at 1"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Rows per page, from 1 to 100"
+        },
+        {
+          "name": "policy_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Policy IDs to limit the rows to"
+        },
+        {
+          "name": "search_text",
+          "type": "string",
+          "location": "body",
+          "description": "Text to find in the CVE ID or app name"
+        },
+        {
+          "name": "severity",
+          "type": "string",
+          "location": "body",
+          "description": "Severity to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by"
+        }
+      ]
+    },
+    {
+      "name": "prebuilt-apps_cves_devices",
+      "description": "Get the devices affected by a CVE. Required: cve_id, prebuilt_app_version_id. Optional: agent_ids, page, per_page, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/prebuilt-apps/cves/{cve_id}/devices",
+      "params": [
+        {
+          "name": "cve_id",
+          "type": "string",
+          "location": "path",
+          "description": "Cve id",
+          "required": true
+        },
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Agent IDs of the devices to list"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page number, starting at 1"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Devices per page, from 1 to 100"
+        },
+        {
+          "name": "prebuilt_app_version_id",
+          "type": "string",
+          "location": "body",
+          "description": "Affected app version, the `prebuilt_app_version_id` of a CVE row",
+          "required": true
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by"
+        }
+      ]
+    },
+    {
+      "name": "prebuilt-apps_cves_patch-report",
+      "description": "Get the patch report for a CVE. Required: cve_id, prebuilt_app_version_id. Optional: agent_ids.",
+      "method": "POST",
+      "path": "/prebuilt-apps/cves/{cve_id}/patch-report",
+      "params": [
+        {
+          "name": "cve_id",
+          "type": "string",
+          "location": "path",
+          "description": "Cve id",
+          "required": true
+        },
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Agent IDs of the devices to cover"
+        },
+        {
+          "name": "prebuilt_app_version_id",
+          "type": "string",
+          "location": "body",
+          "description": "Affected app version, the `prebuilt_app_version_id` of a CVE row",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "prebuilt-apps_cves_exclude",
+      "description": "Exclude a device from a CVE. Required: agent_id, cve_id, prebuilt_app_version_id, reasoning.",
+      "method": "POST",
+      "path": "/prebuilt-apps/cves/exclusions",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Agent ID of the device to exclude",
+          "required": true
+        },
+        {
+          "name": "cve_id",
+          "type": "string",
+          "location": "body",
+          "description": "CVE ID, the `cve_id` of a CVE row",
+          "required": true
+        },
+        {
+          "name": "prebuilt_app_version_id",
+          "type": "string",
+          "location": "body",
+          "description": "Affected app version, the `prebuilt_app_version_id` of the same CVE row",
+          "required": true
+        },
+        {
+          "name": "reasoning",
+          "type": "string",
+          "location": "body",
+          "description": "Why the device is excluded, up to 512 characters",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "prebuilt-apps_cves_remove-exclusion",
+      "description": "Remove a device's CVE exclusion. Required: agent_id, cve_id, prebuilt_app_version_id. Destructive.",
+      "method": "DELETE",
+      "path": "/prebuilt-apps/cves/exclusions",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Agent ID of the excluded device",
+          "required": true
+        },
+        {
+          "name": "cve_id",
+          "type": "string",
+          "location": "body",
+          "description": "CVE ID of the exclusion, the `cve_id` of a CVE row",
+          "required": true
+        },
+        {
+          "name": "prebuilt_app_version_id",
+          "type": "string",
+          "location": "body",
+          "description": "Affected app version of the exclusion, the `prebuilt_app_version_id` of the same CVE row",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "self-service-configurations_update",
+      "description": "Update a Self Service configuration. Required: name. Optional: allow_location_tracking, app_logo, asset_version, beta_program_acknowledgement, beta_program_enabled, dark_mode_app_logo, description, display_mode, dock_icon, enrollment_trigger, exit_code, filevault_prompt_text, grace_period, hide_chat, home_screen_address, home_screen_company_name, home_screen_configure_details, home_screen_description, home_screen_email, home_screen_phone, home_screen_show_address, home_screen_show_description, home_screen_show_email, home_screen_show_phone, instruction_id, integration_intune_enabled, is_in_blueprint, is_onboarding_config, label, maintenance_prompt_text, menubar_icon, ms_office_updates_prompt_text, os_type, policy_restricted, provider, restart_after_complete, screenview_prompt_text, show_complete_screen, show_dock_icon, show_in_applications, show_menubar_icon, show_support, user_sentiment_prompt_text.",
+      "method": "PUT",
+      "path": "/self-service-configurations",
+      "params": [
+        {
+          "name": "allow_location_tracking",
+          "type": "boolean",
+          "location": "body",
+          "description": "iOS only"
+        },
+        {
+          "name": "app_logo",
+          "type": "object",
+          "location": "body",
+          "description": "Logo of the app"
+        },
+        {
+          "name": "asset_version",
+          "type": "integer",
+          "location": "body",
+          "description": "Asset version of the configuration"
+        },
+        {
+          "name": "beta_program_acknowledgement",
+          "type": "boolean",
+          "location": "body",
+          "description": "Acknowledgement flag of the Self Service beta program"
+        },
+        {
+          "name": "beta_program_enabled",
+          "type": "boolean",
+          "location": "body",
+          "description": "macOS only"
+        },
+        {
+          "name": "dark_mode_app_logo",
+          "type": "object",
+          "location": "body",
+          "description": "Logo of the app in dark mode"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "Description of the configuration"
+        },
+        {
+          "name": "display_mode",
+          "type": "string",
+          "location": "body",
+          "description": "Assist onboarding setting, used when `is_onboarding_config` is true"
+        },
+        {
+          "name": "dock_icon",
+          "type": "object",
+          "location": "body",
+          "description": "Icon of the app in the Dock"
+        },
+        {
+          "name": "enrollment_trigger",
+          "type": "string",
+          "location": "body",
+          "description": "Assist onboarding setting, used when `is_onboarding_config` is true"
+        },
+        {
+          "name": "exit_code",
+          "type": "string",
+          "location": "body",
+          "description": "Assist onboarding setting, used when `is_onboarding_config` is true"
+        },
+        {
+          "name": "filevault_prompt_text",
+          "type": "string",
+          "location": "body",
+          "description": "Text of the FileVault prompt"
+        },
+        {
+          "name": "grace_period",
+          "type": "integer",
+          "location": "body",
+          "description": "Assist onboarding setting, used when `is_onboarding_config` is true"
+        },
+        {
+          "name": "hide_chat",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app hides its chat"
+        },
+        {
+          "name": "home_screen_address",
+          "type": "string",
+          "location": "body",
+          "description": "Address on the Self Service home screen"
+        },
+        {
+          "name": "home_screen_company_name",
+          "type": "string",
+          "location": "body",
+          "description": "Company name on the Self Service home screen"
+        },
+        {
+          "name": "home_screen_configure_details",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the home screen shows the `home_screen_*` values instead of the organization's own det..."
+        },
+        {
+          "name": "home_screen_description",
+          "type": "string",
+          "location": "body",
+          "description": "Description on the Self Service home screen"
+        },
+        {
+          "name": "home_screen_email",
+          "type": "string",
+          "location": "body",
+          "description": "Support email on the Self Service home screen"
+        },
+        {
+          "name": "home_screen_phone",
+          "type": "string",
+          "location": "body",
+          "description": "Support phone number on the Self Service home screen"
+        },
+        {
+          "name": "home_screen_show_address",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the home screen shows `home_screen_address`"
+        },
+        {
+          "name": "home_screen_show_description",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the home screen shows `home_screen_description`"
+        },
+        {
+          "name": "home_screen_show_email",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the home screen shows `home_screen_email`"
+        },
+        {
+          "name": "home_screen_show_phone",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the home screen shows `home_screen_phone`"
+        },
+        {
+          "name": "instruction_id",
+          "type": "string",
+          "location": "body",
+          "description": "Configuration ID"
+        },
+        {
+          "name": "integration_intune_enabled",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app enables the Microsoft Intune integration"
+        },
+        {
+          "name": "is_in_blueprint",
+          "type": "boolean",
+          "location": "body",
+          "description": "Reserved for Addigy use"
+        },
+        {
+          "name": "is_onboarding_config",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, this is an Assist onboarding configuration"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "location": "body",
+          "description": "Set by Addigy to the configuration name"
+        },
+        {
+          "name": "maintenance_prompt_text",
+          "type": "string",
+          "location": "body",
+          "description": "Text of the maintenance prompt"
+        },
+        {
+          "name": "menubar_icon",
+          "type": "object",
+          "location": "body",
+          "description": "Icon of the app in the menu bar"
+        },
+        {
+          "name": "ms_office_updates_prompt_text",
+          "type": "string",
+          "location": "body",
+          "description": "Text of the Microsoft Office updates prompt"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name of the configuration",
+          "required": true
+        },
+        {
+          "name": "os_type",
+          "type": "string",
+          "location": "body",
+          "description": "Platform"
+        },
+        {
+          "name": "policy_restricted",
+          "type": "boolean",
+          "location": "body",
+          "description": "Policy restriction flag of the configuration"
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "location": "body",
+          "description": "Set by Addigy to `self-service-configuration`"
+        },
+        {
+          "name": "restart_after_complete",
+          "type": "boolean",
+          "location": "body",
+          "description": "Assist onboarding setting, used when `is_onboarding_config` is true"
+        },
+        {
+          "name": "screenview_prompt_text",
+          "type": "string",
+          "location": "body",
+          "description": "Text of the screen view prompt"
+        },
+        {
+          "name": "show_complete_screen",
+          "type": "boolean",
+          "location": "body",
+          "description": "Assist onboarding setting, used when `is_onboarding_config` is true"
+        },
+        {
+          "name": "show_dock_icon",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app shows its icon in the Dock"
+        },
+        {
+          "name": "show_in_applications",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app shows in the Applications folder"
+        },
+        {
+          "name": "show_menubar_icon",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app shows its icon in the menu bar"
+        },
+        {
+          "name": "show_support",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app shows its support section"
+        },
+        {
+          "name": "user_sentiment_prompt_text",
+          "type": "string",
+          "location": "body",
+          "description": "Text of the user sentiment prompt"
+        }
+      ]
+    },
+    {
+      "name": "o_webhooks_clear-schedule",
+      "description": "Clear the queued events of a webhook. Required: organization_id, id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/webhooks/schedule",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "query",
+          "description": "Webhook ID",
+          "required": true
+        }
+      ]
     }
   ]
 }
