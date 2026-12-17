@@ -14395,6 +14395,930 @@
           }
         ]
       }
+    },
+    "/o/{organization_id}/end-users/query": {
+      "post": {
+        "summary": "Search end users",
+        "description": "Searches the organization's end users, the people synced from an identity provider through a SCIM integration. These are not Addigy users who sign in to Addigy. Requires the end users feature. <br><b>Permission Required:</b> View end users.",
+        "operationId": "GetEndUsers",
+        "tags": [
+          "end users"
+        ],
+        "requestBody": {
+          "description": "Filters, paging and sort order",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/end_users.PaginatedEndUsersRequestQuery"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/end_users.EndUsersQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/end-users/{end_user_id}": {
+      "get": {
+        "summary": "Get an end user",
+        "description": "Returns an end user by ID. An end user is a person synced from an identity provider through SCIM. Requires the end users feature. <br><b>Permission Required:</b> View end users.",
+        "operationId": "GetEndUserById",
+        "tags": [
+          "end users"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_user_id",
+            "in": "path",
+            "required": true,
+            "description": "ID of the end user",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/device_users_service.EndUser"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/end-users/groups/query": {
+      "post": {
+        "summary": "Search end user groups",
+        "description": "Searches the organization's end user groups, synced from an identity provider through a SCIM integration, with their members. Requires the end users feature. <br><b>Permission Required:</b> View end users.",
+        "operationId": "GetEndUserGroups",
+        "tags": [
+          "end users"
+        ],
+        "requestBody": {
+          "description": "Filters, paging and sort order",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/end_users.PaginatedEndUserGroupsRequestQuery"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/end_users.EndUserGroupQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/end-users/devices/query": {
+      "post": {
+        "summary": "Search end user device assignments",
+        "description": "Lists which end user each device is assigned to, by agent ID and end user ID. Requires the end users feature. <br><b>Permission Required:</b> View end users.",
+        "operationId": "GetEndUserDevices",
+        "tags": [
+          "end users"
+        ],
+        "requestBody": {
+          "description": "Filters and paging",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/end_users.PaginatedEndUserDevicesRequestQuery"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/end_users.EndUserDevicesQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/end-users/devices/import/metadata/query": {
+      "post": {
+        "summary": "List end user device imports",
+        "description": "Lists the CSV imports that assign devices to end users in bulk, with each import's status and failed rows. Requires the end users feature. <br><b>Permission Required:</b> View end users.",
+        "operationId": "GetEndUserDevicesImportMetadata",
+        "tags": [
+          "end users"
+        ],
+        "requestBody": {
+          "description": "Filters, paging and sort order",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/end_users.PaginatedEndUsersImportMetadataQuery"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/device_users_service.EndUsersImportMetadataResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/end-users/devices": {
+      "post": {
+        "summary": "Assign a device to an end user",
+        "description": "Assigns a device to an end user. A device has only one end user, so this replaces any existing assignment. Requires the end users feature. <br><b>Permission Required:</b> Manage end users.",
+        "operationId": "AssignDeviceToEndUser",
+        "tags": [
+          "end users"
+        ],
+        "requestBody": {
+          "description": "Device and end user",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/end_users.EndUserDeviceAssignmentRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/device_users_service.EndUserDevice"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/end-users/devices/delete": {
+      "post": {
+        "summary": "Unassign devices from an end user",
+        "description": "Unassigns devices from an end user. Only the assignment is deleted. Requires the end users feature. <br><b>Permission Required:</b> Manage end users.",
+        "operationId": "DeleteEndUserDeviceAssignments",
+        "tags": [
+          "end users"
+        ],
+        "requestBody": {
+          "description": "End user and the devices to unassign",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/end_users.RemoveEndUserDevicesRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/end-users/scim": {
+      "get": {
+        "summary": "Get SCIM credentials.",
+        "description": "Get SCIM credentials. <br><b>Permission Required: </b>View end users.",
+        "operationId": "GetScimCredentials",
+        "tags": [
+          "end users"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "external_id",
+            "in": "query",
+            "required": true,
+            "description": "External ID of the SCIM credentials to retrieve",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/device_users_service.ScimCredentials"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Enable SCIM integration to manage end users.",
+        "description": "Enable SCIM integration to manage end users. <br><b>Permission Required: </b>Manage end users.",
+        "operationId": "EnableScimIntegration",
+        "tags": [
+          "end users"
+        ],
+        "requestBody": {
+          "description": "to enable SCIM integration",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/device_users_service.ScimIntegrationEnableRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/device_users_service.ScimCredentials"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "Rename a SCIM integration",
+        "description": "Renames a SCIM integration, the identity provider connection that syncs end users into the organization. Requires the end users feature. <br><b>Permission Required:</b> Manage end users connections.",
+        "operationId": "UpdateScimIntegration",
+        "tags": [
+          "end users"
+        ],
+        "requestBody": {
+          "description": "New name",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/device_users_service.ScimIntegrationUpdateRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "external_id",
+            "in": "query",
+            "required": true,
+            "description": "External ID of the SCIM integration, the `tenant.connection_id` of its end users",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Remove all SCIM integrations",
+        "description": "Removes every SCIM integration of the organization and deletes all the end users and end user groups they synced. Requires the end users feature. <br><b>Permission Required:</b> Manage end users connections.",
+        "operationId": "DisableScimIntegration",
+        "tags": [
+          "end users"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/end-users/scim/query": {
+      "post": {
+        "summary": "Query SCIM credentials.",
+        "description": "Query SCIM credentials. <br><b>Permission Required: </b>View end users",
+        "operationId": "GetScimCredentialsByFilter",
+        "tags": [
+          "end users"
+        ],
+        "requestBody": {
+          "description": "Request for SCIM credentials query",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/end_users.PaginatedScimCredentialsRequestQuery"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/end_users.ScimCredentialsQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/end-users/scim/rotate-token": {
+      "put": {
+        "summary": "Rotate SCIM token.",
+        "description": "Rotate SCIM token. <br><b>Permission Required: </b>Manage end users",
+        "operationId": "RotateScimToken",
+        "tags": [
+          "end users"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "external_id",
+            "in": "query",
+            "required": true,
+            "description": "External ID of the SCIM credentials to rotate",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/device_users_service.ScimCredentials"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/end-users/scim/delete": {
+      "post": {
+        "summary": "Delete SCIM integrations",
+        "description": "Deletes the SCIM integrations with the given external IDs, with their tokens and the end users and end user groups they synced. Requires the end users feature. <br><b>Permission Required:</b> Manage end users connections.",
+        "operationId": "DeleteScimCredentials",
+        "tags": [
+          "end users"
+        ],
+        "requestBody": {
+          "description": "SCIM integrations to delete",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/device_users_service.ScimCredentialsDeleteRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -33268,6 +34192,48 @@
           "version": {}
         }
       },
+      "instructions_service.Download": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "example": "application/octet-stream"
+          },
+          "created": {
+            "type": "string",
+            "example": "2021-01-01T00:00:00Z"
+          },
+          "file_path": {
+            "type": "string",
+            "example": "https://example.com/path/to/zoom.pkg"
+          },
+          "filename": {
+            "type": "string",
+            "example": "zoom.pkg"
+          },
+          "id": {
+            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
+            "type": "string",
+            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3"
+          },
+          "md5_hash": {
+            "type": "string",
+            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e"
+          },
+          "provider": {
+            "type": "string",
+            "example": "web"
+          },
+          "size": {
+            "type": "integer",
+            "example": 1337
+          },
+          "user_email": {
+            "type": "string",
+            "example": "email@addigy.com"
+          }
+        }
+      },
       "instructions_service.PredefinedConditions": {
         "type": "object",
         "properties": {
@@ -33329,7 +34295,7 @@
           }
         }
       },
-      "instructions_service.ProfileExistsCondition": {
+      "instructions_service.FileExistenceCondition": {
         "type": "object",
         "properties": {
           "enabled": {
@@ -33337,37 +34303,10 @@
             "type": "boolean",
             "example": true
           },
-          "profile_id": {
-            "description": "Identifier of the configuration profile, as a regular expression matched against the installed profiles. Required when `enabled` is true.",
+          "path": {
+            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
             "type": "string",
-            "example": "com.addigy.example.profile"
-          }
-        }
-      },
-      "instructions_service.OsVersionCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "operator": {
-            "description": "Operator that compares the device's macOS version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
-            "type": "string",
-            "enum": [
-              "eq",
-              "lt",
-              "gt",
-              "lte",
-              "gte"
-            ],
-            "example": "gte"
-          },
-          "version": {
-            "description": "macOS version of two or more dot-separated numbers, such as `13.0`. Required when `enabled` is true.",
-            "type": "string",
-            "example": "10.15.7"
+            "example": "/Applications/zoom.us.app.file"
           }
         }
       },
@@ -33423,7 +34362,7 @@
           }
         }
       },
-      "instructions_service.FileExistenceCondition": {
+      "instructions_service.OsVersionCondition": {
         "type": "object",
         "properties": {
           "enabled": {
@@ -33431,10 +34370,37 @@
             "type": "boolean",
             "example": true
           },
-          "path": {
-            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
+          "operator": {
+            "description": "Operator that compares the device's macOS version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
             "type": "string",
-            "example": "/Applications/zoom.us.app.file"
+            "enum": [
+              "eq",
+              "lt",
+              "gt",
+              "lte",
+              "gte"
+            ],
+            "example": "gte"
+          },
+          "version": {
+            "description": "macOS version of two or more dot-separated numbers, such as `13.0`. Required when `enabled` is true.",
+            "type": "string",
+            "example": "10.15.7"
+          }
+        }
+      },
+      "instructions_service.ProfileExistsCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "profile_id": {
+            "description": "Identifier of the configuration profile, as a regular expression matched against the installed profiles. Required when `enabled` is true.",
+            "type": "string",
+            "example": "com.addigy.example.profile"
           }
         }
       },
@@ -33450,48 +34416,6 @@
             "description": "When true, the check runs.",
             "type": "boolean",
             "example": true
-          }
-        }
-      },
-      "instructions_service.Download": {
-        "type": "object",
-        "properties": {
-          "content_type": {
-            "type": "string",
-            "example": "application/octet-stream"
-          },
-          "created": {
-            "type": "string",
-            "example": "2021-01-01T00:00:00Z"
-          },
-          "file_path": {
-            "type": "string",
-            "example": "https://example.com/path/to/zoom.pkg"
-          },
-          "filename": {
-            "type": "string",
-            "example": "zoom.pkg"
-          },
-          "id": {
-            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
-            "type": "string",
-            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3"
-          },
-          "md5_hash": {
-            "type": "string",
-            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e"
-          },
-          "provider": {
-            "type": "string",
-            "example": "web"
-          },
-          "size": {
-            "type": "integer",
-            "example": 1337
-          },
-          "user_email": {
-            "type": "string",
-            "example": "email@addigy.com"
           }
         }
       },
@@ -33789,6 +34713,16 @@
           }
         }
       },
+      "smart_software.Download": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "ID of a file in the organization's files.",
+            "type": "string",
+            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
+          }
+        }
+      },
       "instructions_service.SoftwareIconRequest": {
         "type": "object",
         "properties": {
@@ -33805,16 +34739,6 @@
               "web"
             ],
             "example": "cloud-storage"
-          }
-        }
-      },
-      "smart_software.Download": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "description": "ID of a file in the organization's files.",
-            "type": "string",
-            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
           }
         }
       },
@@ -33951,6 +34875,20 @@
           }
         }
       },
+      "response_entities.PaginatedResponse-instructions_service_CustomSoftware": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.CustomSoftware"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
       "smart_software.SmartSoftwareQueryRequest": {
         "type": "object",
         "required": [
@@ -34038,20 +34976,6 @@
             "description": "Partial name to match. Ignored when shorter than 3 characters.",
             "type": "string",
             "example": "Smart"
-          }
-        }
-      },
-      "response_entities.PaginatedResponse-instructions_service_CustomSoftware": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/instructions_service.CustomSoftware"
-            }
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/response_entities.Metadata"
           }
         }
       },
@@ -34143,6 +35067,74 @@
             "description": "Script text, trimmed of leading and trailing whitespace.",
             "type": "string",
             "format": "script"
+          }
+        }
+      },
+      "community.CommunityScriptsQueryRequest": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Search text and filters. Empty returns every community script that is not disabled.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/community.ScriptsFilter"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Required. Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_fields": {
+            "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`. The last field sets the order.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "community.ScriptsFilter": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "description": "Return only these community script IDs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "script_id_author": {
+            "description": "ID of a community script. Its author is added to `submitter_emails`.",
+            "type": "string"
+          },
+          "search_text": {
+            "description": "Words for a full-text search.",
+            "type": "string"
+          },
+          "submitter_emails": {
+            "description": "Return only scripts shared by these email addresses.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -34254,74 +35246,6 @@
           },
           "user_name": {
             "type": "string"
-          }
-        }
-      },
-      "community.CommunityScriptsQueryRequest": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "description": "Required. Page to return, starting at 1.",
-            "type": "integer",
-            "minimum": 1,
-            "example": 1
-          },
-          "per_page": {
-            "description": "Required. Number of items per page, from 1 to 100.",
-            "type": "integer",
-            "maximum": 100,
-            "minimum": 1,
-            "example": 10
-          },
-          "query": {
-            "description": "Search text and filters. Empty returns every community script that is not disabled.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/community.ScriptsFilter"
-              }
-            ]
-          },
-          "sort_direction": {
-            "description": "Required. Sort direction. One of `asc` or `desc`.",
-            "type": "string",
-            "enum": [
-              "asc",
-              "desc"
-            ]
-          },
-          "sort_fields": {
-            "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`. The last field sets the order.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "community.ScriptsFilter": {
-        "type": "object",
-        "properties": {
-          "ids": {
-            "description": "Return only these community script IDs.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "script_id_author": {
-            "description": "ID of a community script. Its author is added to `submitter_emails`.",
-            "type": "string"
-          },
-          "search_text": {
-            "description": "Words for a full-text search.",
-            "type": "string"
-          },
-          "submitter_emails": {
-            "description": "Return only scripts shared by these email addresses.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           }
         }
       },
@@ -34575,6 +35499,875 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/community.CommunityFact"
+            }
+          }
+        }
+      },
+      "end_users.PaginatedEndUsersRequestQuery": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Filters for the end users to return.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/end_users.EndUsersFilter"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_field": {
+            "description": "Field to sort by, for example `display_name`. Leave empty for no sort order.",
+            "type": "string",
+            "example": "display_name"
+          }
+        }
+      },
+      "end_users.EndUsersFilter": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "description": "If true, returns only active end users. If false, returns only inactive ones.",
+            "type": "boolean"
+          },
+          "group_ids": {
+            "description": "Return only end users in these end user groups, by group ID.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "description": "Text to find in the display name, user name or email. The match ignores case.",
+            "type": "string"
+          },
+          "tenant_ids": {
+            "description": "Return only end users synced by these SCIM integrations, by external ID.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "end_users.EndUsersQueryResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.EndUser"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "device_users_service.EndUser": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.UserAddress"
+            }
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.UserEmail"
+            }
+          },
+          "enterprise": {
+            "$ref": "#/components/schemas/device_users_service.EnterpriseUserExtension"
+          },
+          "entitlements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.UserEntitlement"
+            }
+          },
+          "external_id": {
+            "description": "ID of the user in the identity provider, sent through SCIM as `externalId`.",
+            "type": "string"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.UserGroup"
+            }
+          },
+          "id": {
+            "description": "End user ID.",
+            "type": "string"
+          },
+          "ims": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.UserIm"
+            }
+          },
+          "locale": {
+            "type": "string"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/device_users_service.Meta"
+          },
+          "name": {
+            "$ref": "#/components/schemas/device_users_service.UserName"
+          },
+          "nick_name": {
+            "type": "string"
+          },
+          "phone_numbers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.UserPhoneNumber"
+            }
+          },
+          "preferred_language": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.UserRole"
+            }
+          },
+          "tenant": {
+            "$ref": "#/components/schemas/device_users_service.UserTenant"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "user_name": {
+            "type": "string"
+          },
+          "user_type": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.Meta": {
+        "type": "object",
+        "properties": {
+          "created": {
+            "type": "string"
+          },
+          "last_modified": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "resource_type": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserAddress": {
+        "type": "object",
+        "properties": {
+          "formatted": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserTenant": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "description": "External ID of the SCIM integration that synced this record.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the Addigy organization that the record belongs to.",
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserEmail": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.EnterpriseUserExtension": {
+        "type": "object",
+        "properties": {
+          "cost_center": {
+            "type": "string"
+          },
+          "department": {
+            "type": "string"
+          },
+          "division": {
+            "type": "string"
+          },
+          "employee_number": {
+            "type": "string"
+          },
+          "manager": {
+            "$ref": "#/components/schemas/device_users_service.EnterpriseUserExtensionManager"
+          },
+          "organization": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.EnterpriseUserExtensionManager": {
+        "type": "object",
+        "properties": {
+          "display_name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserEntitlement": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserName": {
+        "type": "object",
+        "properties": {
+          "family_name": {
+            "type": "string"
+          },
+          "formatted": {
+            "type": "string"
+          },
+          "given_name": {
+            "type": "string"
+          },
+          "honorific_prefix": {
+            "type": "string"
+          },
+          "honorific_suffix": {
+            "type": "string"
+          },
+          "middle_name": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserGroup": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserIm": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserRole": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserPhoneNumber": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "end_users.EndUserGroupQueryResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.EndUserGroup"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "device_users_service.EndUserGroup": {
+        "type": "object",
+        "properties": {
+          "display_name": {
+            "type": "string"
+          },
+          "external_id": {
+            "description": "ID of the group in the identity provider, sent through SCIM as `externalId`.",
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the end user group. End user records reference it in `groups[].value`.",
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.Member"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/device_users_service.Meta"
+          },
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tenant": {
+            "$ref": "#/components/schemas/device_users_service.UserTenant"
+          }
+        }
+      },
+      "device_users_service.Member": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "end_users.PaginatedEndUserGroupsRequestQuery": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Filters for the end user groups to return.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/end_users.EndUserGroupsFilter"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_field": {
+            "description": "Field to sort by, for example `display_name`. Leave empty for no sort order.",
+            "type": "string",
+            "example": "displayName"
+          }
+        }
+      },
+      "end_users.EndUserGroupsFilter": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "description": "Regular expression to find in the group's display name. The match ignores case.",
+            "type": "string"
+          },
+          "tenant_ids": {
+            "description": "Return only groups synced by these SCIM integrations, by the integration's external ID.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "end_users.PaginatedEndUserDevicesRequestQuery": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Filters for the assignments to return.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/end_users.EndUserDevicesFilter"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_field": {
+            "description": "Field to sort by. Leave empty for no sort order.",
+            "type": "string",
+            "example": "displayName"
+          }
+        }
+      },
+      "end_users.EndUserDevicesFilter": {
+        "type": "object",
+        "properties": {
+          "agent_ids": {
+            "description": "Return only the assignments of these devices, by agent ID.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "end_user_ids": {
+            "description": "Return only the assignments of these end users, by end user ID.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "end_users.EndUserDevicesQueryResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.EndUserDevice"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "device_users_service.EndUserDevice": {
+        "type": "object",
+        "properties": {
+          "agent_id": {
+            "description": "Agent ID of the device assigned to the end user.",
+            "type": "string"
+          },
+          "end_user_id": {
+            "description": "ID of the end user that the device is assigned to.",
+            "type": "string"
+          },
+          "last_updated": {
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the organization that the assignment belongs to.",
+            "type": "string"
+          }
+        }
+      },
+      "end_users.PaginatedEndUsersImportMetadataQuery": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Filters for the imports to return.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/end_users.EndUsersImportMetadataQuery"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Sort direction: `desc` for descending, any other value for ascending.",
+            "type": "string",
+            "example": "asc"
+          },
+          "sort_field": {
+            "description": "Field to sort by, such as `filename`, `requested_timestamp`, `processed_timestamp` or `status`. Leave empty for no sort order.",
+            "type": "string",
+            "example": "name"
+          }
+        }
+      },
+      "end_users.EndUsersImportMetadataQuery": {
+        "type": "object",
+        "properties": {
+          "file_ids": {
+            "description": "Return only these imports, by `file_id`. Omit to return every import. An empty list returns no imports.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "device_users_service.EndUsersImportMetadataResponse": {
+        "type": "object",
+        "properties": {
+          "import_metadata": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.EndUsersDevicesImportMetadata"
+            }
+          },
+          "total": {
+            "type": "integer"
+          }
+        }
+      },
+      "device_users_service.EndUsersDevicesImportMetadata": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "description": "Rows that failed, with the reason for each.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.RowError"
+            }
+          },
+          "file_id": {
+            "description": "ID of the uploaded CSV file.",
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the organization that the import ran in.",
+            "type": "string"
+          },
+          "processed_timestamp": {
+            "type": "string"
+          },
+          "requested_timestamp": {
+            "type": "string"
+          },
+          "row_count": {
+            "type": "integer"
+          },
+          "status": {
+            "description": "Import status. `pending` while the import is queued or running, `processed` when it completes, or `error` if the file could not be processed.",
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.RowError": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "row_number": {
+            "type": "integer"
+          }
+        }
+      },
+      "end_users.EndUserDeviceAssignmentRequest": {
+        "type": "object",
+        "required": [
+          "agent_id",
+          "end_user_id"
+        ],
+        "properties": {
+          "agent_id": {
+            "description": "Agent ID of the device.",
+            "type": "string"
+          },
+          "end_user_id": {
+            "description": "ID of the end user.",
+            "type": "string"
+          }
+        }
+      },
+      "end_users.RemoveEndUserDevicesRequest": {
+        "type": "object",
+        "required": [
+          "end_user_id"
+        ],
+        "properties": {
+          "agent_ids": {
+            "description": "Agent IDs of the devices to unassign. Leave empty to unassign every device of the end user.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "end_user_id": {
+            "description": "ID of the end user.",
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.ScimCredentials": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "external_id": {
+            "type": "string"
+          },
+          "last_updated": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "type": "string"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/device_users_service.Stats"
+          },
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.Stats": {
+        "type": "object",
+        "properties": {
+          "last_error": {
+            "type": "string"
+          },
+          "last_used": {
+            "type": "string"
+          }
+        }
+      },
+      "end_users.ScimCredentialsQueryResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.ScimCredentials"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "end_users.PaginatedScimCredentialsRequestQuery": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "$ref": "#/components/schemas/end_users.ScimCredentialsFilter"
+          },
+          "sort_direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_field": {
+            "type": "string",
+            "example": "display_name"
+          }
+        }
+      },
+      "end_users.ScimCredentialsFilter": {
+        "type": "object",
+        "properties": {
+          "external_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.ScimIntegrationEnableRequest": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "description": "Name of the SCIM integration.",
+            "type": "string",
+            "minLength": 1,
+            "example": "My SCIM Integration"
+          }
+        }
+      },
+      "device_users_service.ScimIntegrationUpdateRequest": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "description": "New name of the SCIM integration.",
+            "type": "string",
+            "minLength": 1,
+            "example": "My SCIM Integration"
+          }
+        }
+      },
+      "device_users_service.ScimCredentialsDeleteRequest": {
+        "type": "object",
+        "required": [
+          "external_ids"
+        ],
+        "properties": {
+          "external_ids": {
+            "description": "External IDs of the SCIM integrations to delete, matching `tenant.connection_id`. Must contain at least one.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
             }
           }
         }

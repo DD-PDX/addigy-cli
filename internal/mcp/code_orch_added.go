@@ -15,7 +15,10 @@ var codeOrchDeleteWithBody = map[string]bool{}
 
 // codeOrchBodyQueryKeys lists body-method endpoints (PUT/POST/PATCH) that also
 // take query params; the named params are sent in the query string.
-var codeOrchBodyQueryKeys = map[string][]string{}
+var codeOrchBodyQueryKeys = map[string][]string{
+	"o.end-users.scim.rename":       {"external_id"},
+	"o.end-users.scim.rotate-token": {"external_id"},
+}
 
 var codeOrchAddedEndpoints = []codeOrchEndpoint{
 	{
@@ -337,5 +340,117 @@ var codeOrchAddedEndpoints = []codeOrchEndpoint{
 		Summary:    "Get one Addigy Community fact",
 		Positional: []string{"id"},
 		keywords:   codeOrchKeywords("community", "get", "Get one Addigy Community fact", "/oa/community/facts/{id}"),
+	},
+	{
+		ID:         "o.end-users.query",
+		Method:     "POST",
+		Path:       "/o/{organization_id}/end-users/query",
+		Summary:    "Search end users",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "query", "Search end users", "/o/{organization_id}/end-users/query"),
+	},
+	{
+		ID:         "o.end-users.get",
+		Method:     "GET",
+		Path:       "/o/{organization_id}/end-users/{end_user_id}",
+		Summary:    "Get an end user",
+		Positional: []string{"organization_id", "end_user_id"},
+		keywords:   codeOrchKeywords("end-users", "get", "Get an end user", "/o/{organization_id}/end-users/{end_user_id}"),
+	},
+	{
+		ID:         "o.end-users.groups",
+		Method:     "POST",
+		Path:       "/o/{organization_id}/end-users/groups/query",
+		Summary:    "Search end user groups",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "groups", "Search end user groups", "/o/{organization_id}/end-users/groups/query"),
+	},
+	{
+		ID:         "o.end-users.devices",
+		Method:     "POST",
+		Path:       "/o/{organization_id}/end-users/devices/query",
+		Summary:    "Search end user device assignments",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "devices", "Search end user device assignments", "/o/{organization_id}/end-users/devices/query"),
+	},
+	{
+		ID:         "o.end-users.device-imports",
+		Method:     "POST",
+		Path:       "/o/{organization_id}/end-users/devices/import/metadata/query",
+		Summary:    "List end user device imports",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "device-imports", "List end user device imports", "/o/{organization_id}/end-users/devices/import/metadata/query"),
+	},
+	{
+		ID:         "o.end-users.assign-device",
+		Method:     "POST",
+		Path:       "/o/{organization_id}/end-users/devices",
+		Summary:    "Assign a device to an end user",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "assign-device", "Assign a device to an end user", "/o/{organization_id}/end-users/devices"),
+	},
+	{
+		ID:         "o.end-users.unassign-devices",
+		Method:     "POST",
+		Path:       "/o/{organization_id}/end-users/devices/delete",
+		Summary:    "Unassign devices from an end user",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "unassign-devices", "Unassign devices from an end user", "/o/{organization_id}/end-users/devices/delete"),
+	},
+	{
+		ID:         "o.end-users.scim.get",
+		Method:     "GET",
+		Path:       "/o/{organization_id}/end-users/scim",
+		Summary:    "Get SCIM credentials.",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "get", "Get SCIM credentials.", "/o/{organization_id}/end-users/scim"),
+	},
+	{
+		ID:         "o.end-users.scim.query",
+		Method:     "POST",
+		Path:       "/o/{organization_id}/end-users/scim/query",
+		Summary:    "Query SCIM credentials.",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "query", "Query SCIM credentials.", "/o/{organization_id}/end-users/scim/query"),
+	},
+	{
+		ID:         "o.end-users.scim.enable",
+		Method:     "POST",
+		Path:       "/o/{organization_id}/end-users/scim",
+		Summary:    "Enable SCIM integration to manage end users.",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "enable", "Enable SCIM integration to manage end users.", "/o/{organization_id}/end-users/scim"),
+	},
+	{
+		ID:         "o.end-users.scim.rename",
+		Method:     "PUT",
+		Path:       "/o/{organization_id}/end-users/scim",
+		Summary:    "Rename a SCIM integration",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "rename", "Rename a SCIM integration", "/o/{organization_id}/end-users/scim"),
+	},
+	{
+		ID:         "o.end-users.scim.rotate-token",
+		Method:     "PUT",
+		Path:       "/o/{organization_id}/end-users/scim/rotate-token",
+		Summary:    "Rotate SCIM token.",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "rotate-token", "Rotate SCIM token.", "/o/{organization_id}/end-users/scim/rotate-token"),
+	},
+	{
+		ID:         "o.end-users.scim.delete",
+		Method:     "POST",
+		Path:       "/o/{organization_id}/end-users/scim/delete",
+		Summary:    "Delete SCIM integrations",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "delete", "Delete SCIM integrations", "/o/{organization_id}/end-users/scim/delete"),
+	},
+	{
+		ID:         "o.end-users.scim.disable-all",
+		Method:     "DELETE",
+		Path:       "/o/{organization_id}/end-users/scim",
+		Summary:    "Remove all SCIM integrations",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("end-users", "disable-all", "Remove all SCIM integrations", "/o/{organization_id}/end-users/scim"),
 	},
 }

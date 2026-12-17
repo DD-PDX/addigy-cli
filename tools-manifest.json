@@ -6946,6 +6946,452 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "o_end-users_query",
+      "description": "Search end users. Required: organization_id, page, per_page. Optional: query, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/query",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the end users to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by, for example `display_name`"
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_get",
+      "description": "Get an end user. Required: organization_id, end_user_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/end-users/{end_user_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "end_user_id",
+          "type": "string",
+          "location": "path",
+          "description": "End user id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_groups",
+      "description": "Search end user groups. Required: organization_id, page, per_page. Optional: query, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/groups/query",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the end user groups to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by, for example `display_name`"
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_devices",
+      "description": "Search end user device assignments. Required: organization_id, page, per_page. Optional: query, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/devices/query",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the assignments to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by"
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_device-imports",
+      "description": "List end user device imports. Required: organization_id, page, per_page. Optional: query, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/devices/import/metadata/query",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the imports to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction: `desc` for descending, any other value for ascending"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by, such as `filename`, `requested_timestamp`, `processed_timestamp` or `status`"
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_assign-device",
+      "description": "Assign a device to an end user. Required: organization_id, agent_id, end_user_id.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/devices",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "end_user_id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the end user",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_unassign-devices",
+      "description": "Unassign devices from an end user. Required: organization_id, end_user_id. Optional: agent_ids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/devices/delete",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Agent IDs of the devices to unassign"
+        },
+        {
+          "name": "end_user_id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the end user",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_get",
+      "description": "Get SCIM credentials. Required: organization_id, external_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/end-users/scim",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "location": "query",
+          "description": "External ID of the SCIM credentials to retrieve",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_query",
+      "description": "Query SCIM credentials. Required: organization_id, page, per_page. Optional: query, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/scim/query",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "query"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "sort_direction"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "sort_field"
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_enable",
+      "description": "Enable SCIM integration to manage end users. Required: organization_id, name.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/scim",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name of the SCIM integration",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_rename",
+      "description": "Rename a SCIM integration. Required: organization_id, external_id, name.",
+      "method": "PUT",
+      "path": "/o/{organization_id}/end-users/scim",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "location": "query",
+          "description": "External ID of the SCIM integration, the `tenant.connection_id` of its end users",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "New name of the SCIM integration",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_rotate-token",
+      "description": "Rotate SCIM token. Required: organization_id, external_id.",
+      "method": "PUT",
+      "path": "/o/{organization_id}/end-users/scim/rotate-token",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "location": "query",
+          "description": "External ID of the SCIM credentials to rotate",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_delete",
+      "description": "Delete SCIM integrations. Required: organization_id, external_ids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/scim/delete",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "external_ids",
+          "type": "array",
+          "location": "body",
+          "description": "External IDs of the SCIM integrations to delete, matching `tenant.connection_id`",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_disable-all",
+      "description": "Remove all SCIM integrations. Required: organization_id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/end-users/scim",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        }
+      ]
     }
   ]
 }
