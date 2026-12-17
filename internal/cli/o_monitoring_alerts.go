@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"strings"
 
 	"github.com/spf13/cobra"
 )
@@ -114,78 +113,4 @@ func newOMonitoringAlertsActionCmd(flags *rootFlags, action, short, long string)
 	}
 	cmd.Flags().BoolVar(&stdinBody, "stdin", false, "Read request body as JSON from stdin")
 	return cmd
-}
-
-// parseIDListFlag accepts either a JSON array (["a","b"]) or a bare
-// comma-separated list (a,b), matching `o devices commands run --agent-ids`.
-func parseIDListFlag(raw string) []string {
-	var ids []string
-	if err := json.Unmarshal([]byte(raw), &ids); err == nil {
-		return ids
-	}
-	ids = []string{}
-	for _, p := range strings.Split(raw, ",") {
-		if s := strings.TrimSpace(p); s != "" {
-			ids = append(ids, s)
-		}
-	}
-	return ids
-}
-
-// emitPostResult renders a POST response the same way the generated
-// commands do (table on a TTY, JSON envelope otherwise), so hand-added
-// commands behave identically under --json/--agent/--select/--dry-run.
-func emitPostResult(cmd *cobra.Command, flags *rootFlags, data json.RawMessage, statusCode int, path, resource string) error {
-	if wantsHumanTable(cmd.OutOrStdout(), flags) {
-		var items []map[string]any
-		if json.Unmarshal(data, &items) == nil && len(items) > 0 {
-			if err := printAutoTable(cmd.OutOrStdout(), items); err == nil {
-				return nil
-			}
-		} else {
-			var wrapped struct {
-				Data []map[string]any `json:"data"`
-			}
-			if json.Unmarshal(data, &wrapped) == nil && len(wrapped.Data) > 0 {
-				if err := printAutoTable(cmd.OutOrStdout(), wrapped.Data); err == nil {
-					return nil
-				}
-			}
-		}
-	}
-	if flags.asJSON || (!isTerminal(cmd.OutOrStdout()) && !flags.csv && !flags.quiet && !flags.plain) {
-		if flags.quiet {
-			return nil
-		}
-		filtered := data
-		if flags.selectFields != "" {
-			filtered = filterFields(filtered, flags.selectFields)
-		} else if flags.compact {
-			filtered = compactFields(filtered)
-		}
-		envelope := map[string]any{
-			"action":   "post",
-			"resource": resource,
-			"path":     path,
-			"status":   statusCode,
-			"success":  statusCode >= 200 && statusCode < 300,
-		}
-		if flags.dryRun {
-			envelope["dry_run"] = true
-			envelope["status"] = 0
-			envelope["success"] = false
-		}
-		if len(filtered) > 0 {
-			var parsed any
-			if err := json.Unmarshal(filtered, &parsed); err == nil {
-				envelope["data"] = parsed
-			}
-		}
-		envelopeJSON, err := json.Marshal(envelope)
-		if err != nil {
-			return err
-		}
-		return printOutput(cmd.OutOrStdout(), json.RawMessage(envelopeJSON), true)
-	}
-	return printOutputWithFlags(cmd.OutOrStdout(), data, flags)
 }

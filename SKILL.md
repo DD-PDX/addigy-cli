@@ -31,9 +31,9 @@ This skill drives the `addigy-cli` binary. **You must verify the CLI is installe
 
 If `--version` reports "command not found" after install, the install step did not put the binary on `$PATH`. Do not proceed with skill commands until verification succeeds.
 
-Addigy's REST API is rate-limited to 1,000 requests per 10 seconds. This CLI mirrors the API's list resources — custom facts, MDM profiles and configuration definitions, monitoring alerts, OmniAgent benchmarks and compliance rules, static fields, and system updates — into local SQLite so repeated lookups run as one local query instead of paging the live API. Every spec endpoint is a typed Cobra command with `--json`, `--select`, `--csv`, `--dry-run`, and typed exit codes; agents pipe the output to jq without any HTML-scraping detour. Live writes are guarded by a confirmation prompt (bypass with `--yes`/`--agent`).
+Addigy's REST API is rate-limited to 1,000 requests per 10 seconds. This CLI mirrors devices, policies and policy rules, Smart Software, scripts, variables, webhooks, maintenance, benchmarks and compliance rules, custom facts, MDM profiles and configuration definitions, monitoring alerts, static fields, and system updates and their settings into local SQLite so repeated lookups run as one local query instead of paging the live API. Every spec endpoint is a typed Cobra command with `--json`, `--select`, `--csv`, `--dry-run`, and typed exit codes; agents pipe the output to jq without any HTML-scraping detour. Live writes are guarded by a confirmation prompt (bypass with `--yes`/`--agent`).
 
-Note: the Addigy v2 API has no flat list endpoints for devices, policies, or Smart Software, so the compound commands that read them (`compliance`, `devices stale`, `fleet-summary`, `policy-coverage`, `rollout`) can return empty until that data is present in the mirror.
+Note: the compound commands (`compliance`, `devices stale`, `fleet-summary`, `policy-coverage`, `rollout`) read the local mirror, so run `sync` first. `rollout` is incomplete because per-device Smart Software install state is not mirrored.
 
 ## When to Use This CLI
 

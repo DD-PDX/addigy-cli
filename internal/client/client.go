@@ -199,6 +199,80 @@ func (c *Client) Post(path string, body any) (json.RawMessage, int, error) {
 	return c.do("POST", path, nil, body, nil)
 }
 
+// readOnlySearchPaths are POST endpoints outside the /query convention that
+// are nonetheless pure reads. Matched exactly (no prefix, no trailing-slash
+// variant). POST /devices is Addigy's device search and the only bulk device
+// listing in the v2 API.
+var readOnlySearchPaths = map[string]bool{
+	"/devices": true,
+}
+
+// readOnlySearchTemplates are POST reads outside the /query convention whose
+// path carries ids. Each {placeholder} matches exactly one non-empty path
+// segment; everything else must match literally, so near-misses are refused
+// just as with readOnlySearchPaths. Used by the hand-added read commands
+// (internal/cli/endpoints_*.go); each entry is documented in Addigy's spec as
+// a pure read.
+var readOnlySearchTemplates = []string{
+	"/o/{organization_id}/ddm-updates/devices/status/pending-updates",
+	"/o/{organization_id}/ddm/devices/statuses",
+	"/prebuilt-apps/cves/dashboard-summary",
+	"/prebuilt-apps/cves/table",
+	"/prebuilt-apps/cves/{cve_id}/devices",
+	"/prebuilt-apps/cves/{cve_id}/patch-report",
+}
+
+// isReadOnlyPost reports whether a POST to path is a read PostQuery may send:
+// a /query search, an exact readOnlySearchPaths entry, or a match for one of
+// the readOnlySearchTemplates.
+func isReadOnlyPost(path string) bool {
+	if !isMutatingRequest(http.MethodPost, path) || readOnlySearchPaths[path] {
+		return true
+	}
+	for _, t := range readOnlySearchTemplates {
+		if matchPathTemplate(t, path) {
+			return true
+		}
+	}
+	return false
+}
+
+// IsReadOnlyPost exposes isReadOnlyPost so callers can check, in tests, that
+// every command they send through PostQuery is allowed.
+func IsReadOnlyPost(path string) bool { return isReadOnlyPost(path) }
+
+func matchPathTemplate(template, path string) bool {
+	ts, ps := strings.Split(template, "/"), strings.Split(path, "/")
+	if len(ts) != len(ps) {
+		return false
+	}
+	for i := range ts {
+		if strings.HasPrefix(ts[i], "{") && strings.HasSuffix(ts[i], "}") {
+			if ps[i] == "" {
+				return false
+			}
+			continue
+		}
+		if ts[i] != ps[i] {
+			return false
+		}
+	}
+	return true
+}
+
+// PostQuery sends a read-only Addigy v2 search (POST to a path ending in
+// /query, or an exact readOnlySearchPaths entry) with query-string params such
+// as multitenancy=false. Any other path is refused before a request is built,
+// so callers like sync can never reach a mutating endpoint through this
+// method. Because the path is known to be a read, the mutation confirmation
+// guard does not apply.
+func (c *Client) PostQuery(path string, params map[string]string, body any) (json.RawMessage, int, error) {
+	if !isReadOnlyPost(path) {
+		return nil, 0, fmt.Errorf("refusing POST %s: PostQuery only sends read-only search requests", path)
+	}
+	return c.send("POST", path, params, body, nil, true)
+}
+
 func (c *Client) PostWithHeaders(path string, body any, headers map[string]string) (json.RawMessage, int, error) {
 	return c.do("POST", path, nil, body, headers)
 }
@@ -234,9 +308,26 @@ func (c *Client) PatchWithHeaders(path string, body any, headers map[string]stri
 	return c.do("PATCH", path, nil, body, headers)
 }
 
+// Request sends any method with optional query params and body, keeping the
+// mutation guard. It exists for the hand-added endpoint commands
+// (internal/cli/endpoint_defs.go), which need shapes the typed helpers above
+// do not offer: PUT with query params and DELETE with a JSON body. Reads go
+// through Get or PostQuery instead.
+func (c *Client) Request(method, path string, params map[string]string, body any) (json.RawMessage, int, error) {
+	return c.do(method, path, params, body, nil)
+}
+
 // do executes an HTTP request. headerOverrides, when non-nil, override global
 // RequiredHeaders for this specific request (used for per-endpoint API versioning).
 func (c *Client) do(method, path string, params map[string]string, body any, headerOverrides map[string]string) (json.RawMessage, int, error) {
+	return c.send(method, path, params, body, headerOverrides, false)
+}
+
+// send is do with readOnly set by callers that have already verified the
+// request is a read (PostQuery); readOnly skips the mutation guard and cache
+// invalidation.
+func (c *Client) send(method, path string, params map[string]string, body any, headerOverrides map[string]string, readOnly bool) (json.RawMessage, int, error) {
+	mutating := !readOnly && isMutatingRequest(method, path)
 	targetURL := c.BaseURL + c.BasePath + path
 
 	var bodyBytes []byte
@@ -267,7 +358,7 @@ func (c *Client) do(method, path string, params map[string]string, body any, hea
 	// exempt. --yes/--agent bypass; in non-interactive mode without --yes we
 	// REFUSE rather than send, so a bare or mistyped mutating command cannot
 	// silently hit production.
-	if isMutatingRequest(method, path) && !c.AssumeYes {
+	if mutating && !c.AssumeYes {
 		if c.NoInput || !stdinIsTTY() {
 			return nil, 0, fmt.Errorf("refusing to send live %s %s without confirmation: pass --yes to proceed (or --dry-run to preview the request)", method, path)
 		}
@@ -352,7 +443,7 @@ func (c *Client) do(method, path string, params map[string]string, body any, hea
 		// Success
 		if resp.StatusCode < 400 {
 			c.limiter.OnSuccess()
-			if method != http.MethodGet && !c.DryRun {
+			if mutating && !c.DryRun {
 				c.invalidateCache()
 			}
 			return json.RawMessage(respBody), resp.StatusCode, nil
