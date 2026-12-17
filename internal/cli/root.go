@@ -262,6 +262,10 @@ See README.md or the bundled SKILL.md for recipes.`,
 	rootCmd.AddCommand(newOPromotedCmd(flags))
 	rootCmd.AddCommand(newSelfServiceConfigurationsPromotedCmd(flags))
 	rootCmd.AddCommand(newVersionCliCmd())
+	// Endpoints the original generator dropped, added by hand from the live
+	// Addigy spec (see endpoint_defs.go). Must run after the generated tree is
+	// built so they attach to the existing parent groups.
+	attachEndpointDefs(rootCmd, flags)
 
 	// Hand-authored compound commands (see internal/cli/compound_commands.go).
 	registerCompoundCommands(rootCmd, flags)

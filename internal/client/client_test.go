@@ -200,3 +200,29 @@ func TestPostQuery_AllowsDeviceSearchExactly(t *testing.T) {
 		t.Error("Post /devices without --yes should still be refused by the guard")
 	}
 }
+
+// TestIsReadOnlyPost_Templates covers the templated read-only POST paths used
+// by the hand-added commands: a placeholder matches exactly one non-empty
+// segment, and near-misses stay mutating.
+func TestIsReadOnlyPost_Templates(t *testing.T) {
+	for _, p := range []string{
+		"/prebuilt-apps/cves/table",
+		"/prebuilt-apps/cves/CVE-2026-1/devices",
+		"/o/org1/ddm/devices/statuses",
+	} {
+		if !IsReadOnlyPost(p) {
+			t.Errorf("expected %s to be read-only", p)
+		}
+	}
+	for _, p := range []string{
+		"/prebuilt-apps/cves/exclusions",
+		"/prebuilt-apps/cves//devices",
+		"/prebuilt-apps/cves/CVE-1/devices/x",
+		"/o/org1/ddm/devices/statuses/x",
+		"/o/org1/devices",
+	} {
+		if IsReadOnlyPost(p) {
+			t.Errorf("expected %s to stay mutating", p)
+		}
+	}
+}
