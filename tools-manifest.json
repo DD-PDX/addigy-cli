@@ -6749,6 +6749,203 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "o_scripts_create",
+      "description": "Create saved scripts in the script library. Required: organization_id, commands.",
+      "method": "POST",
+      "path": "/o/{organization_id}/scripts",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "commands",
+          "type": "object",
+          "location": "body",
+          "description": "Saved scripts to create",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_scripts_update",
+      "description": "Update a saved script in the script library. Required: organization_id, categories, id, name, text. Optional: description.",
+      "method": "PUT",
+      "path": "/o/{organization_id}/scripts",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "categories",
+          "type": "array",
+          "location": "body",
+          "description": "Categories of the script",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "Description of the script"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the saved script",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Script name",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "location": "body",
+          "description": "Script text, trimmed of leading and trailing whitespace",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_community_scripts_query",
+      "description": "Search Addigy Community scripts. Required: page, per_page, sort_direction. Optional: query, sort_fields.",
+      "method": "POST",
+      "path": "/oa/community/scripts/query",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Search text and filters"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction",
+          "required": true
+        },
+        {
+          "name": "sort_fields",
+          "type": "array",
+          "location": "body",
+          "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`"
+        }
+      ]
+    },
+    {
+      "name": "oa_community_scripts_featured",
+      "description": "List featured Addigy Community scripts.",
+      "method": "GET",
+      "path": "/oa/community/scripts/featured",
+      "params": []
+    },
+    {
+      "name": "oa_community_scripts_get",
+      "description": "Get one Addigy Community script. Required: id.",
+      "method": "GET",
+      "path": "/oa/community/scripts/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_community_facts_query",
+      "description": "Search Addigy Community facts. Required: page, per_page, sort_direction. Optional: query, sort_fields.",
+      "method": "POST",
+      "path": "/oa/community/facts/query",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Search text and filters"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction",
+          "required": true
+        },
+        {
+          "name": "sort_fields",
+          "type": "array",
+          "location": "body",
+          "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`"
+        }
+      ]
+    },
+    {
+      "name": "oa_community_facts_featured",
+      "description": "List featured Addigy Community facts.",
+      "method": "GET",
+      "path": "/oa/community/facts/featured",
+      "params": []
+    },
+    {
+      "name": "oa_community_facts_get",
+      "description": "Get one Addigy Community fact. Required: id.",
+      "method": "GET",
+      "path": "/oa/community/facts/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
     }
   ]
 }

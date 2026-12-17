@@ -4863,6 +4863,123 @@
             "api_key": []
           }
         ]
+      },
+      "post": {
+        "summary": "Create saved scripts in the script library",
+        "description": "Creates one or more saved scripts in the organization's script library. Creating a script does not run it. <br><b>Permission Required:</b> Create Scripts.",
+        "operationId": "CreateScripts",
+        "tags": [
+          "script"
+        ],
+        "requestBody": {
+          "description": "Scripts to create",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/scripts_service.BashScriptsRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/scripts_service.BashScript"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "Update a saved script in the script library",
+        "description": "Updates a saved script in the organization's script library. Send the full script, including the complete text. <br><b>Permission Required:</b> Edit Scripts.",
+        "operationId": "UpdateScript",
+        "tags": [
+          "script"
+        ],
+        "requestBody": {
+          "description": "Script ID and the full new script",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/scripts.UpdateScriptRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scripts_service.BashScript"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
       }
     },
     "/configuration/permissions": {
@@ -13909,6 +14026,344 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/response_entities.PaginatedResponse-instructions_service_CustomSoftware"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/oa/community/scripts/query": {
+      "post": {
+        "summary": "Search Addigy Community scripts",
+        "description": "Searches or lists the scripts that Addigy users share in the Addigy Community, by text, ID or author. Disabled scripts are excluded.",
+        "operationId": "GetCommunityScripts",
+        "tags": [
+          "community"
+        ],
+        "requestBody": {
+          "description": "Search text, filters, paging and sort order",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/community.CommunityScriptsQueryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/community.CommunityScriptsQueryResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/oa/community/scripts/featured": {
+      "get": {
+        "summary": "List featured Addigy Community scripts",
+        "description": "Lists the featured scripts that Addigy users share in the Addigy Community, in four lists: most copied, newest, highest rated and most voted.",
+        "operationId": "GetFeaturedCommunityScripts",
+        "tags": [
+          "community"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/community.FeaturedCommunityScripts"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/oa/community/scripts/{id}": {
+      "get": {
+        "summary": "Get one Addigy Community script",
+        "description": "Returns one community script by ID. A community script is a script that Addigy users share in the Addigy Community.",
+        "operationId": "GetCommunityScript",
+        "tags": [
+          "community"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Community script ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/community.CommunityScript"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/oa/community/facts/query": {
+      "post": {
+        "summary": "Search Addigy Community facts",
+        "description": "Searches or lists the custom device facts that Addigy users share in the Addigy Community, by text, ID or author. Disabled facts are excluded.",
+        "operationId": "GetCommunityFacts",
+        "tags": [
+          "community"
+        ],
+        "requestBody": {
+          "description": "Search text, filters, paging and sort order",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/community.CommunityFactsQueryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/community.CommunityFactsQueryResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/oa/community/facts/featured": {
+      "get": {
+        "summary": "List featured Addigy Community facts",
+        "description": "Lists the featured custom device facts that Addigy users share in the Addigy Community, in four lists: most copied, newest, highest rated and most voted.",
+        "operationId": "GetFeaturedCommunityFacts",
+        "tags": [
+          "community"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/community.FeaturedCommunityFacts"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/oa/community/facts/{id}": {
+      "get": {
+        "summary": "Get one Addigy Community fact",
+        "description": "Returns one community fact by ID. A community fact is a custom device fact that Addigy users share in the Addigy Community.",
+        "operationId": "GetCommunityFact",
+        "tags": [
+          "community"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Community fact ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/community.CommunityFact"
                 }
               }
             }
@@ -31945,6 +32400,22 @@
           }
         }
       },
+      "response_entities.ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 400
+          },
+          "error_chain": {
+            "type": "object"
+          },
+          "message": {
+            "type": "string",
+            "example": "error message"
+          }
+        }
+      },
       "device_entities.AssignRequest": {
         "type": "object",
         "required": [
@@ -31967,22 +32438,6 @@
             "items": {
               "type": "string"
             }
-          }
-        }
-      },
-      "response_entities.ErrorResponse": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "example": 400
-          },
-          "error_chain": {
-            "type": "object"
-          },
-          "message": {
-            "type": "string",
-            "example": "error message"
           }
         }
       },
@@ -32069,6 +32524,35 @@
           }
         }
       },
+      "temp_admins.TempAdminPromotionRequest": {
+        "type": "object",
+        "required": [
+          "end_time",
+          "start_time"
+        ],
+        "properties": {
+          "device_local_time": {
+            "description": "If true, `start_time` and `end_time` are read as clock times in the Mac's own time zone, whatever offset they carry.",
+            "type": "boolean",
+            "example": false
+          },
+          "end_time": {
+            "description": "End of the session, as an RFC 3339 timestamp. Must be in the future and 10 to 60 minutes after `start_time`.",
+            "type": "string",
+            "example": "2024-07-08T19:30:00.000Z"
+          },
+          "reason": {
+            "description": "Reason the user gets admin rights. Shown in the system event for the session.",
+            "type": "string",
+            "example": "Install Slack"
+          },
+          "start_time": {
+            "description": "Start of the session, as an RFC 3339 timestamp.",
+            "type": "string",
+            "example": "2024-07-08T19:00:00.000Z"
+          }
+        }
+      },
       "temp_admins.TempAdminPromotionResponse": {
         "type": "object",
         "required": [
@@ -32097,35 +32581,6 @@
           },
           "start_time": {
             "description": "Start of the session. In UTC unless `device_local_time` is true.",
-            "type": "string",
-            "example": "2024-07-08T19:00:00.000Z"
-          }
-        }
-      },
-      "temp_admins.TempAdminPromotionRequest": {
-        "type": "object",
-        "required": [
-          "end_time",
-          "start_time"
-        ],
-        "properties": {
-          "device_local_time": {
-            "description": "If true, `start_time` and `end_time` are read as clock times in the Mac's own time zone, whatever offset they carry.",
-            "type": "boolean",
-            "example": false
-          },
-          "end_time": {
-            "description": "End of the session, as an RFC 3339 timestamp. Must be in the future and 10 to 60 minutes after `start_time`.",
-            "type": "string",
-            "example": "2024-07-08T19:30:00.000Z"
-          },
-          "reason": {
-            "description": "Reason the user gets admin rights. Shown in the system event for the session.",
-            "type": "string",
-            "example": "Install Slack"
-          },
-          "start_time": {
-            "description": "Start of the session, as an RFC 3339 timestamp.",
             "type": "string",
             "example": "2024-07-08T19:00:00.000Z"
           }
@@ -32171,6 +32626,35 @@
           }
         }
       },
+      "scripts_service.Command": {
+        "type": "object",
+        "properties": {
+          "action_id": {
+            "description": "Action ID of the command on this device.",
+            "type": "string"
+          },
+          "agent_id": {
+            "description": "Agent ID of the device the command was sent to.",
+            "type": "string"
+          },
+          "command": {
+            "description": "Command or script that was sent.",
+            "type": "string"
+          },
+          "job_id": {
+            "description": "ID shared by all the commands sent in one request.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "Organization ID.",
+            "type": "string"
+          },
+          "status": {
+            "description": "Status when the command was queued. Always `pending`.",
+            "type": "string"
+          }
+        }
+      },
       "scripts_service.DevicesRunCommandRequest": {
         "type": "object",
         "required": [
@@ -32198,35 +32682,6 @@
           "run_as_client": {
             "description": "If true, the command is sent as a client command. Defaults to false.",
             "type": "boolean"
-          }
-        }
-      },
-      "scripts_service.Command": {
-        "type": "object",
-        "properties": {
-          "action_id": {
-            "description": "Action ID of the command on this device.",
-            "type": "string"
-          },
-          "agent_id": {
-            "description": "Agent ID of the device the command was sent to.",
-            "type": "string"
-          },
-          "command": {
-            "description": "Command or script that was sent.",
-            "type": "string"
-          },
-          "job_id": {
-            "description": "ID shared by all the commands sent in one request.",
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "Organization ID.",
-            "type": "string"
-          },
-          "status": {
-            "description": "Status when the command was queued. Always `pending`.",
-            "type": "string"
           }
         }
       },
@@ -32412,59 +32867,6 @@
           }
         }
       },
-      "policy_service.PbaConfiguration": {
-        "type": "object",
-        "properties": {
-          "assist_onboarding": {
-            "description": "True when the app is part of Assist onboarding.",
-            "type": "boolean"
-          },
-          "auto_update": {
-            "description": "True when the configuration moves to new versions of the app. False pins the version.",
-            "type": "boolean"
-          },
-          "enforcement_days": {
-            "description": "Number of days users can defer the install after the version is set.",
-            "type": "integer"
-          },
-          "id": {
-            "description": "Prebuilt App configuration ID.",
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "ID of the organization that owns the configuration.",
-            "type": "string"
-          },
-          "policy_id": {
-            "description": "ID of the policy that has the app.",
-            "type": "string"
-          },
-          "prebuilt_app_id": {
-            "description": "Prebuilt App ID.",
-            "type": "string"
-          },
-          "prebuilt_app_version_id": {
-            "description": "ID of the Prebuilt App version that the configuration uses.",
-            "type": "string"
-          },
-          "provider": {
-            "description": "Kind of configuration, such as `prebuilt-app` for a policy install or `prebuilt-app-self-service` for a Self Service app.",
-            "type": "string"
-          },
-          "run_removal_script": {
-            "description": "True when the app's removal script runs on devices when the app is removed from the policy.",
-            "type": "boolean"
-          },
-          "update_only": {
-            "description": "True when devices update the app only where it is already installed. Applies only when the app version has an `app_path`.",
-            "type": "boolean"
-          },
-          "version_set_date": {
-            "description": "Unix time, in seconds, when the current version was set.",
-            "type": "integer"
-          }
-        }
-      },
       "policy_prebuilt_app_configurations.CreateConfigurationRequest": {
         "type": "object",
         "required": [
@@ -32516,6 +32918,59 @@
             "description": "When true, devices only update the app where it is already installed. Must be false for Self Service.",
             "type": "boolean",
             "default": false
+          }
+        }
+      },
+      "policy_service.PbaConfiguration": {
+        "type": "object",
+        "properties": {
+          "assist_onboarding": {
+            "description": "True when the app is part of Assist onboarding.",
+            "type": "boolean"
+          },
+          "auto_update": {
+            "description": "True when the configuration moves to new versions of the app. False pins the version.",
+            "type": "boolean"
+          },
+          "enforcement_days": {
+            "description": "Number of days users can defer the install after the version is set.",
+            "type": "integer"
+          },
+          "id": {
+            "description": "Prebuilt App configuration ID.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the organization that owns the configuration.",
+            "type": "string"
+          },
+          "policy_id": {
+            "description": "ID of the policy that has the app.",
+            "type": "string"
+          },
+          "prebuilt_app_id": {
+            "description": "Prebuilt App ID.",
+            "type": "string"
+          },
+          "prebuilt_app_version_id": {
+            "description": "ID of the Prebuilt App version that the configuration uses.",
+            "type": "string"
+          },
+          "provider": {
+            "description": "Kind of configuration, such as `prebuilt-app` for a policy install or `prebuilt-app-self-service` for a Self Service app.",
+            "type": "string"
+          },
+          "run_removal_script": {
+            "description": "True when the app's removal script runs on devices when the app is removed from the policy.",
+            "type": "boolean"
+          },
+          "update_only": {
+            "description": "True when devices update the app only where it is already installed. Applies only when the app version has an `app_path`.",
+            "type": "boolean"
+          },
+          "version_set_date": {
+            "description": "Unix time, in seconds, when the current version was set.",
+            "type": "integer"
           }
         }
       },
@@ -32702,102 +33157,115 @@
           }
         }
       },
-      "smart_software.CreateSmartSoftwareRequest": {
+      "instructions_service.CustomSoftware": {
         "type": "object",
-        "required": [
-          "base_identifier",
-          "version"
-        ],
         "properties": {
           "archived": {
-            "description": "When true, the item is archived.",
-            "type": "boolean",
-            "example": false
+            "type": "boolean"
           },
           "base_identifier": {
-            "description": "Name shared by all versions. The item name `<base_identifier> (<version>)` must be unique in the organization (case-insensitive).",
-            "type": "string",
-            "example": "zoom.us"
+            "type": "string"
           },
           "category": {
-            "description": "Category of the item. Defaults to `General`.",
-            "type": "string",
-            "example": "Productivity"
+            "type": "string"
           },
           "condition": {
-            "description": "Bash script that decides, with `run_on_success`, whether the installation script runs. If neither this nor `predefined_conditions` is set, the installation script runs once per device.",
-            "type": "string",
-            "example": "ls /Applications/zoom.us.app"
+            "type": "string"
           },
           "description": {
-            "description": "Description of the software.",
-            "type": "string",
-            "example": "Zoom is a video conferencing software"
+            "type": "string"
           },
           "downloads": {
-            "description": "Files the device downloads before the installation script runs.",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/smart_software.Download"
+              "$ref": "#/components/schemas/instructions_service.Download"
             }
           },
+          "fact_identifier": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "install": {
+            "type": "boolean"
+          },
           "installation_script": {
-            "description": "Bash script that installs the software. It runs in the item's folder under `/Library/Addigy/ansible/packages/`, which holds the downloads.",
-            "type": "string",
-            "example": "/bin/installer -pkg /path/to/zoom.pkg -target /"
+            "type": "string"
+          },
+          "instruction_id": {
+            "description": "Smart Software ID of this version. Each version has its own ID.",
+            "type": "string"
+          },
+          "is_onboarding_config": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the organization that owns the item.",
+            "type": "string"
+          },
+          "os_type": {
+            "type": "string"
+          },
+          "policy_restricted": {
+            "type": "boolean"
           },
           "predefined_conditions": {
-            "description": "Built-in checks added to the start of the condition script.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
-              }
-            ]
+            "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
+          },
+          "price_per_device": {
+            "type": "number"
           },
           "priority": {
-            "description": "Priority of the item. Defaults to 0.",
-            "type": "number",
-            "example": 10
+            "type": "number"
           },
           "profiles": {
-            "description": "Privacy, service management and system extension profiles deployed with the software.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/instructions_service.Profile"
             }
           },
+          "provider": {
+            "type": "string"
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "public_software_instruction_id": {
+            "description": "For public software, ID of the original public software item. Self Service assignments use this ID.",
+            "type": "string"
+          },
           "remove_script": {
-            "description": "Bash script that uninstalls the software.",
-            "type": "string",
-            "example": "rm -rf /Applications/zoom.us.app"
+            "type": "string"
           },
           "run_on_success": {
-            "description": "True runs the installation script when the condition passes. False runs it when the condition fails.",
-            "type": "boolean",
-            "example": true
+            "type": "boolean"
+          },
+          "set_group_name": {
+            "type": "boolean"
           },
           "software_icon": {
-            "description": "Icon of the item. Omit to use the default Smart Software icon.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.SoftwareIconRequest"
-              }
-            ]
+            "$ref": "#/components/schemas/instructions_service.Download"
           },
           "status_on_skipped": {
-            "description": "Status reported when the item is skipped: `finished` or `failed`. Defaults to `finished`.",
-            "type": "string",
-            "enum": [
-              "finished",
-              "failed"
-            ],
-            "example": "finished"
+            "type": "string"
           },
-          "version": {
-            "description": "Version number of two or more dot-separated numbers, such as `1.0`.",
-            "type": "string",
-            "example": "1.0"
-          }
+          "tcc_version": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "user_email": {
+            "type": "string"
+          },
+          "version": {}
         }
       },
       "instructions_service.PredefinedConditions": {
@@ -32876,21 +33344,6 @@
           }
         }
       },
-      "instructions_service.ProcessNotRunningCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "process_name": {
-            "description": "Regular expression for a process name. The install is skipped while a running process name matches it. Required when `enabled` is true.",
-            "type": "string",
-            "example": "zoom.us"
-          }
-        }
-      },
       "instructions_service.OsVersionCondition": {
         "type": "object",
         "properties": {
@@ -32915,36 +33368,6 @@
             "description": "macOS version of two or more dot-separated numbers, such as `13.0`. Required when `enabled` is true.",
             "type": "string",
             "example": "10.15.7"
-          }
-        }
-      },
-      "instructions_service.FileExistenceCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "path": {
-            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
-            "type": "string",
-            "example": "/Applications/zoom.us.app.file"
-          }
-        }
-      },
-      "instructions_service.RequiredArchitectureCondition": {
-        "type": "object",
-        "properties": {
-          "apple_silicon": {
-            "description": "When true, install only on Apple Silicon Macs. When false, install only on Intel Macs.",
-            "type": "boolean",
-            "example": true
-          },
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
           }
         }
       },
@@ -32985,13 +33408,90 @@
           }
         }
       },
-      "smart_software.Download": {
+      "instructions_service.ProcessNotRunningCondition": {
         "type": "object",
         "properties": {
-          "id": {
-            "description": "ID of a file in the organization's files.",
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "process_name": {
+            "description": "Regular expression for a process name. The install is skipped while a running process name matches it. Required when `enabled` is true.",
             "type": "string",
-            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
+            "example": "zoom.us"
+          }
+        }
+      },
+      "instructions_service.FileExistenceCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "path": {
+            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
+            "type": "string",
+            "example": "/Applications/zoom.us.app.file"
+          }
+        }
+      },
+      "instructions_service.RequiredArchitectureCondition": {
+        "type": "object",
+        "properties": {
+          "apple_silicon": {
+            "description": "When true, install only on Apple Silicon Macs. When false, install only on Intel Macs.",
+            "type": "boolean",
+            "example": true
+          },
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "instructions_service.Download": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "example": "application/octet-stream"
+          },
+          "created": {
+            "type": "string",
+            "example": "2021-01-01T00:00:00Z"
+          },
+          "file_path": {
+            "type": "string",
+            "example": "https://example.com/path/to/zoom.pkg"
+          },
+          "filename": {
+            "type": "string",
+            "example": "zoom.pkg"
+          },
+          "id": {
+            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
+            "type": "string",
+            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3"
+          },
+          "md5_hash": {
+            "type": "string",
+            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e"
+          },
+          "provider": {
+            "type": "string",
+            "example": "web"
+          },
+          "size": {
+            "type": "integer",
+            "example": 1337
+          },
+          "user_email": {
+            "type": "string",
+            "example": "email@addigy.com"
           }
         }
       },
@@ -33111,6 +33611,12 @@
           }
         }
       },
+      "instructions_service.ProfilePermissions": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
       "instructions_service.ProfileEvent": {
         "type": "object",
         "properties": {
@@ -33168,12 +33674,6 @@
           }
         }
       },
-      "instructions_service.ProfilePermissions": {
-        "type": "object",
-        "additionalProperties": {
-          "type": "string"
-        }
-      },
       "instructions_service.ServiceManagementRule": {
         "type": "object",
         "properties": {
@@ -33188,6 +33688,104 @@
           "rule_value": {
             "description": "Value the rule matches, for example a bundle ID.",
             "type": "string"
+          }
+        }
+      },
+      "smart_software.CreateSmartSoftwareRequest": {
+        "type": "object",
+        "required": [
+          "base_identifier",
+          "version"
+        ],
+        "properties": {
+          "archived": {
+            "description": "When true, the item is archived.",
+            "type": "boolean",
+            "example": false
+          },
+          "base_identifier": {
+            "description": "Name shared by all versions. The item name `<base_identifier> (<version>)` must be unique in the organization (case-insensitive).",
+            "type": "string",
+            "example": "zoom.us"
+          },
+          "category": {
+            "description": "Category of the item. Defaults to `General`.",
+            "type": "string",
+            "example": "Productivity"
+          },
+          "condition": {
+            "description": "Bash script that decides, with `run_on_success`, whether the installation script runs. If neither this nor `predefined_conditions` is set, the installation script runs once per device.",
+            "type": "string",
+            "example": "ls /Applications/zoom.us.app"
+          },
+          "description": {
+            "description": "Description of the software.",
+            "type": "string",
+            "example": "Zoom is a video conferencing software"
+          },
+          "downloads": {
+            "description": "Files the device downloads before the installation script runs.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/smart_software.Download"
+            }
+          },
+          "installation_script": {
+            "description": "Bash script that installs the software. It runs in the item's folder under `/Library/Addigy/ansible/packages/`, which holds the downloads.",
+            "type": "string",
+            "example": "/bin/installer -pkg /path/to/zoom.pkg -target /"
+          },
+          "predefined_conditions": {
+            "description": "Built-in checks added to the start of the condition script.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
+              }
+            ]
+          },
+          "priority": {
+            "description": "Priority of the item. Defaults to 0.",
+            "type": "number",
+            "example": 10
+          },
+          "profiles": {
+            "description": "Privacy, service management and system extension profiles deployed with the software.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.Profile"
+            }
+          },
+          "remove_script": {
+            "description": "Bash script that uninstalls the software.",
+            "type": "string",
+            "example": "rm -rf /Applications/zoom.us.app"
+          },
+          "run_on_success": {
+            "description": "True runs the installation script when the condition passes. False runs it when the condition fails.",
+            "type": "boolean",
+            "example": true
+          },
+          "software_icon": {
+            "description": "Icon of the item. Omit to use the default Smart Software icon.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.SoftwareIconRequest"
+              }
+            ]
+          },
+          "status_on_skipped": {
+            "description": "Status reported when the item is skipped: `finished` or `failed`. Defaults to `finished`.",
+            "type": "string",
+            "enum": [
+              "finished",
+              "failed"
+            ],
+            "example": "finished"
+          },
+          "version": {
+            "description": "Version number of two or more dot-separated numbers, such as `1.0`.",
+            "type": "string",
+            "example": "1.0"
           }
         }
       },
@@ -33210,156 +33808,13 @@
           }
         }
       },
-      "instructions_service.CustomSoftware": {
+      "smart_software.Download": {
         "type": "object",
         "properties": {
-          "archived": {
-            "type": "boolean"
-          },
-          "base_identifier": {
-            "type": "string"
-          },
-          "category": {
-            "type": "string"
-          },
-          "condition": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "downloads": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/instructions_service.Download"
-            }
-          },
-          "fact_identifier": {
-            "type": "string"
-          },
-          "identifier": {
-            "type": "string"
-          },
-          "install": {
-            "type": "boolean"
-          },
-          "installation_script": {
-            "type": "string"
-          },
-          "instruction_id": {
-            "description": "Smart Software ID of this version. Each version has its own ID.",
-            "type": "string"
-          },
-          "is_onboarding_config": {
-            "type": "boolean"
-          },
-          "label": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "ID of the organization that owns the item.",
-            "type": "string"
-          },
-          "os_type": {
-            "type": "string"
-          },
-          "policy_restricted": {
-            "type": "boolean"
-          },
-          "predefined_conditions": {
-            "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
-          },
-          "price_per_device": {
-            "type": "number"
-          },
-          "priority": {
-            "type": "number"
-          },
-          "profiles": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/instructions_service.Profile"
-            }
-          },
-          "provider": {
-            "type": "string"
-          },
-          "public": {
-            "type": "boolean"
-          },
-          "public_software_instruction_id": {
-            "description": "For public software, ID of the original public software item. Self Service assignments use this ID.",
-            "type": "string"
-          },
-          "remove_script": {
-            "type": "string"
-          },
-          "run_on_success": {
-            "type": "boolean"
-          },
-          "set_group_name": {
-            "type": "boolean"
-          },
-          "software_icon": {
-            "$ref": "#/components/schemas/instructions_service.Download"
-          },
-          "status_on_skipped": {
-            "type": "string"
-          },
-          "tcc_version": {
-            "type": "integer"
-          },
-          "type": {
-            "type": "string"
-          },
-          "user_email": {
-            "type": "string"
-          },
-          "version": {}
-        }
-      },
-      "instructions_service.Download": {
-        "type": "object",
-        "properties": {
-          "content_type": {
-            "type": "string",
-            "example": "application/octet-stream"
-          },
-          "created": {
-            "type": "string",
-            "example": "2021-01-01T00:00:00Z"
-          },
-          "file_path": {
-            "type": "string",
-            "example": "https://example.com/path/to/zoom.pkg"
-          },
-          "filename": {
-            "type": "string",
-            "example": "zoom.pkg"
-          },
           "id": {
-            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
+            "description": "ID of a file in the organization's files.",
             "type": "string",
-            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3"
-          },
-          "md5_hash": {
-            "type": "string",
-            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e"
-          },
-          "provider": {
-            "type": "string",
-            "example": "web"
-          },
-          "size": {
-            "type": "integer",
-            "example": 1337
-          },
-          "user_email": {
-            "type": "string",
-            "example": "email@addigy.com"
+            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
           }
         }
       },
@@ -33496,20 +33951,6 @@
           }
         }
       },
-      "response_entities.PaginatedResponse-instructions_service_CustomSoftware": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/instructions_service.CustomSoftware"
-            }
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/response_entities.Metadata"
-          }
-        }
-      },
       "smart_software.SmartSoftwareQueryRequest": {
         "type": "object",
         "required": [
@@ -33597,6 +34038,544 @@
             "description": "Partial name to match. Ignored when shorter than 3 characters.",
             "type": "string",
             "example": "Smart"
+          }
+        }
+      },
+      "response_entities.PaginatedResponse-instructions_service_CustomSoftware": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.CustomSoftware"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "scripts_service.BashScriptsRequest": {
+        "type": "object",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "description": "Saved scripts to create. At least one is required.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/scripts_service.BashScript"
+            }
+          }
+        }
+      },
+      "scripts_service.BashScript": {
+        "type": "object",
+        "required": [
+          "categories",
+          "name",
+          "text"
+        ],
+        "properties": {
+          "categories": {
+            "description": "Categories of the script. At least one is required. Values cannot be empty.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "created_date": {
+            "description": "Creation date and time, in UTC. Set by Addigy.",
+            "type": "string"
+          },
+          "description": {
+            "description": "Description of the script.",
+            "type": "string"
+          },
+          "in_review": {
+            "description": "Whether this version is waiting for community review. Set only in list results.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Script name. Only letters, digits, spaces and underscores are allowed.",
+            "type": "string"
+          },
+          "text": {
+            "description": "Script text, trimmed of leading and trailing whitespace. Empty in list results.",
+            "type": "string",
+            "format": "script"
+          }
+        }
+      },
+      "scripts.UpdateScriptRequest": {
+        "type": "object",
+        "required": [
+          "categories",
+          "id",
+          "name",
+          "text"
+        ],
+        "properties": {
+          "categories": {
+            "description": "Categories of the script. At least one is required. Values cannot be empty.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "description": "Description of the script.",
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the saved script.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Script name. Only letters, digits, spaces and underscores are allowed.",
+            "type": "string"
+          },
+          "text": {
+            "description": "Script text, trimmed of leading and trailing whitespace.",
+            "type": "string",
+            "format": "script"
+          }
+        }
+      },
+      "community.CommunityScriptsQueryResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/community.CommunityScript"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "community.CommunityScript": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "description": "Community script ID. Comments on this script carry it in `item_id`.",
+            "type": "string"
+          },
+          "avg_rating": {
+            "type": "integer"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "commandid": {
+            "description": "ID of the saved script in the author's organization that this community script was shared from.",
+            "type": "string"
+          },
+          "comments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/community.CommunityComment"
+            }
+          },
+          "community_item_identifier": {
+            "type": "string"
+          },
+          "community_version": {
+            "type": "integer"
+          },
+          "company_name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "i_am_owner": {
+            "type": "boolean"
+          },
+          "item_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "number_of_copies": {
+            "type": "integer"
+          },
+          "published_date": {
+            "type": "string"
+          },
+          "rating_count": {
+            "type": "integer"
+          },
+          "submitter_name": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          }
+        }
+      },
+      "community.CommunityComment": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": "string"
+          },
+          "company_name": {
+            "type": "string"
+          },
+          "from_author": {
+            "type": "boolean"
+          },
+          "item_id": {
+            "description": "ID of the community script or fact that the comment is on. `item_type` says which.",
+            "type": "string"
+          },
+          "item_type": {
+            "type": "string"
+          },
+          "submitted_date": {
+            "type": "string"
+          },
+          "user_name": {
+            "type": "string"
+          }
+        }
+      },
+      "community.CommunityScriptsQueryRequest": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Search text and filters. Empty returns every community script that is not disabled.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/community.ScriptsFilter"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Required. Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_fields": {
+            "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`. The last field sets the order.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "community.ScriptsFilter": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "description": "Return only these community script IDs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "script_id_author": {
+            "description": "ID of a community script. Its author is added to `submitter_emails`.",
+            "type": "string"
+          },
+          "search_text": {
+            "description": "Words for a full-text search.",
+            "type": "string"
+          },
+          "submitter_emails": {
+            "description": "Return only scripts shared by these email addresses.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "community.FeaturedCommunityScripts": {
+        "type": "object",
+        "properties": {
+          "highest_rated": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/community.CommunityScript"
+            }
+          },
+          "most_copied": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/community.CommunityScript"
+            }
+          },
+          "most_voted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/community.CommunityScript"
+            }
+          },
+          "newest": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/community.CommunityScript"
+            }
+          }
+        }
+      },
+      "community.CommunityFactsQueryResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/community.CommunityFact"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "community.CommunityFact": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "description": "Community fact ID. Comments on this fact carry it in `item_id`.",
+            "type": "string"
+          },
+          "avg_rating": {
+            "type": "integer"
+          },
+          "comments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/community.CommunityComment"
+            }
+          },
+          "community_fact_id": {
+            "type": "string"
+          },
+          "community_item_identifier": {
+            "type": "string"
+          },
+          "community_version": {
+            "type": "integer"
+          },
+          "company_name": {
+            "type": "string"
+          },
+          "i_am_owner": {
+            "type": "boolean"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "item_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "number_of_copies": {
+            "type": "integer"
+          },
+          "os_architectures": {
+            "type": "object",
+            "properties": {
+              "darwin_amd64": {
+                "$ref": "#/components/schemas/community_service.DarwinAmd64"
+              },
+              "linux_arm": {
+                "$ref": "#/components/schemas/community_service.LinuxArm"
+              }
+            }
+          },
+          "published_date": {
+            "type": "string"
+          },
+          "rating_count": {
+            "type": "integer"
+          },
+          "return_type": {
+            "type": "string"
+          },
+          "submitter_name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          }
+        }
+      },
+      "community_service.DarwinAmd64": {
+        "type": "object",
+        "properties": {
+          "is_supported": {
+            "type": "boolean"
+          },
+          "language": {
+            "type": "string"
+          },
+          "md5_hash": {
+            "type": "string"
+          },
+          "script": {
+            "type": "string"
+          },
+          "shebang": {
+            "type": "string"
+          }
+        }
+      },
+      "community_service.LinuxArm": {
+        "type": "object",
+        "properties": {
+          "is_supported": {
+            "type": "boolean"
+          },
+          "language": {
+            "type": "string"
+          },
+          "md5_hash": {
+            "type": "string"
+          },
+          "script": {
+            "type": "string"
+          },
+          "shebang": {
+            "type": "string"
+          }
+        }
+      },
+      "community.CommunityFactsQueryRequest": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Search text and filters. Empty returns every community fact that is not disabled.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/community.FactsFilter"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Required. Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_fields": {
+            "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`. The last field sets the order.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "community.FactsFilter": {
+        "type": "object",
+        "properties": {
+          "fact_id_author": {
+            "description": "ID of a community fact. Its author is added to `submitter_emails`.",
+            "type": "string"
+          },
+          "ids": {
+            "description": "Return only these community fact IDs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search_text": {
+            "description": "Words for a full-text search.",
+            "type": "string"
+          },
+          "submitter_emails": {
+            "description": "Return only facts shared by these email addresses.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "community.FeaturedCommunityFacts": {
+        "type": "object",
+        "properties": {
+          "highest_rated": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/community.CommunityFact"
+            }
+          },
+          "most_copied": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/community.CommunityFact"
+            }
+          },
+          "most_voted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/community.CommunityFact"
+            }
+          },
+          "newest": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/community.CommunityFact"
+            }
           }
         }
       }
