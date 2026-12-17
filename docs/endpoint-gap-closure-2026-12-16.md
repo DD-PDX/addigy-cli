@@ -54,8 +54,10 @@ No write was sent: the runs never passed `--yes`, so the client refused any writ
   `--query`; `effective-setting --os-type` is case-sensitive (`macOS`). Help text says so.
 - **Reached the API but the tenant has no data or feature:** `o integrations autotask|connectwise
   accounts` (integration not enabled); `o devices tickets` (HTTP 500, same through Addigy's hosted MCP).
-- **Key lacks permission (HTTP 403):** all `o integrations sentinelone` reads, `oa exports sources`,
-  `prebuilt-apps cves summary|table`.
+- **HTTP 403 because the tenant lacks the feature:** all `o integrations sentinelone` reads (no
+  SentinelOne integration) and `prebuilt-apps cves summary|table` (no Prebuilt Apps CVE license).
+  Addigy answers these with 403 rather than a "not enabled" message.
+- **HTTP 403, cause not confirmed:** `oa exports sources` (key permission or license).
 - **Not run:** every write; the sensitive reads (managed admin password, SCIM credentials, device
   location); reads that needed ids the tenant did not have (ticket notes, threat notes, single
   Autotask/ConnectWise account, export download, CVE devices/patch report).
