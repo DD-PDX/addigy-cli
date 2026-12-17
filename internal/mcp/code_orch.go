@@ -1739,10 +1739,30 @@ func handleCodeOrchExecute(ctx context.Context, req mcplib.CallToolRequest) (*mc
 	}
 
 	query := map[string]string{}
-	if ep.Method == "GET" || ep.Method == "DELETE" {
+	if ep.Method == "GET" || (ep.Method == "DELETE" && !codeOrchDeleteWithBody[ep.ID]) {
 		for k, v := range params {
 			query[k] = fmt.Sprintf("%v", v)
 		}
+	}
+
+	// A few hand-added endpoints mix query params into a body method (PUT with
+	// ?external_id=) or take a JSON body on DELETE; route those explicitly.
+	if keys, mixed := codeOrchBodyQueryKeys[ep.ID]; mixed || codeOrchDeleteWithBody[ep.ID] {
+		for _, k := range keys {
+			if v, ok := params[k]; ok {
+				query[k] = fmt.Sprintf("%v", v)
+				delete(params, k)
+			}
+		}
+		var body any
+		if len(params) > 0 || ep.Method != "DELETE" {
+			body = params
+		}
+		data, _, err := c.Request(ep.Method, path, query, body)
+		if err != nil {
+			return mcplib.NewToolResultError(err.Error()), nil
+		}
+		return mcplib.NewToolResultText(string(data)), nil
 	}
 
 	data, err := execEndpointRequest(c, ep.Method, path, query, params)

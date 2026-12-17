@@ -5588,6 +5588,4122 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "o_devices_assign",
+      "description": "Assign devices to policies. Required: organization_id, agent_ids, policy_ids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/devices/assign",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Agent IDs of the devices",
+          "required": true
+        },
+        {
+          "name": "policy_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Policy IDs",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_unassign",
+      "description": "Unassign devices from policies. Required: organization_id, agent_ids, policy_ids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/devices/unassign",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Agent IDs of the devices",
+          "required": true
+        },
+        {
+          "name": "policy_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Policy IDs",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_managed-users",
+      "description": "List the managed admin accounts of a Mac. Required: organization_id, agent_id. Optional: account_name.",
+      "method": "GET",
+      "path": "/o/{organization_id}/devices/{agent_id}/managed-users",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        },
+        {
+          "name": "account_name",
+          "type": "string",
+          "location": "query",
+          "description": "Return only the account with this exact short user name"
+        }
+      ]
+    },
+    {
+      "name": "o_devices_rotate-managed-user-password",
+      "description": "Rotate the password of a managed admin account. Required: organization_id, agent_id, accountName.",
+      "method": "PATCH",
+      "path": "/o/{organization_id}/devices/{agent_id}/managed-users",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        },
+        {
+          "name": "accountName",
+          "type": "string",
+          "location": "body",
+          "description": "Short user name of the managed admin account",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_reveal-managed-user-password",
+      "description": "Reveals the managed admin password associated with a specific device. Required: organization_id, agent_id, account_name.",
+      "method": "GET",
+      "path": "/o/{organization_id}/devices/{agent_id}/managed-users/{account_name}/password",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        },
+        {
+          "name": "account_name",
+          "type": "string",
+          "location": "path",
+          "description": "Account name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_policy-assignments",
+      "description": "List the policies of a device. Required: organization_id, agent_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/devices/{agent_id}/policy-assignments",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_tickets",
+      "description": "List a device's tickets. Required: organization_id, agent_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/devices/{agent_id}/tickets",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_close-ticket",
+      "description": "Close a device's ticket. Required: organization_id, agent_id, ticket_id.",
+      "method": "PUT",
+      "path": "/o/{organization_id}/devices/{agent_id}/tickets/{ticket_id}/close",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        },
+        {
+          "name": "ticket_id",
+          "type": "string",
+          "location": "path",
+          "description": "Ticket id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_devices_delete",
+      "description": "Remove a device from Addigy. Required: organization_id, sn. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/devices/{sn}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "sn",
+          "type": "string",
+          "location": "path",
+          "description": "Sn",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_temp-admins_schedule",
+      "description": "Schedule temporary admin rights for a Mac user. Required: organization_id, agent_id, account_name, end_time, start_time. Optional: device_local_time, reason.",
+      "method": "POST",
+      "path": "/o/{organization_id}/temp-admins/devices/{agent_id}/accounts/{account_name}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        },
+        {
+          "name": "account_name",
+          "type": "string",
+          "location": "path",
+          "description": "Account name",
+          "required": true
+        },
+        {
+          "name": "device_local_time",
+          "type": "boolean",
+          "location": "body",
+          "description": "If true, `start_time` and `end_time` are read as clock times in the Mac's own time zone, whatever..."
+        },
+        {
+          "name": "end_time",
+          "type": "string",
+          "location": "body",
+          "description": "End of the session, as an RFC 3339 timestamp",
+          "required": true
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "location": "body",
+          "description": "Reason the user gets admin rights"
+        },
+        {
+          "name": "start_time",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the session, as an RFC 3339 timestamp",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_temp-admins_cancel",
+      "description": "Cancel a TempAdmin session for a Mac user. Required: organization_id, agent_id, account_name. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/temp-admins/devices/{agent_id}/accounts/{account_name}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "path",
+          "description": "Agent id",
+          "required": true
+        },
+        {
+          "name": "account_name",
+          "type": "string",
+          "location": "path",
+          "description": "Account name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_tickets_notes",
+      "description": "List the notes on a ticket. Required: organization_id, ticket_id, include_internal.",
+      "method": "GET",
+      "path": "/o/{organization_id}/tickets/{ticket_id}/notes",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "ticket_id",
+          "type": "string",
+          "location": "path",
+          "description": "Ticket id",
+          "required": true
+        },
+        {
+          "name": "include_internal",
+          "type": "boolean",
+          "location": "query",
+          "description": "Whether to also return internal notes",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_tickets_add-note",
+      "description": "Add a note to a ticket. Required: organization_id, ticket_id, message.",
+      "method": "POST",
+      "path": "/o/{organization_id}/tickets/{ticket_id}/notes",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "ticket_id",
+          "type": "string",
+          "location": "path",
+          "description": "Ticket id",
+          "required": true
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "location": "body",
+          "description": "Text of the note",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_facts_list",
+      "description": "List available device facts. Required: organization_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/facts",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_facts_get-custom",
+      "description": "Get a custom fact. Required: organization_id, id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/facts/custom/{id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_facts_custom-usage",
+      "description": "Get where a custom fact is used. Required: organization_id, id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/facts/custom/{id}/usage",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_rules",
+      "description": "List all automatic policy assignment rules. Required: organization_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/policies/rules/",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_assign-os-user",
+      "description": "Assign an OS user to a policy. Required: organization_id, policy_id, asset_id.",
+      "method": "POST",
+      "path": "/o/{organization_id}/policies/{policy_id}/os-users/{asset_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "location": "path",
+          "description": "Policy id",
+          "required": true
+        },
+        {
+          "name": "asset_id",
+          "type": "string",
+          "location": "path",
+          "description": "Asset id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_unassign-os-user",
+      "description": "Unassign an OS user from a policy. Required: organization_id, policy_id, asset_id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/policies/{policy_id}/os-users/{asset_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "location": "path",
+          "description": "Policy id",
+          "required": true
+        },
+        {
+          "name": "asset_id",
+          "type": "string",
+          "location": "path",
+          "description": "Asset id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_assign-smart-software",
+      "description": "Assign a Smart Software version to a policy. Required: organization_id, policy_id, asset_id.",
+      "method": "POST",
+      "path": "/o/{organization_id}/policies/{policy_id}/smart-software/{asset_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "location": "path",
+          "description": "Policy id",
+          "required": true
+        },
+        {
+          "name": "asset_id",
+          "type": "string",
+          "location": "path",
+          "description": "Asset id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_unassign-smart-software",
+      "description": "Unassign a Smart Software version from a policy. Required: organization_id, policy_id, asset_id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/policies/{policy_id}/smart-software/{asset_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "location": "path",
+          "description": "Policy id",
+          "required": true
+        },
+        {
+          "name": "asset_id",
+          "type": "string",
+          "location": "path",
+          "description": "Asset id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_prebuilt-apps_create",
+      "description": "Add a Prebuilt App to a policy. Required: organization_id, enforcement_days, policy_id, prebuilt_app_id, prebuilt_app_version_id, provider. Optional: auto_update, run_removal_script, update_only.",
+      "method": "POST",
+      "path": "/o/{organization_id}/policies/prebuilt-apps/configurations",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "auto_update",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the configuration moves to new versions of the app"
+        },
+        {
+          "name": "enforcement_days",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of days, from 0 to 14, that users can defer the install",
+          "required": true
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the policy to add the app to",
+          "required": true
+        },
+        {
+          "name": "prebuilt_app_id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the Prebuilt App that `prebuilt_app_version_id` belongs to",
+          "required": true
+        },
+        {
+          "name": "prebuilt_app_version_id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the version to install, for example the app's `latest_id`",
+          "required": true
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "location": "body",
+          "description": "`prebuilt-app` installs the app through the policy",
+          "required": true
+        },
+        {
+          "name": "run_removal_script",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app's remove script runs on the devices when the app leaves the policy"
+        },
+        {
+          "name": "update_only",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, devices only update the app where it is already installed"
+        }
+      ]
+    },
+    {
+      "name": "o_policies_prebuilt-apps_get",
+      "description": "Get one Prebuilt App configuration. Required: organization_id, id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/policies/prebuilt-apps/configurations/{id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_prebuilt-apps_update",
+      "description": "Update a Prebuilt App configuration. Required: organization_id, id. Optional: assist_onboarding, auto_update, enforcement_days, prebuilt_app_version_id, run_removal_script, update_only.",
+      "method": "PUT",
+      "path": "/o/{organization_id}/policies/prebuilt-apps/configurations/{id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        },
+        {
+          "name": "assist_onboarding",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app is part of Assist onboarding"
+        },
+        {
+          "name": "auto_update",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the configuration moves to new versions of the app"
+        },
+        {
+          "name": "enforcement_days",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of days, from 0 to 14, that users can defer the install"
+        },
+        {
+          "name": "prebuilt_app_version_id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the new version"
+        },
+        {
+          "name": "run_removal_script",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app's remove script runs on the devices when the app leaves the policy"
+        },
+        {
+          "name": "update_only",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, devices only update the app where it is already installed"
+        }
+      ]
+    },
+    {
+      "name": "o_policies_prebuilt-apps_delete",
+      "description": "Remove a Prebuilt App from a policy. Required: organization_id, id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/policies/prebuilt-apps/configurations/{id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_policies_prebuilt-apps-query",
+      "description": "List the catalog apps assigned to policies. Required: page, per_page, sort_direction, sort_field. Optional: query.",
+      "method": "POST",
+      "path": "/oa/policies/prebuilt-apps/configurations/query",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page number, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Configurations per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the configurations to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction",
+          "required": true
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_os-users_delete",
+      "description": "Delete an OS user. Required: organization_id, asset_id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/os-users/{asset_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "asset_id",
+          "type": "string",
+          "location": "path",
+          "description": "Asset id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_smart-software_create",
+      "description": "Create a Smart Software item. Required: organization_id, base_identifier, version. Optional: archived, category, condition, description, downloads, installation_script, predefined_conditions, priority, profiles, remove_script, run_on_success, software_icon, status_on_skipped.",
+      "method": "POST",
+      "path": "/o/{organization_id}/smart-software",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "archived",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the item is archived"
+        },
+        {
+          "name": "base_identifier",
+          "type": "string",
+          "location": "body",
+          "description": "Name shared by all versions",
+          "required": true
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Category of the item"
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "location": "body",
+          "description": "Bash script that decides, with `run_on_success`, whether the installation script runs"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "Description of the software"
+        },
+        {
+          "name": "downloads",
+          "type": "object",
+          "location": "body",
+          "description": "Files the device downloads before the installation script runs"
+        },
+        {
+          "name": "installation_script",
+          "type": "string",
+          "location": "body",
+          "description": "Bash script that installs the software"
+        },
+        {
+          "name": "predefined_conditions",
+          "type": "object",
+          "location": "body",
+          "description": "Built-in checks added to the start of the condition script"
+        },
+        {
+          "name": "priority",
+          "type": "number",
+          "location": "body",
+          "description": "Priority of the item"
+        },
+        {
+          "name": "profiles",
+          "type": "object",
+          "location": "body",
+          "description": "Privacy, service management and system extension profiles deployed with the software"
+        },
+        {
+          "name": "remove_script",
+          "type": "string",
+          "location": "body",
+          "description": "Bash script that uninstalls the software"
+        },
+        {
+          "name": "run_on_success",
+          "type": "boolean",
+          "location": "body",
+          "description": "True runs the installation script when the condition passes"
+        },
+        {
+          "name": "software_icon",
+          "type": "object",
+          "location": "body",
+          "description": "Icon of the item"
+        },
+        {
+          "name": "status_on_skipped",
+          "type": "string",
+          "location": "body",
+          "description": "Status reported when the item is skipped: `finished` or `failed`"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "location": "body",
+          "description": "Version number of two or more dot-separated numbers, such as `1.0`",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_smart-software_get",
+      "description": "Get one Smart Software version. Required: organization_id, id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/smart-software/{id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_smart-software_delete",
+      "description": "Delete one Smart Software version. Required: organization_id, id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/smart-software/{id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_smart-software_new-version",
+      "description": "Create a new version of a Smart Software item. Required: organization_id, id, base_identifier, identifier, version. Optional: archived, category, condition, description, downloads, fact_identifier, install, installation_script, is_onboarding_config, predefined_conditions, price_per_device, priority, profiles, public_software_instruction_id, remove_script, run_on_success, set_group_name, software_icon, status_on_skipped, tcc_version.",
+      "method": "POST",
+      "path": "/o/{organization_id}/smart-software/{id}/new-version",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        },
+        {
+          "name": "archived",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the new version is archived"
+        },
+        {
+          "name": "base_identifier",
+          "type": "string",
+          "location": "body",
+          "description": "Base identifier of the item",
+          "required": true
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Category of the item"
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "location": "body",
+          "description": "Bash script that decides, with `run_on_success`, whether the installation script runs"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "Description of the software"
+        },
+        {
+          "name": "downloads",
+          "type": "object",
+          "location": "body",
+          "description": "Files the device downloads before the installation script runs"
+        },
+        {
+          "name": "fact_identifier",
+          "type": "string",
+          "location": "body",
+          "description": "Fact identifier of the item"
+        },
+        {
+          "name": "identifier",
+          "type": "string",
+          "location": "body",
+          "description": "Identifier saved on the new version, such as the existing version's `identifier`",
+          "required": true
+        },
+        {
+          "name": "install",
+          "type": "boolean",
+          "location": "body",
+          "description": "Install flag of the item"
+        },
+        {
+          "name": "installation_script",
+          "type": "string",
+          "location": "body",
+          "description": "Bash script that installs the software"
+        },
+        {
+          "name": "is_onboarding_config",
+          "type": "boolean",
+          "location": "body",
+          "description": "Onboarding configuration flag of the item"
+        },
+        {
+          "name": "predefined_conditions",
+          "type": "object",
+          "location": "body",
+          "description": "Built-in checks added to the start of the condition script"
+        },
+        {
+          "name": "price_per_device",
+          "type": "number",
+          "location": "body",
+          "description": "Price per device"
+        },
+        {
+          "name": "priority",
+          "type": "number",
+          "location": "body",
+          "description": "Priority of the item"
+        },
+        {
+          "name": "profiles",
+          "type": "object",
+          "location": "body",
+          "description": "Privacy, service management and system extension profiles deployed with the software"
+        },
+        {
+          "name": "public_software_instruction_id",
+          "type": "string",
+          "location": "body",
+          "description": "Public software instruction ID of the item"
+        },
+        {
+          "name": "remove_script",
+          "type": "string",
+          "location": "body",
+          "description": "Bash script that uninstalls the software"
+        },
+        {
+          "name": "run_on_success",
+          "type": "boolean",
+          "location": "body",
+          "description": "True runs the installation script when the condition passes"
+        },
+        {
+          "name": "set_group_name",
+          "type": "boolean",
+          "location": "body",
+          "description": "Set group name flag of the item"
+        },
+        {
+          "name": "software_icon",
+          "type": "object",
+          "location": "body",
+          "description": "Icon of the item"
+        },
+        {
+          "name": "status_on_skipped",
+          "type": "string",
+          "location": "body",
+          "description": "Status reported when the item is skipped: `finished` or `failed`"
+        },
+        {
+          "name": "tcc_version",
+          "type": "integer",
+          "location": "body",
+          "description": "TCC version of the item"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "location": "body",
+          "description": "Version number of the new version: two or more dot-separated numbers, such as `1.1`",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_smart-software_query",
+      "description": "List or find Smart Software items. Required: page, per_page, sort_direction, sort_field. Optional: query.",
+      "method": "POST",
+      "path": "/oa/smart-software/query",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page number, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the items to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction",
+          "required": true
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by, for example `name`",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_scripts_create",
+      "description": "Create saved scripts in the script library. Required: organization_id, commands.",
+      "method": "POST",
+      "path": "/o/{organization_id}/scripts",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "commands",
+          "type": "object",
+          "location": "body",
+          "description": "Saved scripts to create",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_scripts_update",
+      "description": "Update a saved script in the script library. Required: organization_id, categories, id, name, text. Optional: description.",
+      "method": "PUT",
+      "path": "/o/{organization_id}/scripts",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "categories",
+          "type": "array",
+          "location": "body",
+          "description": "Categories of the script",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "Description of the script"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the saved script",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Script name",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "location": "body",
+          "description": "Script text, trimmed of leading and trailing whitespace",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_community_scripts_query",
+      "description": "Search Addigy Community scripts. Required: page, per_page, sort_direction. Optional: query, sort_fields.",
+      "method": "POST",
+      "path": "/oa/community/scripts/query",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Search text and filters"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction",
+          "required": true
+        },
+        {
+          "name": "sort_fields",
+          "type": "array",
+          "location": "body",
+          "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`"
+        }
+      ]
+    },
+    {
+      "name": "oa_community_scripts_featured",
+      "description": "List featured Addigy Community scripts.",
+      "method": "GET",
+      "path": "/oa/community/scripts/featured",
+      "params": []
+    },
+    {
+      "name": "oa_community_scripts_get",
+      "description": "Get one Addigy Community script. Required: id.",
+      "method": "GET",
+      "path": "/oa/community/scripts/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_community_facts_query",
+      "description": "Search Addigy Community facts. Required: page, per_page, sort_direction. Optional: query, sort_fields.",
+      "method": "POST",
+      "path": "/oa/community/facts/query",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Search text and filters"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction",
+          "required": true
+        },
+        {
+          "name": "sort_fields",
+          "type": "array",
+          "location": "body",
+          "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`"
+        }
+      ]
+    },
+    {
+      "name": "oa_community_facts_featured",
+      "description": "List featured Addigy Community facts.",
+      "method": "GET",
+      "path": "/oa/community/facts/featured",
+      "params": []
+    },
+    {
+      "name": "oa_community_facts_get",
+      "description": "Get one Addigy Community fact. Required: id.",
+      "method": "GET",
+      "path": "/oa/community/facts/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_query",
+      "description": "Search end users. Required: organization_id, page, per_page. Optional: query, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/query",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the end users to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by, for example `display_name`"
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_get",
+      "description": "Get an end user. Required: organization_id, end_user_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/end-users/{end_user_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "end_user_id",
+          "type": "string",
+          "location": "path",
+          "description": "End user id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_groups",
+      "description": "Search end user groups. Required: organization_id, page, per_page. Optional: query, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/groups/query",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the end user groups to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by, for example `display_name`"
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_devices",
+      "description": "Search end user device assignments. Required: organization_id, page, per_page. Optional: query, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/devices/query",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the assignments to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by"
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_device-imports",
+      "description": "List end user device imports. Required: organization_id, page, per_page. Optional: query, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/devices/import/metadata/query",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the imports to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction: `desc` for descending, any other value for ascending"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by, such as `filename`, `requested_timestamp`, `processed_timestamp` or `status`"
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_assign-device",
+      "description": "Assign a device to an end user. Required: organization_id, agent_id, end_user_id.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/devices",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "end_user_id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the end user",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_unassign-devices",
+      "description": "Unassign devices from an end user. Required: organization_id, end_user_id. Optional: agent_ids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/devices/delete",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Agent IDs of the devices to unassign"
+        },
+        {
+          "name": "end_user_id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the end user",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_get",
+      "description": "Get SCIM credentials. Required: organization_id, external_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/end-users/scim",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "location": "query",
+          "description": "External ID of the SCIM credentials to retrieve",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_query",
+      "description": "Query SCIM credentials. Required: organization_id, page, per_page. Optional: query, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/scim/query",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "query"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "sort_direction"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "sort_field"
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_enable",
+      "description": "Enable SCIM integration to manage end users. Required: organization_id, name.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/scim",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name of the SCIM integration",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_rename",
+      "description": "Rename a SCIM integration. Required: organization_id, external_id, name.",
+      "method": "PUT",
+      "path": "/o/{organization_id}/end-users/scim",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "location": "query",
+          "description": "External ID of the SCIM integration, the `tenant.connection_id` of its end users",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "New name of the SCIM integration",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_rotate-token",
+      "description": "Rotate SCIM token. Required: organization_id, external_id.",
+      "method": "PUT",
+      "path": "/o/{organization_id}/end-users/scim/rotate-token",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "location": "query",
+          "description": "External ID of the SCIM credentials to rotate",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_delete",
+      "description": "Delete SCIM integrations. Required: organization_id, external_ids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/end-users/scim/delete",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "external_ids",
+          "type": "array",
+          "location": "body",
+          "description": "External IDs of the SCIM integrations to delete, matching `tenant.connection_id`",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_end-users_scim_disable-all",
+      "description": "Remove all SCIM integrations. Required: organization_id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/end-users/scim",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_alerts_stats_levels",
+      "description": "Count received alerts by level. Optional: agent_ids, category, end_date, ids, name_contains, remediation_status, start_date, statuses.",
+      "method": "POST",
+      "path": "/oa/alerts/stats/levels/query",
+      "params": [
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts raised on these devices, by Addigy agent ID"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts in this monitoring item category"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "body",
+          "description": "End of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only these received alert IDs"
+        },
+        {
+          "name": "name_contains",
+          "type": "string",
+          "location": "body",
+          "description": "Case-insensitive regular expression that the alert name must match"
+        },
+        {
+          "name": "remediation_status",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts whose automatic remediation is in this state"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "statuses",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts in these statuses"
+        }
+      ]
+    },
+    {
+      "name": "oa_alerts_stats_names",
+      "description": "Count received alerts per monitoring item. Optional: agent_ids, category, end_date, ids, name_contains, remediation_status, start_date, statuses.",
+      "method": "POST",
+      "path": "/oa/alerts/stats/names/query",
+      "params": [
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts raised on these devices, by Addigy agent ID"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts in this monitoring item category"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "body",
+          "description": "End of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only these received alert IDs"
+        },
+        {
+          "name": "name_contains",
+          "type": "string",
+          "location": "body",
+          "description": "Case-insensitive regular expression that the alert name must match"
+        },
+        {
+          "name": "remediation_status",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts whose automatic remediation is in this state"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "statuses",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts in these statuses"
+        }
+      ]
+    },
+    {
+      "name": "oa_alerts_stats_remediations",
+      "description": "Count received alerts by remediation result. Optional: agent_ids, category, end_date, ids, name_contains, remediation_status, start_date, statuses.",
+      "method": "POST",
+      "path": "/oa/alerts/stats/remediations/query",
+      "params": [
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts raised on these devices, by Addigy agent ID"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts in this monitoring item category"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "body",
+          "description": "End of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only these received alert IDs"
+        },
+        {
+          "name": "name_contains",
+          "type": "string",
+          "location": "body",
+          "description": "Case-insensitive regular expression that the alert name must match"
+        },
+        {
+          "name": "remediation_status",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts whose automatic remediation is in this state"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "statuses",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts in these statuses"
+        }
+      ]
+    },
+    {
+      "name": "oa_alerts_stats_statuses",
+      "description": "Count received alerts by status. Optional: agent_ids, category, end_date, ids, name_contains, remediation_status, start_date, statuses.",
+      "method": "POST",
+      "path": "/oa/alerts/stats/statuses/query",
+      "params": [
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts raised on these devices, by Addigy agent ID"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts in this monitoring item category"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "body",
+          "description": "End of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only these received alert IDs"
+        },
+        {
+          "name": "name_contains",
+          "type": "string",
+          "location": "body",
+          "description": "Case-insensitive regular expression that the alert name must match"
+        },
+        {
+          "name": "remediation_status",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts whose automatic remediation is in this state"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "statuses",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts in these statuses"
+        }
+      ]
+    },
+    {
+      "name": "oa_alerts_stats_users",
+      "description": "Count resolved alerts per user. Optional: agent_ids, category, end_date, ids, name_contains, remediation_status, start_date, statuses.",
+      "method": "POST",
+      "path": "/oa/alerts/stats/users/query",
+      "params": [
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts raised on these devices, by Addigy agent ID"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts in this monitoring item category"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "body",
+          "description": "End of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only these received alert IDs"
+        },
+        {
+          "name": "name_contains",
+          "type": "string",
+          "location": "body",
+          "description": "Case-insensitive regular expression that the alert name must match"
+        },
+        {
+          "name": "remediation_status",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts whose automatic remediation is in this state"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "statuses",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts in these statuses"
+        }
+      ]
+    },
+    {
+      "name": "system-updates_installed-ddm",
+      "description": "Get the OS updates a device installed through DDM. Required: device_uuid. Optional: from, to.",
+      "method": "GET",
+      "path": "/system-updates/installed/ddm",
+      "params": [
+        {
+          "name": "device_uuid",
+          "type": "string",
+          "location": "query",
+          "description": "UDID of the device",
+          "required": true
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "Only return updates installed at or after this RFC3339 timestamp, for example 2026-03-15T19:02:31..."
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "Only return updates installed at or before this RFC3339 timestamp, for example 2026-06-15T19:02:3..."
+        }
+      ]
+    },
+    {
+      "name": "system-updates_device-updates",
+      "description": "Get the OS updates Apple offers a device. Required: agent_id.",
+      "method": "GET",
+      "path": "/system-updates/updates",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "query",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "system-updates_catalog",
+      "description": "Get all OS updates in the Apple catalog.",
+      "method": "GET",
+      "path": "/system-updates/updates/available",
+      "params": []
+    },
+    {
+      "name": "o_ddm-updates_effective-setting",
+      "description": "Get the software update setting that applies to a device. Required: organization_id, agent_id, os_type.",
+      "method": "GET",
+      "path": "/o/{organization_id}/ddm-updates/devices/effective-setting",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "query",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "os_type",
+          "type": "string",
+          "location": "query",
+          "description": "One of macOS, iOS, iPadOS, tvOS (case-sensitive)",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_ddm-updates_pending-updates",
+      "description": "Get the pending DDM software updates of devices. Required: organization_id, device_uuids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/ddm-updates/devices/status/pending-updates",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "device_uuids",
+          "type": "array",
+          "location": "body",
+          "description": "UDIDs of the devices to check",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_ddm_device-statuses",
+      "description": "Get the DDM status reports of devices. Required: organization_id. Optional: after, includeUserChannel, limit, policyIds, statuses, udids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/ddm/devices/statuses",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "after",
+          "type": "string",
+          "location": "body",
+          "description": "Cursor for the next page, from the `X-Next-After` header of the previous response"
+        },
+        {
+          "name": "includeUserChannel",
+          "type": "boolean",
+          "location": "body",
+          "description": "Whether to also return user-channel entries, which have a `user_id`"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "body",
+          "description": "Maximum number of status reports per page, 1 to 2000"
+        },
+        {
+          "name": "policyIds",
+          "type": "array",
+          "location": "body",
+          "description": "Policy IDs whose devices to return"
+        },
+        {
+          "name": "statuses",
+          "type": "array",
+          "location": "body",
+          "description": "Status sections to include, such as `device` or `softwareUpdate`"
+        },
+        {
+          "name": "udids",
+          "type": "array",
+          "location": "body",
+          "description": "UDIDs of the devices to return"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_erase",
+      "description": "Erases an MDM device. Required: device_uuid. Optional: disallow_proximity_setup, obliteration_behavior, pin, preserve_data_plan. Destructive.",
+      "method": "POST",
+      "path": "/mdm/commands/erase-device",
+      "params": [
+        {
+          "name": "device_uuid",
+          "type": "string",
+          "location": "body",
+          "description": "device_uuid",
+          "required": true
+        },
+        {
+          "name": "disallow_proximity_setup",
+          "type": "boolean",
+          "location": "body",
+          "description": "disallow_proximity_setup"
+        },
+        {
+          "name": "obliteration_behavior",
+          "type": "string",
+          "location": "body",
+          "description": "obliteration_behavior"
+        },
+        {
+          "name": "pin",
+          "type": "string",
+          "location": "body",
+          "description": "pin"
+        },
+        {
+          "name": "preserve_data_plan",
+          "type": "boolean",
+          "location": "body",
+          "description": "preserve_data_plan"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_lock",
+      "description": "Lock a device. Required: agent_id. Optional: message, phone_number, pin. Destructive.",
+      "method": "POST",
+      "path": "/mdm/commands/device/lock",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "location": "body",
+          "description": "Text shown on the lock screen"
+        },
+        {
+          "name": "phone_number",
+          "type": "string",
+          "location": "body",
+          "description": "Phone number shown on the lock screen"
+        },
+        {
+          "name": "pin",
+          "type": "string",
+          "location": "body",
+          "description": "Six-digit PIN, digits only"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_shutdown",
+      "description": "Shutdown MDM device. Required: agent_id. Destructive.",
+      "method": "POST",
+      "path": "/mdm/commands/device/shutdown",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_lost-mode-enable",
+      "description": "Turn on Lost Mode on an iPhone or iPad. Required: agent_id. Optional: footnote, message, phone_number.",
+      "method": "POST",
+      "path": "/mdm/commands/device/lost-mode/enable",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "footnote",
+          "type": "string",
+          "location": "body",
+          "description": "Footnote shown on the screen of the lost device"
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "location": "body",
+          "description": "Text shown on the screen of the lost device"
+        },
+        {
+          "name": "phone_number",
+          "type": "string",
+          "location": "body",
+          "description": "Phone number shown on the screen of the lost device"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_lost-mode-disable",
+      "description": "Turn off Lost Mode on an iPhone or iPad. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/lost-mode/disable",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_lost-mode-play-sound",
+      "description": "Play the Lost Mode sound on a device. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/lost-mode/play-sound",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_location",
+      "description": "Get the last known location of a device. Optional: agent_id, device_uuid.",
+      "method": "GET",
+      "path": "/mdm/commands/device/lost-mode/location",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "query",
+          "description": "Addigy agent ID of the device"
+        },
+        {
+          "name": "device_uuid",
+          "type": "string",
+          "location": "query",
+          "description": "UDID of the device"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_request-location",
+      "description": "Ask a device to report its location. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/lost-mode/location",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_clear-passcode",
+      "description": "Clear the passcode of an iPhone or iPad. Optional: agent_id, device_uuid. Destructive.",
+      "method": "DELETE",
+      "path": "/mdm/commands/device-passcode",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "query",
+          "description": "Addigy agent ID of the device"
+        },
+        {
+          "name": "device_uuid",
+          "type": "string",
+          "location": "query",
+          "description": "UDID of the device"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_clear-restrictions-password",
+      "description": "Clear the restrictions passcode of an iPhone or iPad. Optional: agent_id, device_uuid. Destructive.",
+      "method": "DELETE",
+      "path": "/mdm/commands/device/restrictions/password",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "query",
+          "description": "Addigy agent ID of the device"
+        },
+        {
+          "name": "device_uuid",
+          "type": "string",
+          "location": "query",
+          "description": "UDID of the device"
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_rotate-filevault-key",
+      "description": "Rotate the FileVault recovery key of a Mac. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/filevault/key/rotate",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_unlock-user",
+      "description": "Unlock a user account on a Mac. Required: agent_id, username.",
+      "method": "POST",
+      "path": "/mdm/commands/device-user/unlock",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "location": "body",
+          "description": "Short name of the local user account to unlock",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_remote-desktop-enable",
+      "description": "Turn on Remote Desktop on a Mac. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/remote-desktop/enable",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_remote-desktop-disable",
+      "description": "Turn off Remote Desktop on a Mac. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/remote-desktop/disable",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_airplay-start",
+      "description": "Start AirPlay screen mirroring. Required: agent_id, scan_time. Optional: destination_device_id, destination_name, password.",
+      "method": "POST",
+      "path": "/mdm/commands/device/airplay/request",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "destination_device_id",
+          "type": "string",
+          "location": "body",
+          "description": "Device ID of the AirPlay destination"
+        },
+        {
+          "name": "destination_name",
+          "type": "string",
+          "location": "body",
+          "description": "Name of the AirPlay destination to mirror to"
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "location": "body",
+          "description": "Password of the AirPlay destination, if one is required"
+        },
+        {
+          "name": "scan_time",
+          "type": "integer",
+          "location": "body",
+          "description": "Seconds the device scans for the destination, from 10 to 300",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_airplay-stop",
+      "description": "Stop AirPlay screen mirroring. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/airplay/stop",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_device_refresh-users",
+      "description": "Refresh the user list of a Mac or Shared iPad. Required: agent_id.",
+      "method": "POST",
+      "path": "/mdm/commands/device/user/list",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_app-analytics",
+      "description": "Turn app analytics sharing on or off. Required: agent_id, app_analytics.",
+      "method": "POST",
+      "path": "/mdm/settings/app_analytics",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "app_analytics",
+          "type": "boolean",
+          "location": "body",
+          "description": "True turns app analytics on",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_bluetooth",
+      "description": "Turn Bluetooth on or off. Required: agent_id, bluetooth.",
+      "method": "POST",
+      "path": "/mdm/settings/bluetooth",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "bluetooth",
+          "type": "boolean",
+          "location": "body",
+          "description": "True turns Bluetooth on",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_data-roaming",
+      "description": "Turn data roaming on or off. Required: agent_id, data_roaming.",
+      "method": "POST",
+      "path": "/mdm/settings/data_roaming",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "data_roaming",
+          "type": "boolean",
+          "location": "body",
+          "description": "True turns data roaming on",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_diagnostic-submission",
+      "description": "Turn diagnostic submission on or off. Required: agent_id, diagnostic_submission.",
+      "method": "POST",
+      "path": "/mdm/settings/diagnostic_submission",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "diagnostic_submission",
+          "type": "boolean",
+          "location": "body",
+          "description": "True turns diagnostic submission on",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_personal-hotspot",
+      "description": "Turn Personal Hotspot on or off. Required: agent_id, personal-hotspot.",
+      "method": "POST",
+      "path": "/mdm/settings/personal_hotspot",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "personal-hotspot",
+          "type": "boolean",
+          "location": "body",
+          "description": "True turns Personal Hotspot on",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_voice-roaming",
+      "description": "Turn voice roaming on or off. Required: agent_id, voice-roaming.",
+      "method": "POST",
+      "path": "/mdm/settings/voice_roaming",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "voice-roaming",
+          "type": "boolean",
+          "location": "body",
+          "description": "True turns voice roaming on",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_device-name",
+      "description": "Rename a device. Required: agent_id, device_name. Optional: host_name.",
+      "method": "POST",
+      "path": "/mdm/settings/device/name",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "device_name",
+          "type": "string",
+          "location": "body",
+          "description": "New name of the device",
+          "required": true
+        },
+        {
+          "name": "host_name",
+          "type": "string",
+          "location": "body",
+          "description": "New host name of the device"
+        }
+      ]
+    },
+    {
+      "name": "mdm_settings_wallpaper",
+      "description": "Set the wallpaper of a device. Required: agent_id, image, where.",
+      "method": "POST",
+      "path": "/mdm/settings/wallpaper",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "location": "body",
+          "description": "Wallpaper image, Base64-encoded",
+          "required": true
+        },
+        {
+          "name": "where",
+          "type": "integer",
+          "location": "body",
+          "description": "Where to show the image: `1` for the Lock Screen, `2` for the Home Screen, `3` for both",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "mdm_profiles_update-payloads",
+      "description": "Update an MDM configuration profile. Required: body.",
+      "method": "PUT",
+      "path": "/mdm/configurations/profiles/payloads",
+      "params": [
+        {
+          "name": "body",
+          "type": "object",
+          "location": "body",
+          "description": "Free-form JSON request body",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_autotask_accounts",
+      "description": "Find Autotask accounts. Required: organization_id. Optional: phrase.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/autotask/accounts",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "phrase",
+          "type": "string",
+          "location": "query",
+          "description": "Text to search for in Autotask account names"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_autotask_account",
+      "description": "Get one Autotask account. Required: organization_id, account_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/autotask/accounts/{account_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "account_id",
+          "type": "string",
+          "location": "path",
+          "description": "Account id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_connectwise_accounts",
+      "description": "Find ConnectWise accounts. Required: organization_id. Optional: phrase.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/connectwise/accounts",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "phrase",
+          "type": "string",
+          "location": "query",
+          "description": "Text to search for in ConnectWise account names"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_connectwise_account",
+      "description": "Get one ConnectWise account. Required: organization_id, account_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/connectwise/accounts/{account_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "account_id",
+          "type": "string",
+          "location": "path",
+          "description": "Account id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_account",
+      "description": "Get the SentinelOne account and licenses. Required: organization_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/account",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_status",
+      "description": "Check whether the SentinelOne integration is enabled. Required: organization_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/status",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_activities",
+      "description": "List the SentinelOne activity log. Required: organization_id. Optional: threat_ids, site_ids, alert_ids, created_at_gt, limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/activities",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "threat_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only activities of these threat IDs"
+        },
+        {
+          "name": "site_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only results from these site IDs"
+        },
+        {
+          "name": "alert_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only activities of these alert IDs"
+        },
+        {
+          "name": "created_at_gt",
+          "type": "string",
+          "location": "query",
+          "description": "Return only activities created after this UTC time in RFC 3339 format, such as `2024-01-31T00:00:..."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_alerts",
+      "description": "List SentinelOne alerts. Required: organization_id. Optional: site_ids, severity, created_at_gt, limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/alerts",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "site_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only results from these site IDs"
+        },
+        {
+          "name": "severity",
+          "type": "array",
+          "location": "query",
+          "description": "Return only alerts with these SentinelOne severity levels"
+        },
+        {
+          "name": "created_at_gt",
+          "type": "string",
+          "location": "query",
+          "description": "Return only alerts created after this UTC time in RFC 3339 format, such as `2024-01-31T00:00:00Z`"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_sites",
+      "description": "List the SentinelOne sites. Required: organization_id. Optional: name, skip, limit.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/sites",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "query",
+          "description": "Return only sites whose name contains this text"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of sites to skip"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of sites per page"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_threats",
+      "description": "List SentinelOne threats. Required: organization_id. Optional: sentinelone_devices_uuid, site_ids, confidence_levels, confidence_levels_nin, created_at_gt, limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/threats",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "sentinelone_devices_uuid",
+          "type": "array",
+          "location": "query",
+          "description": "Return only threats on these devices, by SentinelOne agent ID"
+        },
+        {
+          "name": "site_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only results from these site IDs"
+        },
+        {
+          "name": "confidence_levels",
+          "type": "array",
+          "location": "query",
+          "description": "Return only threats with these SentinelOne confidence levels"
+        },
+        {
+          "name": "confidence_levels_nin",
+          "type": "array",
+          "location": "query",
+          "description": "Exclude threats with these SentinelOne confidence levels"
+        },
+        {
+          "name": "created_at_gt",
+          "type": "string",
+          "location": "query",
+          "description": "Return only threats created after this UTC time in RFC 3339 format, such as `2024-01-31T00:00:00Z`"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_threat-notes",
+      "description": "List the notes of a SentinelOne threat. Required: organization_id, threat_id. Optional: limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/threats/{threat_id}/notes",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "threat_id",
+          "type": "string",
+          "location": "path",
+          "description": "Threat id",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_vulnerable-apps",
+      "description": "List the vulnerable applications that SentinelOne found. Required: organization_id. Optional: site_ids, highest_severities, limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/vulnerabilities/applications",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "site_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only results from these site IDs"
+        },
+        {
+          "name": "highest_severities",
+          "type": "array",
+          "location": "query",
+          "description": "Return only applications whose `highestSeverity` is one of these values"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_cves",
+      "description": "List the CVEs of vulnerable applications. Required: organization_id. Optional: application_ids, site_ids, severities, limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/vulnerabilities/cves",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "application_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only CVEs of these applications, by the `applicationId` from the vulnerable applications list"
+        },
+        {
+          "name": "site_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only results from these site IDs"
+        },
+        {
+          "name": "severities",
+          "type": "array",
+          "location": "query",
+          "description": "Return only CVEs whose `severity` is one of these values"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_vulnerable-endpoints",
+      "description": "List the devices that have a vulnerable application. Required: organization_id. Optional: application_ids, site_ids, limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/vulnerabilities/endpoints",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "application_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only endpoints that have these applications, by the `applicationId` from the vulnerable ap..."
+        },
+        {
+          "name": "site_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only results from these site IDs"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_scan",
+      "description": "Start a SentinelOne vulnerability scan. Required: organization_id.",
+      "method": "POST",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/vulnerabilities/scan",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_integrations_entra-ca_accounts-status",
+      "description": "Check if the Microsoft Conditional Access connections are enabled. Optional: policy_ids.",
+      "method": "POST",
+      "path": "/oa/integrations/entra-ca/accounts/status/query",
+      "params": [
+        {
+          "name": "policy_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Policy IDs"
+        }
+      ]
+    },
+    {
+      "name": "configuration_whoami",
+      "description": "Get the organization and name of the calling API key.",
+      "method": "GET",
+      "path": "/configuration/whoami",
+      "params": []
+    },
+    {
+      "name": "events_query",
+      "description": "Get system events. Optional: from_date_time, options, page, per_page, queries, search_after, sort_direction, to_date_time.",
+      "method": "POST",
+      "path": "/events/query",
+      "params": [
+        {
+          "name": "from_date_time",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the time range, as an RFC 3339 date-time"
+        },
+        {
+          "name": "options",
+          "type": "object",
+          "location": "body",
+          "description": "`highlight` marks the matched text in `highlights` when listing events"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page"
+        },
+        {
+          "name": "queries",
+          "type": "object",
+          "location": "body",
+          "description": "Text searches that every returned event must match"
+        },
+        {
+          "name": "search_after",
+          "type": "integer",
+          "location": "body",
+          "description": "Paging cursor for listing events: the `search_after` value from the previous response"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort order of the listed events by date: `desc` for newest first or `asc` for oldest first"
+        },
+        {
+          "name": "to_date_time",
+          "type": "string",
+          "location": "body",
+          "description": "End of the time range, as an RFC 3339 date-time"
+        }
+      ]
+    },
+    {
+      "name": "managed-app-configurations_assign",
+      "description": "Assign or unassign a managed app configuration. Required: bundle_id, location_id. Optional: is_assigned.",
+      "method": "PUT",
+      "path": "/managed-app-configurations/assign",
+      "params": [
+        {
+          "name": "bundle_id",
+          "type": "string",
+          "location": "body",
+          "description": "Bundle ID of the app",
+          "required": true
+        },
+        {
+          "name": "is_assigned",
+          "type": "boolean",
+          "location": "body",
+          "description": "If true, assigns the configuration to the app"
+        },
+        {
+          "name": "location_id",
+          "type": "string",
+          "location": "body",
+          "description": "Apps & Books location ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "managed-app-configurations_search",
+      "description": "List the managed app configurations of a location. Required: location_id.",
+      "method": "GET",
+      "path": "/managed-app-configurations/search",
+      "params": [
+        {
+          "name": "location_id",
+          "type": "string",
+          "location": "query",
+          "description": "Apps & Books location ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_files_delete",
+      "description": "Delete an uploaded file. Required: organization_id, file_id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/files/{file_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "file_id",
+          "type": "string",
+          "location": "path",
+          "description": "File id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_files_get",
+      "description": "Get one uploaded file by ID. Required: file_id.",
+      "method": "GET",
+      "path": "/oa/files/{file_id}",
+      "params": [
+        {
+          "name": "file_id",
+          "type": "string",
+          "location": "path",
+          "description": "File id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_exports_sources",
+      "description": "Get the data sources available for export.",
+      "method": "GET",
+      "path": "/oa/exports/sources",
+      "params": []
+    },
+    {
+      "name": "oa_exports_download",
+      "description": "Export the data of a source. Required: source_id, date_start, date_end. Optional: policy_ids.",
+      "method": "GET",
+      "path": "/oa/exports/sources/{source_id}/download",
+      "params": [
+        {
+          "name": "source_id",
+          "type": "string",
+          "location": "path",
+          "description": "Source id",
+          "required": true
+        },
+        {
+          "name": "date_start",
+          "type": "string",
+          "location": "query",
+          "description": "First day to export, as `YYYY-MM-DD`",
+          "required": true
+        },
+        {
+          "name": "date_end",
+          "type": "string",
+          "location": "query",
+          "description": "Last day to export, as `YYYY-MM-DD`",
+          "required": true
+        },
+        {
+          "name": "policy_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Policy IDs to filter the data by, separated by commas"
+        }
+      ]
+    },
+    {
+      "name": "oa_installed-apps_query",
+      "description": "List installed applications reported by the Addigy agent. Required: page, per_page, sort_direction, sort_field. Optional: query.",
+      "method": "POST",
+      "path": "/oa/installed-apps/agent/query",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page to return, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the Macs and applications to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction",
+          "required": true
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by, such as `name`",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "prebuilt-apps_cves_summary",
+      "description": "Get a CVE summary for prebuilt apps. Optional: policy_ids, top_apps_limit.",
+      "method": "POST",
+      "path": "/prebuilt-apps/cves/dashboard-summary",
+      "params": [
+        {
+          "name": "policy_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Policy IDs to limit the summary to"
+        },
+        {
+          "name": "top_apps_limit",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of apps to return in `top_apps`, at least 1"
+        }
+      ]
+    },
+    {
+      "name": "prebuilt-apps_cves_table",
+      "description": "Get CVEs affecting prebuilt apps. Optional: kev_only, page, per_page, policy_ids, search_text, severity, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/prebuilt-apps/cves/table",
+      "params": [
+        {
+          "name": "kev_only",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, returns only CVEs in CISA's Known Exploited Vulnerabilities catalog"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page number, starting at 1"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Rows per page, from 1 to 100"
+        },
+        {
+          "name": "policy_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Policy IDs to limit the rows to"
+        },
+        {
+          "name": "search_text",
+          "type": "string",
+          "location": "body",
+          "description": "Text to find in the CVE ID or app name"
+        },
+        {
+          "name": "severity",
+          "type": "string",
+          "location": "body",
+          "description": "Severity to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by"
+        }
+      ]
+    },
+    {
+      "name": "prebuilt-apps_cves_devices",
+      "description": "Get the devices affected by a CVE. Required: cve_id, prebuilt_app_version_id. Optional: agent_ids, page, per_page, sort_direction, sort_field.",
+      "method": "POST",
+      "path": "/prebuilt-apps/cves/{cve_id}/devices",
+      "params": [
+        {
+          "name": "cve_id",
+          "type": "string",
+          "location": "path",
+          "description": "Cve id",
+          "required": true
+        },
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Agent IDs of the devices to list"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page number, starting at 1"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Devices per page, from 1 to 100"
+        },
+        {
+          "name": "prebuilt_app_version_id",
+          "type": "string",
+          "location": "body",
+          "description": "Affected app version, the `prebuilt_app_version_id` of a CVE row",
+          "required": true
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction"
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by"
+        }
+      ]
+    },
+    {
+      "name": "prebuilt-apps_cves_patch-report",
+      "description": "Get the patch report for a CVE. Required: cve_id, prebuilt_app_version_id. Optional: agent_ids.",
+      "method": "POST",
+      "path": "/prebuilt-apps/cves/{cve_id}/patch-report",
+      "params": [
+        {
+          "name": "cve_id",
+          "type": "string",
+          "location": "path",
+          "description": "Cve id",
+          "required": true
+        },
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Agent IDs of the devices to cover"
+        },
+        {
+          "name": "prebuilt_app_version_id",
+          "type": "string",
+          "location": "body",
+          "description": "Affected app version, the `prebuilt_app_version_id` of a CVE row",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "prebuilt-apps_cves_exclude",
+      "description": "Exclude a device from a CVE. Required: agent_id, cve_id, prebuilt_app_version_id, reasoning.",
+      "method": "POST",
+      "path": "/prebuilt-apps/cves/exclusions",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Agent ID of the device to exclude",
+          "required": true
+        },
+        {
+          "name": "cve_id",
+          "type": "string",
+          "location": "body",
+          "description": "CVE ID, the `cve_id` of a CVE row",
+          "required": true
+        },
+        {
+          "name": "prebuilt_app_version_id",
+          "type": "string",
+          "location": "body",
+          "description": "Affected app version, the `prebuilt_app_version_id` of the same CVE row",
+          "required": true
+        },
+        {
+          "name": "reasoning",
+          "type": "string",
+          "location": "body",
+          "description": "Why the device is excluded, up to 512 characters",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "prebuilt-apps_cves_remove-exclusion",
+      "description": "Remove a device's CVE exclusion. Required: agent_id, cve_id, prebuilt_app_version_id. Destructive.",
+      "method": "DELETE",
+      "path": "/prebuilt-apps/cves/exclusions",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "body",
+          "description": "Agent ID of the excluded device",
+          "required": true
+        },
+        {
+          "name": "cve_id",
+          "type": "string",
+          "location": "body",
+          "description": "CVE ID of the exclusion, the `cve_id` of a CVE row",
+          "required": true
+        },
+        {
+          "name": "prebuilt_app_version_id",
+          "type": "string",
+          "location": "body",
+          "description": "Affected app version of the exclusion, the `prebuilt_app_version_id` of the same CVE row",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "self-service-configurations_update",
+      "description": "Update a Self Service configuration. Required: name. Optional: allow_location_tracking, app_logo, asset_version, beta_program_acknowledgement, beta_program_enabled, dark_mode_app_logo, description, display_mode, dock_icon, enrollment_trigger, exit_code, filevault_prompt_text, grace_period, hide_chat, home_screen_address, home_screen_company_name, home_screen_configure_details, home_screen_description, home_screen_email, home_screen_phone, home_screen_show_address, home_screen_show_description, home_screen_show_email, home_screen_show_phone, instruction_id, integration_intune_enabled, is_in_blueprint, is_onboarding_config, label, maintenance_prompt_text, menubar_icon, ms_office_updates_prompt_text, os_type, policy_restricted, provider, restart_after_complete, screenview_prompt_text, show_complete_screen, show_dock_icon, show_in_applications, show_menubar_icon, show_support, user_sentiment_prompt_text.",
+      "method": "PUT",
+      "path": "/self-service-configurations",
+      "params": [
+        {
+          "name": "allow_location_tracking",
+          "type": "boolean",
+          "location": "body",
+          "description": "iOS only"
+        },
+        {
+          "name": "app_logo",
+          "type": "object",
+          "location": "body",
+          "description": "Logo of the app"
+        },
+        {
+          "name": "asset_version",
+          "type": "integer",
+          "location": "body",
+          "description": "Asset version of the configuration"
+        },
+        {
+          "name": "beta_program_acknowledgement",
+          "type": "boolean",
+          "location": "body",
+          "description": "Acknowledgement flag of the Self Service beta program"
+        },
+        {
+          "name": "beta_program_enabled",
+          "type": "boolean",
+          "location": "body",
+          "description": "macOS only"
+        },
+        {
+          "name": "dark_mode_app_logo",
+          "type": "object",
+          "location": "body",
+          "description": "Logo of the app in dark mode"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "Description of the configuration"
+        },
+        {
+          "name": "display_mode",
+          "type": "string",
+          "location": "body",
+          "description": "Assist onboarding setting, used when `is_onboarding_config` is true"
+        },
+        {
+          "name": "dock_icon",
+          "type": "object",
+          "location": "body",
+          "description": "Icon of the app in the Dock"
+        },
+        {
+          "name": "enrollment_trigger",
+          "type": "string",
+          "location": "body",
+          "description": "Assist onboarding setting, used when `is_onboarding_config` is true"
+        },
+        {
+          "name": "exit_code",
+          "type": "string",
+          "location": "body",
+          "description": "Assist onboarding setting, used when `is_onboarding_config` is true"
+        },
+        {
+          "name": "filevault_prompt_text",
+          "type": "string",
+          "location": "body",
+          "description": "Text of the FileVault prompt"
+        },
+        {
+          "name": "grace_period",
+          "type": "integer",
+          "location": "body",
+          "description": "Assist onboarding setting, used when `is_onboarding_config` is true"
+        },
+        {
+          "name": "hide_chat",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app hides its chat"
+        },
+        {
+          "name": "home_screen_address",
+          "type": "string",
+          "location": "body",
+          "description": "Address on the Self Service home screen"
+        },
+        {
+          "name": "home_screen_company_name",
+          "type": "string",
+          "location": "body",
+          "description": "Company name on the Self Service home screen"
+        },
+        {
+          "name": "home_screen_configure_details",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the home screen shows the `home_screen_*` values instead of the organization's own det..."
+        },
+        {
+          "name": "home_screen_description",
+          "type": "string",
+          "location": "body",
+          "description": "Description on the Self Service home screen"
+        },
+        {
+          "name": "home_screen_email",
+          "type": "string",
+          "location": "body",
+          "description": "Support email on the Self Service home screen"
+        },
+        {
+          "name": "home_screen_phone",
+          "type": "string",
+          "location": "body",
+          "description": "Support phone number on the Self Service home screen"
+        },
+        {
+          "name": "home_screen_show_address",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the home screen shows `home_screen_address`"
+        },
+        {
+          "name": "home_screen_show_description",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the home screen shows `home_screen_description`"
+        },
+        {
+          "name": "home_screen_show_email",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the home screen shows `home_screen_email`"
+        },
+        {
+          "name": "home_screen_show_phone",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the home screen shows `home_screen_phone`"
+        },
+        {
+          "name": "instruction_id",
+          "type": "string",
+          "location": "body",
+          "description": "Configuration ID"
+        },
+        {
+          "name": "integration_intune_enabled",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app enables the Microsoft Intune integration"
+        },
+        {
+          "name": "is_in_blueprint",
+          "type": "boolean",
+          "location": "body",
+          "description": "Reserved for Addigy use"
+        },
+        {
+          "name": "is_onboarding_config",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, this is an Assist onboarding configuration"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "location": "body",
+          "description": "Set by Addigy to the configuration name"
+        },
+        {
+          "name": "maintenance_prompt_text",
+          "type": "string",
+          "location": "body",
+          "description": "Text of the maintenance prompt"
+        },
+        {
+          "name": "menubar_icon",
+          "type": "object",
+          "location": "body",
+          "description": "Icon of the app in the menu bar"
+        },
+        {
+          "name": "ms_office_updates_prompt_text",
+          "type": "string",
+          "location": "body",
+          "description": "Text of the Microsoft Office updates prompt"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name of the configuration",
+          "required": true
+        },
+        {
+          "name": "os_type",
+          "type": "string",
+          "location": "body",
+          "description": "Platform"
+        },
+        {
+          "name": "policy_restricted",
+          "type": "boolean",
+          "location": "body",
+          "description": "Policy restriction flag of the configuration"
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "location": "body",
+          "description": "Set by Addigy to `self-service-configuration`"
+        },
+        {
+          "name": "restart_after_complete",
+          "type": "boolean",
+          "location": "body",
+          "description": "Assist onboarding setting, used when `is_onboarding_config` is true"
+        },
+        {
+          "name": "screenview_prompt_text",
+          "type": "string",
+          "location": "body",
+          "description": "Text of the screen view prompt"
+        },
+        {
+          "name": "show_complete_screen",
+          "type": "boolean",
+          "location": "body",
+          "description": "Assist onboarding setting, used when `is_onboarding_config` is true"
+        },
+        {
+          "name": "show_dock_icon",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app shows its icon in the Dock"
+        },
+        {
+          "name": "show_in_applications",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app shows in the Applications folder"
+        },
+        {
+          "name": "show_menubar_icon",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app shows its icon in the menu bar"
+        },
+        {
+          "name": "show_support",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app shows its support section"
+        },
+        {
+          "name": "user_sentiment_prompt_text",
+          "type": "string",
+          "location": "body",
+          "description": "Text of the user sentiment prompt"
+        }
+      ]
+    },
+    {
+      "name": "o_webhooks_clear-schedule",
+      "description": "Clear the queued events of a webhook. Required: organization_id, id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/webhooks/schedule",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "query",
+          "description": "Webhook ID",
+          "required": true
+        }
+      ]
     }
   ]
 }
