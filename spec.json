@@ -13570,6 +13570,376 @@
           }
         ]
       }
+    },
+    "/o/{organization_id}/smart-software": {
+      "post": {
+        "summary": "Create a Smart Software item",
+        "description": "Creates a Smart Software item (a custom software package). Each file in `downloads` must already exist in the organization's files. <br><b>Permission Required:</b> Create Smart Software.",
+        "operationId": "CreateSmartSoftware",
+        "tags": [
+          "smart software"
+        ],
+        "requestBody": {
+          "description": "Smart Software item to create",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/smart_software.CreateSmartSoftwareRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/instructions_service.CustomSoftware"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/smart-software/{id}": {
+      "get": {
+        "summary": "Get one Smart Software version",
+        "description": "Returns one version of a Smart Software item by ID, including its scripts, downloads, profiles and icon. <br><b>Permission Required:</b> View Smart Software.",
+        "operationId": "GetSmartSoftware",
+        "tags": [
+          "smart software"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Smart Software ID of one version",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/instructions_service.CustomSoftware"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Delete one Smart Software version",
+        "description": "Deletes one version of a Smart Software item. Other versions of the item are not affected. <br><b>Permission Required:</b> Delete Smart Software.",
+        "operationId": "DeleteSmartSoftware",
+        "tags": [
+          "smart software"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Smart Software ID of the version to delete",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/smart-software/{id}/new-version": {
+      "post": {
+        "summary": "Create a new version of a Smart Software item",
+        "description": "Updates, edits or fixes a custom software item in Smart Software by creating a new version of it. Send the full definition, including your changes. Omitted fields are not copied from the existing version. Policies keep their assigned version until you assign the new one. <br><b>Permission Required:</b> Create Smart Software.",
+        "operationId": "CreateSmartSoftwareNewVersion",
+        "tags": [
+          "smart software"
+        ],
+        "requestBody": {
+          "description": "Full definition of the new version",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/smart_software.UpdateSmartSoftwareRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Smart Software ID of an existing version",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/instructions_service.CustomSoftware"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/oa/smart-software/query": {
+      "post": {
+        "summary": "List or find Smart Software items",
+        "description": "Lists or finds the organization's Smart Software items, one entry per version. <br><b>Permission Required:</b> View Smart Software.",
+        "operationId": "GetSmartSoftwareItems",
+        "tags": [
+          "smart software"
+        ],
+        "requestBody": {
+          "description": "Query Smart Software Request",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/smart_software.SmartSoftwareQueryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.PaginatedResponse-instructions_service_CustomSoftware"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -32180,6 +32550,45 @@
           }
         }
       },
+      "response_entities.PaginatedResponse-policy_service_PbaConfiguration": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/policy_service.PbaConfiguration"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "response_entities.Metadata": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "example": 1
+          },
+          "page_count": {
+            "type": "integer",
+            "example": 10
+          },
+          "per_page": {
+            "type": "integer",
+            "example": 10
+          },
+          "result_count": {
+            "type": "integer",
+            "example": 10
+          },
+          "total": {
+            "type": "integer",
+            "example": 100
+          }
+        }
+      },
       "policy_prebuilt_app_configurations.QueryConfigurationsRequest": {
         "type": "object",
         "required": [
@@ -32293,13 +32702,807 @@
           }
         }
       },
-      "response_entities.PaginatedResponse-policy_service_PbaConfiguration": {
+      "smart_software.CreateSmartSoftwareRequest": {
+        "type": "object",
+        "required": [
+          "base_identifier",
+          "version"
+        ],
+        "properties": {
+          "archived": {
+            "description": "When true, the item is archived.",
+            "type": "boolean",
+            "example": false
+          },
+          "base_identifier": {
+            "description": "Name shared by all versions. The item name `<base_identifier> (<version>)` must be unique in the organization (case-insensitive).",
+            "type": "string",
+            "example": "zoom.us"
+          },
+          "category": {
+            "description": "Category of the item. Defaults to `General`.",
+            "type": "string",
+            "example": "Productivity"
+          },
+          "condition": {
+            "description": "Bash script that decides, with `run_on_success`, whether the installation script runs. If neither this nor `predefined_conditions` is set, the installation script runs once per device.",
+            "type": "string",
+            "example": "ls /Applications/zoom.us.app"
+          },
+          "description": {
+            "description": "Description of the software.",
+            "type": "string",
+            "example": "Zoom is a video conferencing software"
+          },
+          "downloads": {
+            "description": "Files the device downloads before the installation script runs.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/smart_software.Download"
+            }
+          },
+          "installation_script": {
+            "description": "Bash script that installs the software. It runs in the item's folder under `/Library/Addigy/ansible/packages/`, which holds the downloads.",
+            "type": "string",
+            "example": "/bin/installer -pkg /path/to/zoom.pkg -target /"
+          },
+          "predefined_conditions": {
+            "description": "Built-in checks added to the start of the condition script.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
+              }
+            ]
+          },
+          "priority": {
+            "description": "Priority of the item. Defaults to 0.",
+            "type": "number",
+            "example": 10
+          },
+          "profiles": {
+            "description": "Privacy, service management and system extension profiles deployed with the software.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.Profile"
+            }
+          },
+          "remove_script": {
+            "description": "Bash script that uninstalls the software.",
+            "type": "string",
+            "example": "rm -rf /Applications/zoom.us.app"
+          },
+          "run_on_success": {
+            "description": "True runs the installation script when the condition passes. False runs it when the condition fails.",
+            "type": "boolean",
+            "example": true
+          },
+          "software_icon": {
+            "description": "Icon of the item. Omit to use the default Smart Software icon.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.SoftwareIconRequest"
+              }
+            ]
+          },
+          "status_on_skipped": {
+            "description": "Status reported when the item is skipped: `finished` or `failed`. Defaults to `finished`.",
+            "type": "string",
+            "enum": [
+              "finished",
+              "failed"
+            ],
+            "example": "finished"
+          },
+          "version": {
+            "description": "Version number of two or more dot-separated numbers, such as `1.0`.",
+            "type": "string",
+            "example": "1.0"
+          }
+        }
+      },
+      "instructions_service.PredefinedConditions": {
+        "type": "object",
+        "properties": {
+          "app_exists": {
+            "description": "Install only when the version of the app at `path` matches `operator` and `version`, or when the app is missing and `install_if_not_present` is true.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.AppExistsCondition"
+              }
+            ]
+          },
+          "file_exists": {
+            "description": "Install only when a file or folder exists.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.FileExistenceCondition"
+              }
+            ]
+          },
+          "file_not_exists": {
+            "description": "Install only when a file or folder does not exist.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.FileExistenceCondition"
+              }
+            ]
+          },
+          "os_version": {
+            "description": "Install only when the device's macOS version matches `operator` and `version`.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.OsVersionCondition"
+              }
+            ]
+          },
+          "process_not_running": {
+            "description": "Install only when a process is not running.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.ProcessNotRunningCondition"
+              }
+            ]
+          },
+          "profile_exists": {
+            "description": "Install only when a configuration profile is installed.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.ProfileExistsCondition"
+              }
+            ]
+          },
+          "required_architecture": {
+            "description": "Install only on Apple Silicon or only on Intel Macs.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.RequiredArchitectureCondition"
+              }
+            ]
+          }
+        }
+      },
+      "instructions_service.ProfileExistsCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "profile_id": {
+            "description": "Identifier of the configuration profile, as a regular expression matched against the installed profiles. Required when `enabled` is true.",
+            "type": "string",
+            "example": "com.addigy.example.profile"
+          }
+        }
+      },
+      "instructions_service.ProcessNotRunningCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "process_name": {
+            "description": "Regular expression for a process name. The install is skipped while a running process name matches it. Required when `enabled` is true.",
+            "type": "string",
+            "example": "zoom.us"
+          }
+        }
+      },
+      "instructions_service.OsVersionCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "operator": {
+            "description": "Operator that compares the device's macOS version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
+            "type": "string",
+            "enum": [
+              "eq",
+              "lt",
+              "gt",
+              "lte",
+              "gte"
+            ],
+            "example": "gte"
+          },
+          "version": {
+            "description": "macOS version of two or more dot-separated numbers, such as `13.0`. Required when `enabled` is true.",
+            "type": "string",
+            "example": "10.15.7"
+          }
+        }
+      },
+      "instructions_service.FileExistenceCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "path": {
+            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
+            "type": "string",
+            "example": "/Applications/zoom.us.app.file"
+          }
+        }
+      },
+      "instructions_service.RequiredArchitectureCondition": {
+        "type": "object",
+        "properties": {
+          "apple_silicon": {
+            "description": "When true, install only on Apple Silicon Macs. When false, install only on Intel Macs.",
+            "type": "boolean",
+            "example": true
+          },
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "instructions_service.AppExistsCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "install_if_not_present": {
+            "description": "When true, a missing app passes this check.",
+            "type": "boolean",
+            "example": true
+          },
+          "operator": {
+            "description": "Operator that compares the installed app's version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
+            "type": "string",
+            "enum": [
+              "eq",
+              "lt",
+              "gt",
+              "lte",
+              "gte"
+            ],
+            "example": "eq"
+          },
+          "path": {
+            "description": "Path of the app bundle on the device. Required when `enabled` is true.",
+            "type": "string",
+            "example": "/Applications/zoom.us.app"
+          },
+          "version": {
+            "description": "App version of two or more dot-separated numbers, such as `5.0.0`. Required when `enabled` is true.",
+            "type": "string",
+            "example": "5.0.0"
+          }
+        }
+      },
+      "smart_software.Download": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "ID of a file in the organization's files.",
+            "type": "string",
+            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
+          }
+        }
+      },
+      "instructions_service.Profile": {
+        "type": "object",
+        "required": [
+          "requirements"
+        ],
+        "properties": {
+          "addigy_payload_type": {
+            "description": "Kind of profile: `com.addigy.policy.smart-software.pppc.com.addigy.pppc` for privacy, `com.addigy.policy.smart-software.servicemanagement.com.apple.servicemanagement` for service management, or `com.addigy.policy.smart-software.system-extension-policy.com.apple.system-extension-policy` for system extensions.",
+            "type": "string",
+            "enum": [
+              "com.addigy.policy.smart-software.servicemanagement.com.apple.servicemanagement",
+              "com.addigy.policy.smart-software.system-extension-policy.com.apple.system-extension-policy",
+              "com.addigy.policy.smart-software.pppc.com.addigy.pppc"
+            ]
+          },
+          "allow_user_overrides": {
+            "description": "Stored with the profile.",
+            "type": "boolean"
+          },
+          "allowed_system_extensions": {
+            "description": "System extensions to allow, keyed by team ID. Used when `identifier_type` is `allowed_system_extensions`.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allowed_system_extensions_types": {
+            "description": "Allowed system extension types.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allowed_team_identifiers": {
+            "description": "Team IDs whose system extensions are allowed. Used when `identifier_type` is `allowed_team_identifiers`.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bundle": {
+            "description": "Bundle ID of the app. Privacy profiles and `events` require it when `identifier_type` is `bundleID`.",
+            "type": "string"
+          },
+          "custom": {
+            "description": "Custom flag of the app.",
+            "type": "boolean"
+          },
+          "events": {
+            "description": "Apple Events permissions of the app.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.ProfileEvent"
+            }
+          },
+          "file_id": {
+            "description": "File ID of the profile.",
+            "type": "string"
+          },
+          "identifier": {
+            "description": "Identifier of the app.",
+            "type": "string"
+          },
+          "identifier_type": {
+            "description": "Which field identifies the app: `bundleID` uses `bundle` and `path` uses `path`. System extension profiles use `allowed_system_extensions` or `allowed_team_identifiers`.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the app.",
+            "type": "string"
+          },
+          "path": {
+            "description": "Path of the app on the device. Privacy profiles and `events` require it when `identifier_type` is `path`.",
+            "type": "string"
+          },
+          "permissions": {
+            "description": "Privacy permission per macOS service, keyed by service name such as `Accessibility` or `SystemPolicyAllFiles`. `Allow` allows, `Prompt` adds no rule and any other value denies. `Camera` and `Microphone` can only be denied. For `ListenEvent` and `ScreenCapture`, macOS 11 or later gets the value as is, such as `Deny` or `AllowStandardUserToSetSystemService`.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.ProfilePermissions"
+              }
+            ]
+          },
+          "removable_system_extensions": {
+            "description": "Removable system extensions, keyed by team ID.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "requirements": {
+            "description": "Code signing requirement of the app. Privacy profiles and `events` require it.",
+            "type": "string"
+          },
+          "rules": {
+            "description": "Service management rules, used when `addigy_payload_type` is the service management type.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.ServiceManagementRule"
+            }
+          },
+          "signature": {
+            "description": "Code signature of the app.",
+            "type": "string"
+          }
+        }
+      },
+      "instructions_service.ProfileEvent": {
+        "type": "object",
+        "properties": {
+          "application": {
+            "description": "App that receives the Apple Events.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.Application"
+              }
+            ]
+          },
+          "permission": {
+            "description": "Permission for the events: `Allow` allows, `Prompt` adds no rule and any other value denies.",
+            "type": "string"
+          }
+        }
+      },
+      "instructions_service.Application": {
+        "type": "object",
+        "required": [
+          "requirements"
+        ],
+        "properties": {
+          "bundle": {
+            "description": "Bundle ID of the app. Privacy profiles and `events` require it when `identifier_type` is `bundleID`.",
+            "type": "string"
+          },
+          "custom": {
+            "description": "Custom flag of the app.",
+            "type": "boolean"
+          },
+          "identifier": {
+            "description": "Identifier of the app.",
+            "type": "string"
+          },
+          "identifier_type": {
+            "description": "Which field identifies the app: `bundleID` uses `bundle` and `path` uses `path`. System extension profiles use `allowed_system_extensions` or `allowed_team_identifiers`.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the app.",
+            "type": "string"
+          },
+          "path": {
+            "description": "Path of the app on the device. Privacy profiles and `events` require it when `identifier_type` is `path`.",
+            "type": "string"
+          },
+          "requirements": {
+            "description": "Code signing requirement of the app. Privacy profiles and `events` require it.",
+            "type": "string"
+          },
+          "signature": {
+            "description": "Code signature of the app.",
+            "type": "string"
+          }
+        }
+      },
+      "instructions_service.ProfilePermissions": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "instructions_service.ServiceManagementRule": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "description": "Note about the rule.",
+            "type": "string"
+          },
+          "rule_type": {
+            "description": "Rule type, for example `BundleIdentifier`.",
+            "type": "string"
+          },
+          "rule_value": {
+            "description": "Value the rule matches, for example a bundle ID.",
+            "type": "string"
+          }
+        }
+      },
+      "instructions_service.SoftwareIconRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
+            "type": "string",
+            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
+          },
+          "provider": {
+            "description": "Source of the icon. `cloud-storage` for a file in the organization's files, or `web` for a URL. Required when `id` is set.",
+            "type": "string",
+            "enum": [
+              "cloud-storage",
+              "web"
+            ],
+            "example": "cloud-storage"
+          }
+        }
+      },
+      "instructions_service.CustomSoftware": {
+        "type": "object",
+        "properties": {
+          "archived": {
+            "type": "boolean"
+          },
+          "base_identifier": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "downloads": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.Download"
+            }
+          },
+          "fact_identifier": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "install": {
+            "type": "boolean"
+          },
+          "installation_script": {
+            "type": "string"
+          },
+          "instruction_id": {
+            "description": "Smart Software ID of this version. Each version has its own ID.",
+            "type": "string"
+          },
+          "is_onboarding_config": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the organization that owns the item.",
+            "type": "string"
+          },
+          "os_type": {
+            "type": "string"
+          },
+          "policy_restricted": {
+            "type": "boolean"
+          },
+          "predefined_conditions": {
+            "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
+          },
+          "price_per_device": {
+            "type": "number"
+          },
+          "priority": {
+            "type": "number"
+          },
+          "profiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.Profile"
+            }
+          },
+          "provider": {
+            "type": "string"
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "public_software_instruction_id": {
+            "description": "For public software, ID of the original public software item. Self Service assignments use this ID.",
+            "type": "string"
+          },
+          "remove_script": {
+            "type": "string"
+          },
+          "run_on_success": {
+            "type": "boolean"
+          },
+          "set_group_name": {
+            "type": "boolean"
+          },
+          "software_icon": {
+            "$ref": "#/components/schemas/instructions_service.Download"
+          },
+          "status_on_skipped": {
+            "type": "string"
+          },
+          "tcc_version": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "user_email": {
+            "type": "string"
+          },
+          "version": {}
+        }
+      },
+      "instructions_service.Download": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "example": "application/octet-stream"
+          },
+          "created": {
+            "type": "string",
+            "example": "2021-01-01T00:00:00Z"
+          },
+          "file_path": {
+            "type": "string",
+            "example": "https://example.com/path/to/zoom.pkg"
+          },
+          "filename": {
+            "type": "string",
+            "example": "zoom.pkg"
+          },
+          "id": {
+            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
+            "type": "string",
+            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3"
+          },
+          "md5_hash": {
+            "type": "string",
+            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e"
+          },
+          "provider": {
+            "type": "string",
+            "example": "web"
+          },
+          "size": {
+            "type": "integer",
+            "example": 1337
+          },
+          "user_email": {
+            "type": "string",
+            "example": "email@addigy.com"
+          }
+        }
+      },
+      "smart_software.UpdateSmartSoftwareRequest": {
+        "type": "object",
+        "properties": {
+          "archived": {
+            "description": "When true, the new version is archived.",
+            "type": "boolean",
+            "example": false
+          },
+          "base_identifier": {
+            "description": "Required. Base identifier of the item. The new version always keeps the existing version's base identifier.",
+            "type": "string",
+            "example": "zoom.us"
+          },
+          "category": {
+            "description": "Category of the item. Defaults to `General`.",
+            "type": "string",
+            "example": "Productivity"
+          },
+          "condition": {
+            "description": "Bash script that decides, with `run_on_success`, whether the installation script runs. If neither this nor `predefined_conditions` is set, the installation script runs once per device.",
+            "type": "string",
+            "example": "ls /Applications/zoom.us.app"
+          },
+          "description": {
+            "description": "Description of the software.",
+            "type": "string",
+            "example": "Zoom is a video conferencing software"
+          },
+          "downloads": {
+            "description": "Files the device downloads before the installation script runs.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/smart_software.Download"
+            }
+          },
+          "fact_identifier": {
+            "description": "Fact identifier of the item.",
+            "type": "string"
+          },
+          "identifier": {
+            "description": "Required. Identifier saved on the new version, such as the existing version's `identifier`.",
+            "type": "string",
+            "example": "Zoom"
+          },
+          "install": {
+            "description": "Install flag of the item.",
+            "type": "boolean",
+            "example": true
+          },
+          "installation_script": {
+            "description": "Bash script that installs the software. It runs in the item's folder under `/Library/Addigy/ansible/packages/`, which holds the downloads.",
+            "type": "string",
+            "example": "/bin/installer -pkg /path/to/zoom.pkg -target /"
+          },
+          "is_onboarding_config": {
+            "description": "Onboarding configuration flag of the item.",
+            "type": "boolean",
+            "example": false
+          },
+          "predefined_conditions": {
+            "description": "Built-in checks added to the start of the condition script.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
+              }
+            ]
+          },
+          "price_per_device": {
+            "description": "Price per device.",
+            "type": "number",
+            "example": 0
+          },
+          "priority": {
+            "description": "Priority of the item. Defaults to 0.",
+            "type": "number",
+            "example": 10
+          },
+          "profiles": {
+            "description": "Privacy, service management and system extension profiles deployed with the software.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.Profile"
+            }
+          },
+          "public_software_instruction_id": {
+            "description": "Public software instruction ID of the item.",
+            "type": "string",
+            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
+          },
+          "remove_script": {
+            "description": "Bash script that uninstalls the software.",
+            "type": "string",
+            "example": "rm -rf /Applications/zoom.us.app"
+          },
+          "run_on_success": {
+            "description": "True runs the installation script when the condition passes. False runs it when the condition fails.",
+            "type": "boolean",
+            "example": true
+          },
+          "set_group_name": {
+            "description": "Set group name flag of the item.",
+            "type": "boolean",
+            "example": false
+          },
+          "software_icon": {
+            "description": "Icon of the item. Omit to use the default Smart Software icon.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.SoftwareIconRequest"
+              }
+            ]
+          },
+          "status_on_skipped": {
+            "description": "Status reported when the item is skipped: `finished` or `failed`. Defaults to `finished`.",
+            "type": "string",
+            "enum": [
+              "finished",
+              "failed"
+            ],
+            "example": "finished"
+          },
+          "tcc_version": {
+            "description": "TCC version of the item.",
+            "type": "integer",
+            "example": 1
+          },
+          "version": {
+            "description": "Required. Version number of the new version: two or more dot-separated numbers, such as `1.1`.",
+            "type": "string",
+            "example": "1.0"
+          }
+        }
+      },
+      "response_entities.PaginatedResponse-instructions_service_CustomSoftware": {
         "type": "object",
         "properties": {
           "items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/policy_service.PbaConfiguration"
+              "$ref": "#/components/schemas/instructions_service.CustomSoftware"
             }
           },
           "metadata": {
@@ -32307,28 +33510,93 @@
           }
         }
       },
-      "response_entities.Metadata": {
+      "smart_software.SmartSoftwareQueryRequest": {
         "type": "object",
+        "required": [
+          "page",
+          "per_page",
+          "sort_direction",
+          "sort_field"
+        ],
         "properties": {
           "page": {
+            "description": "Page number, starting at 1.",
             "type": "integer",
+            "default": 1,
+            "minimum": 1,
             "example": 1
           },
-          "page_count": {
-            "type": "integer",
-            "example": 10
-          },
           "per_page": {
+            "description": "Items per page, from 1 to 100.",
             "type": "integer",
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
             "example": 10
           },
-          "result_count": {
-            "type": "integer",
-            "example": 10
+          "query": {
+            "description": "Filters for the items to return.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/smart_software.Filter"
+              }
+            ]
           },
-          "total": {
-            "type": "integer",
-            "example": 100
+          "sort_direction": {
+            "description": "Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "default": "asc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "example": "asc"
+          },
+          "sort_field": {
+            "description": "Field to sort by, for example `name`.",
+            "type": "string",
+            "default": "name",
+            "example": "name"
+          }
+        }
+      },
+      "smart_software.Filter": {
+        "type": "object",
+        "properties": {
+          "archived": {
+            "description": "If true, returns only archived items. If false, returns only unarchived items. Omit to return both.",
+            "type": "boolean",
+            "example": false
+          },
+          "excluded_ids": {
+            "description": "Smart Software IDs to exclude.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "1234-1234-1234-1234"
+            ]
+          },
+          "identifier": {
+            "description": "Return only items with exactly this `identifier`.",
+            "type": "string",
+            "example": "Smart Software-1234-1234-1234-1234"
+          },
+          "ids": {
+            "description": "Return only these Smart Software IDs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "1234-1234-1234-1234"
+            ]
+          },
+          "name_contains": {
+            "description": "Partial name to match. Ignored when shorter than 3 characters.",
+            "type": "string",
+            "example": "Smart"
           }
         }
       }

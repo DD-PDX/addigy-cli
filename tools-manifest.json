@@ -6393,6 +6393,362 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "o_smart-software_create",
+      "description": "Create a Smart Software item. Required: organization_id, base_identifier, version. Optional: archived, category, condition, description, downloads, installation_script, predefined_conditions, priority, profiles, remove_script, run_on_success, software_icon, status_on_skipped.",
+      "method": "POST",
+      "path": "/o/{organization_id}/smart-software",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "archived",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the item is archived"
+        },
+        {
+          "name": "base_identifier",
+          "type": "string",
+          "location": "body",
+          "description": "Name shared by all versions",
+          "required": true
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Category of the item"
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "location": "body",
+          "description": "Bash script that decides, with `run_on_success`, whether the installation script runs"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "Description of the software"
+        },
+        {
+          "name": "downloads",
+          "type": "object",
+          "location": "body",
+          "description": "Files the device downloads before the installation script runs"
+        },
+        {
+          "name": "installation_script",
+          "type": "string",
+          "location": "body",
+          "description": "Bash script that installs the software"
+        },
+        {
+          "name": "predefined_conditions",
+          "type": "object",
+          "location": "body",
+          "description": "Built-in checks added to the start of the condition script"
+        },
+        {
+          "name": "priority",
+          "type": "number",
+          "location": "body",
+          "description": "Priority of the item"
+        },
+        {
+          "name": "profiles",
+          "type": "object",
+          "location": "body",
+          "description": "Privacy, service management and system extension profiles deployed with the software"
+        },
+        {
+          "name": "remove_script",
+          "type": "string",
+          "location": "body",
+          "description": "Bash script that uninstalls the software"
+        },
+        {
+          "name": "run_on_success",
+          "type": "boolean",
+          "location": "body",
+          "description": "True runs the installation script when the condition passes"
+        },
+        {
+          "name": "software_icon",
+          "type": "object",
+          "location": "body",
+          "description": "Icon of the item"
+        },
+        {
+          "name": "status_on_skipped",
+          "type": "string",
+          "location": "body",
+          "description": "Status reported when the item is skipped: `finished` or `failed`"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "location": "body",
+          "description": "Version number of two or more dot-separated numbers, such as `1.0`",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_smart-software_get",
+      "description": "Get one Smart Software version. Required: organization_id, id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/smart-software/{id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_smart-software_delete",
+      "description": "Delete one Smart Software version. Required: organization_id, id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/smart-software/{id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_smart-software_new-version",
+      "description": "Create a new version of a Smart Software item. Required: organization_id, id, base_identifier, identifier, version. Optional: archived, category, condition, description, downloads, fact_identifier, install, installation_script, is_onboarding_config, predefined_conditions, price_per_device, priority, profiles, public_software_instruction_id, remove_script, run_on_success, set_group_name, software_icon, status_on_skipped, tcc_version.",
+      "method": "POST",
+      "path": "/o/{organization_id}/smart-software/{id}/new-version",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        },
+        {
+          "name": "archived",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the new version is archived"
+        },
+        {
+          "name": "base_identifier",
+          "type": "string",
+          "location": "body",
+          "description": "Base identifier of the item",
+          "required": true
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Category of the item"
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "location": "body",
+          "description": "Bash script that decides, with `run_on_success`, whether the installation script runs"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "Description of the software"
+        },
+        {
+          "name": "downloads",
+          "type": "object",
+          "location": "body",
+          "description": "Files the device downloads before the installation script runs"
+        },
+        {
+          "name": "fact_identifier",
+          "type": "string",
+          "location": "body",
+          "description": "Fact identifier of the item"
+        },
+        {
+          "name": "identifier",
+          "type": "string",
+          "location": "body",
+          "description": "Identifier saved on the new version, such as the existing version's `identifier`",
+          "required": true
+        },
+        {
+          "name": "install",
+          "type": "boolean",
+          "location": "body",
+          "description": "Install flag of the item"
+        },
+        {
+          "name": "installation_script",
+          "type": "string",
+          "location": "body",
+          "description": "Bash script that installs the software"
+        },
+        {
+          "name": "is_onboarding_config",
+          "type": "boolean",
+          "location": "body",
+          "description": "Onboarding configuration flag of the item"
+        },
+        {
+          "name": "predefined_conditions",
+          "type": "object",
+          "location": "body",
+          "description": "Built-in checks added to the start of the condition script"
+        },
+        {
+          "name": "price_per_device",
+          "type": "number",
+          "location": "body",
+          "description": "Price per device"
+        },
+        {
+          "name": "priority",
+          "type": "number",
+          "location": "body",
+          "description": "Priority of the item"
+        },
+        {
+          "name": "profiles",
+          "type": "object",
+          "location": "body",
+          "description": "Privacy, service management and system extension profiles deployed with the software"
+        },
+        {
+          "name": "public_software_instruction_id",
+          "type": "string",
+          "location": "body",
+          "description": "Public software instruction ID of the item"
+        },
+        {
+          "name": "remove_script",
+          "type": "string",
+          "location": "body",
+          "description": "Bash script that uninstalls the software"
+        },
+        {
+          "name": "run_on_success",
+          "type": "boolean",
+          "location": "body",
+          "description": "True runs the installation script when the condition passes"
+        },
+        {
+          "name": "set_group_name",
+          "type": "boolean",
+          "location": "body",
+          "description": "Set group name flag of the item"
+        },
+        {
+          "name": "software_icon",
+          "type": "object",
+          "location": "body",
+          "description": "Icon of the item"
+        },
+        {
+          "name": "status_on_skipped",
+          "type": "string",
+          "location": "body",
+          "description": "Status reported when the item is skipped: `finished` or `failed`"
+        },
+        {
+          "name": "tcc_version",
+          "type": "integer",
+          "location": "body",
+          "description": "TCC version of the item"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "location": "body",
+          "description": "Version number of the new version: two or more dot-separated numbers, such as `1.1`",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_smart-software_query",
+      "description": "List or find Smart Software items. Required: page, per_page, sort_direction, sort_field. Optional: query.",
+      "method": "POST",
+      "path": "/oa/smart-software/query",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page number, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Items per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the items to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction",
+          "required": true
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by, for example `name`",
+          "required": true
+        }
+      ]
     }
   ]
 }
