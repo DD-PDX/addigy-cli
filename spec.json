@@ -15319,6 +15319,296 @@
           }
         ]
       }
+    },
+    "/oa/alerts/stats/levels/query": {
+      "post": {
+        "summary": "Count received alerts by level",
+        "description": "Counts the alerts that devices raised from monitoring items, grouped by level: `warning` or `critical`.",
+        "operationId": "GetReceivedAlertLevelsStats",
+        "tags": [
+          "monitoring"
+        ],
+        "requestBody": {
+          "description": "Filters for the alerts to count",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/alert_entities.Filter"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/alerts_service.AlertLevelsStatsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/oa/alerts/stats/names/query": {
+      "post": {
+        "summary": "Count received alerts per monitoring item",
+        "description": "Counts the alerts that devices raised, grouped by monitoring item, with the total and resolved counts.",
+        "operationId": "GetReceivedAlertNamesStats",
+        "tags": [
+          "monitoring"
+        ],
+        "requestBody": {
+          "description": "Filters for the alerts to count",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/alert_entities.Filter"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/alerts_service.AlertNamesStatsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/oa/alerts/stats/remediations/query": {
+      "post": {
+        "summary": "Count received alerts by remediation result",
+        "description": "Counts the alerts that devices raised, grouped by remediation result: `Done` or `Failed`. Alerts without remediation, or with a `Pending` remediation, are excluded.",
+        "operationId": "GetReceivedAlertRemediationStats",
+        "tags": [
+          "monitoring"
+        ],
+        "requestBody": {
+          "description": "Filters for the alerts to count",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/alert_entities.Filter"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/alerts_service.AlertRemediationStatsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/oa/alerts/stats/statuses/query": {
+      "post": {
+        "summary": "Count received alerts by status",
+        "description": "Counts the alerts that devices raised, grouped by status, with the average time in seconds to acknowledge and to resolve them.",
+        "operationId": "GetReceivedAlertStatusesStats",
+        "tags": [
+          "monitoring"
+        ],
+        "requestBody": {
+          "description": "Filters for the alerts to count",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/alert_entities.Filter"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/alerts_service.AlertStatusesStatsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/oa/alerts/stats/users/query": {
+      "post": {
+        "summary": "Count resolved alerts per user",
+        "description": "Counts the resolved alerts that devices raised, grouped by who resolved them.",
+        "operationId": "GetReceivedAlertUsersStats",
+        "tags": [
+          "monitoring"
+        ],
+        "requestBody": {
+          "description": "Filters for the alerts to count",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/alert_entities.Filter"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/alerts_service.AlertUsersStatsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -33324,22 +33614,6 @@
           }
         }
       },
-      "response_entities.ErrorResponse": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "integer",
-            "example": 400
-          },
-          "error_chain": {
-            "type": "object"
-          },
-          "message": {
-            "type": "string",
-            "example": "error message"
-          }
-        }
-      },
       "device_entities.AssignRequest": {
         "type": "object",
         "required": [
@@ -33362,6 +33636,22 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "response_entities.ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 400
+          },
+          "error_chain": {
+            "type": "object"
+          },
+          "message": {
+            "type": "string",
+            "example": "error message"
           }
         }
       },
@@ -33550,35 +33840,6 @@
           }
         }
       },
-      "scripts_service.Command": {
-        "type": "object",
-        "properties": {
-          "action_id": {
-            "description": "Action ID of the command on this device.",
-            "type": "string"
-          },
-          "agent_id": {
-            "description": "Agent ID of the device the command was sent to.",
-            "type": "string"
-          },
-          "command": {
-            "description": "Command or script that was sent.",
-            "type": "string"
-          },
-          "job_id": {
-            "description": "ID shared by all the commands sent in one request.",
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "Organization ID.",
-            "type": "string"
-          },
-          "status": {
-            "description": "Status when the command was queued. Always `pending`.",
-            "type": "string"
-          }
-        }
-      },
       "scripts_service.DevicesRunCommandRequest": {
         "type": "object",
         "required": [
@@ -33606,6 +33867,35 @@
           "run_as_client": {
             "description": "If true, the command is sent as a client command. Defaults to false.",
             "type": "boolean"
+          }
+        }
+      },
+      "scripts_service.Command": {
+        "type": "object",
+        "properties": {
+          "action_id": {
+            "description": "Action ID of the command on this device.",
+            "type": "string"
+          },
+          "agent_id": {
+            "description": "Agent ID of the device the command was sent to.",
+            "type": "string"
+          },
+          "command": {
+            "description": "Command or script that was sent.",
+            "type": "string"
+          },
+          "job_id": {
+            "description": "ID shared by all the commands sent in one request.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "Organization ID.",
+            "type": "string"
+          },
+          "status": {
+            "description": "Status when the command was queued. Always `pending`.",
+            "type": "string"
           }
         }
       },
@@ -33791,6 +34081,59 @@
           }
         }
       },
+      "policy_service.PbaConfiguration": {
+        "type": "object",
+        "properties": {
+          "assist_onboarding": {
+            "description": "True when the app is part of Assist onboarding.",
+            "type": "boolean"
+          },
+          "auto_update": {
+            "description": "True when the configuration moves to new versions of the app. False pins the version.",
+            "type": "boolean"
+          },
+          "enforcement_days": {
+            "description": "Number of days users can defer the install after the version is set.",
+            "type": "integer"
+          },
+          "id": {
+            "description": "Prebuilt App configuration ID.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the organization that owns the configuration.",
+            "type": "string"
+          },
+          "policy_id": {
+            "description": "ID of the policy that has the app.",
+            "type": "string"
+          },
+          "prebuilt_app_id": {
+            "description": "Prebuilt App ID.",
+            "type": "string"
+          },
+          "prebuilt_app_version_id": {
+            "description": "ID of the Prebuilt App version that the configuration uses.",
+            "type": "string"
+          },
+          "provider": {
+            "description": "Kind of configuration, such as `prebuilt-app` for a policy install or `prebuilt-app-self-service` for a Self Service app.",
+            "type": "string"
+          },
+          "run_removal_script": {
+            "description": "True when the app's removal script runs on devices when the app is removed from the policy.",
+            "type": "boolean"
+          },
+          "update_only": {
+            "description": "True when devices update the app only where it is already installed. Applies only when the app version has an `app_path`.",
+            "type": "boolean"
+          },
+          "version_set_date": {
+            "description": "Unix time, in seconds, when the current version was set.",
+            "type": "integer"
+          }
+        }
+      },
       "policy_prebuilt_app_configurations.CreateConfigurationRequest": {
         "type": "object",
         "required": [
@@ -33842,59 +34185,6 @@
             "description": "When true, devices only update the app where it is already installed. Must be false for Self Service.",
             "type": "boolean",
             "default": false
-          }
-        }
-      },
-      "policy_service.PbaConfiguration": {
-        "type": "object",
-        "properties": {
-          "assist_onboarding": {
-            "description": "True when the app is part of Assist onboarding.",
-            "type": "boolean"
-          },
-          "auto_update": {
-            "description": "True when the configuration moves to new versions of the app. False pins the version.",
-            "type": "boolean"
-          },
-          "enforcement_days": {
-            "description": "Number of days users can defer the install after the version is set.",
-            "type": "integer"
-          },
-          "id": {
-            "description": "Prebuilt App configuration ID.",
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "ID of the organization that owns the configuration.",
-            "type": "string"
-          },
-          "policy_id": {
-            "description": "ID of the policy that has the app.",
-            "type": "string"
-          },
-          "prebuilt_app_id": {
-            "description": "Prebuilt App ID.",
-            "type": "string"
-          },
-          "prebuilt_app_version_id": {
-            "description": "ID of the Prebuilt App version that the configuration uses.",
-            "type": "string"
-          },
-          "provider": {
-            "description": "Kind of configuration, such as `prebuilt-app` for a policy install or `prebuilt-app-self-service` for a Self Service app.",
-            "type": "string"
-          },
-          "run_removal_script": {
-            "description": "True when the app's removal script runs on devices when the app is removed from the policy.",
-            "type": "boolean"
-          },
-          "update_only": {
-            "description": "True when devices update the app only where it is already installed. Applies only when the app version has an `app_path`.",
-            "type": "boolean"
-          },
-          "version_set_date": {
-            "description": "Unix time, in seconds, when the current version was set.",
-            "type": "integer"
           }
         }
       },
@@ -34192,233 +34482,6 @@
           "version": {}
         }
       },
-      "instructions_service.Download": {
-        "type": "object",
-        "properties": {
-          "content_type": {
-            "type": "string",
-            "example": "application/octet-stream"
-          },
-          "created": {
-            "type": "string",
-            "example": "2021-01-01T00:00:00Z"
-          },
-          "file_path": {
-            "type": "string",
-            "example": "https://example.com/path/to/zoom.pkg"
-          },
-          "filename": {
-            "type": "string",
-            "example": "zoom.pkg"
-          },
-          "id": {
-            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
-            "type": "string",
-            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3"
-          },
-          "md5_hash": {
-            "type": "string",
-            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e"
-          },
-          "provider": {
-            "type": "string",
-            "example": "web"
-          },
-          "size": {
-            "type": "integer",
-            "example": 1337
-          },
-          "user_email": {
-            "type": "string",
-            "example": "email@addigy.com"
-          }
-        }
-      },
-      "instructions_service.PredefinedConditions": {
-        "type": "object",
-        "properties": {
-          "app_exists": {
-            "description": "Install only when the version of the app at `path` matches `operator` and `version`, or when the app is missing and `install_if_not_present` is true.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.AppExistsCondition"
-              }
-            ]
-          },
-          "file_exists": {
-            "description": "Install only when a file or folder exists.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.FileExistenceCondition"
-              }
-            ]
-          },
-          "file_not_exists": {
-            "description": "Install only when a file or folder does not exist.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.FileExistenceCondition"
-              }
-            ]
-          },
-          "os_version": {
-            "description": "Install only when the device's macOS version matches `operator` and `version`.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.OsVersionCondition"
-              }
-            ]
-          },
-          "process_not_running": {
-            "description": "Install only when a process is not running.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.ProcessNotRunningCondition"
-              }
-            ]
-          },
-          "profile_exists": {
-            "description": "Install only when a configuration profile is installed.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.ProfileExistsCondition"
-              }
-            ]
-          },
-          "required_architecture": {
-            "description": "Install only on Apple Silicon or only on Intel Macs.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.RequiredArchitectureCondition"
-              }
-            ]
-          }
-        }
-      },
-      "instructions_service.FileExistenceCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "path": {
-            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
-            "type": "string",
-            "example": "/Applications/zoom.us.app.file"
-          }
-        }
-      },
-      "instructions_service.AppExistsCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "install_if_not_present": {
-            "description": "When true, a missing app passes this check.",
-            "type": "boolean",
-            "example": true
-          },
-          "operator": {
-            "description": "Operator that compares the installed app's version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
-            "type": "string",
-            "enum": [
-              "eq",
-              "lt",
-              "gt",
-              "lte",
-              "gte"
-            ],
-            "example": "eq"
-          },
-          "path": {
-            "description": "Path of the app bundle on the device. Required when `enabled` is true.",
-            "type": "string",
-            "example": "/Applications/zoom.us.app"
-          },
-          "version": {
-            "description": "App version of two or more dot-separated numbers, such as `5.0.0`. Required when `enabled` is true.",
-            "type": "string",
-            "example": "5.0.0"
-          }
-        }
-      },
-      "instructions_service.ProcessNotRunningCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "process_name": {
-            "description": "Regular expression for a process name. The install is skipped while a running process name matches it. Required when `enabled` is true.",
-            "type": "string",
-            "example": "zoom.us"
-          }
-        }
-      },
-      "instructions_service.OsVersionCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "operator": {
-            "description": "Operator that compares the device's macOS version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
-            "type": "string",
-            "enum": [
-              "eq",
-              "lt",
-              "gt",
-              "lte",
-              "gte"
-            ],
-            "example": "gte"
-          },
-          "version": {
-            "description": "macOS version of two or more dot-separated numbers, such as `13.0`. Required when `enabled` is true.",
-            "type": "string",
-            "example": "10.15.7"
-          }
-        }
-      },
-      "instructions_service.ProfileExistsCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "profile_id": {
-            "description": "Identifier of the configuration profile, as a regular expression matched against the installed profiles. Required when `enabled` is true.",
-            "type": "string",
-            "example": "com.addigy.example.profile"
-          }
-        }
-      },
-      "instructions_service.RequiredArchitectureCondition": {
-        "type": "object",
-        "properties": {
-          "apple_silicon": {
-            "description": "When true, install only on Apple Silicon Macs. When false, install only on Intel Macs.",
-            "type": "boolean",
-            "example": true
-          },
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          }
-        }
-      },
       "instructions_service.Profile": {
         "type": "object",
         "required": [
@@ -34535,12 +34598,6 @@
           }
         }
       },
-      "instructions_service.ProfilePermissions": {
-        "type": "object",
-        "additionalProperties": {
-          "type": "string"
-        }
-      },
       "instructions_service.ProfileEvent": {
         "type": "object",
         "properties": {
@@ -34598,6 +34655,12 @@
           }
         }
       },
+      "instructions_service.ProfilePermissions": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
       "instructions_service.ServiceManagementRule": {
         "type": "object",
         "properties": {
@@ -34612,6 +34675,233 @@
           "rule_value": {
             "description": "Value the rule matches, for example a bundle ID.",
             "type": "string"
+          }
+        }
+      },
+      "instructions_service.Download": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "example": "application/octet-stream"
+          },
+          "created": {
+            "type": "string",
+            "example": "2021-01-01T00:00:00Z"
+          },
+          "file_path": {
+            "type": "string",
+            "example": "https://example.com/path/to/zoom.pkg"
+          },
+          "filename": {
+            "type": "string",
+            "example": "zoom.pkg"
+          },
+          "id": {
+            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
+            "type": "string",
+            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3"
+          },
+          "md5_hash": {
+            "type": "string",
+            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e"
+          },
+          "provider": {
+            "type": "string",
+            "example": "web"
+          },
+          "size": {
+            "type": "integer",
+            "example": 1337
+          },
+          "user_email": {
+            "type": "string",
+            "example": "email@addigy.com"
+          }
+        }
+      },
+      "instructions_service.PredefinedConditions": {
+        "type": "object",
+        "properties": {
+          "app_exists": {
+            "description": "Install only when the version of the app at `path` matches `operator` and `version`, or when the app is missing and `install_if_not_present` is true.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.AppExistsCondition"
+              }
+            ]
+          },
+          "file_exists": {
+            "description": "Install only when a file or folder exists.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.FileExistenceCondition"
+              }
+            ]
+          },
+          "file_not_exists": {
+            "description": "Install only when a file or folder does not exist.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.FileExistenceCondition"
+              }
+            ]
+          },
+          "os_version": {
+            "description": "Install only when the device's macOS version matches `operator` and `version`.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.OsVersionCondition"
+              }
+            ]
+          },
+          "process_not_running": {
+            "description": "Install only when a process is not running.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.ProcessNotRunningCondition"
+              }
+            ]
+          },
+          "profile_exists": {
+            "description": "Install only when a configuration profile is installed.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.ProfileExistsCondition"
+              }
+            ]
+          },
+          "required_architecture": {
+            "description": "Install only on Apple Silicon or only on Intel Macs.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.RequiredArchitectureCondition"
+              }
+            ]
+          }
+        }
+      },
+      "instructions_service.ProfileExistsCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "profile_id": {
+            "description": "Identifier of the configuration profile, as a regular expression matched against the installed profiles. Required when `enabled` is true.",
+            "type": "string",
+            "example": "com.addigy.example.profile"
+          }
+        }
+      },
+      "instructions_service.RequiredArchitectureCondition": {
+        "type": "object",
+        "properties": {
+          "apple_silicon": {
+            "description": "When true, install only on Apple Silicon Macs. When false, install only on Intel Macs.",
+            "type": "boolean",
+            "example": true
+          },
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "instructions_service.AppExistsCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "install_if_not_present": {
+            "description": "When true, a missing app passes this check.",
+            "type": "boolean",
+            "example": true
+          },
+          "operator": {
+            "description": "Operator that compares the installed app's version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
+            "type": "string",
+            "enum": [
+              "eq",
+              "lt",
+              "gt",
+              "lte",
+              "gte"
+            ],
+            "example": "eq"
+          },
+          "path": {
+            "description": "Path of the app bundle on the device. Required when `enabled` is true.",
+            "type": "string",
+            "example": "/Applications/zoom.us.app"
+          },
+          "version": {
+            "description": "App version of two or more dot-separated numbers, such as `5.0.0`. Required when `enabled` is true.",
+            "type": "string",
+            "example": "5.0.0"
+          }
+        }
+      },
+      "instructions_service.ProcessNotRunningCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "process_name": {
+            "description": "Regular expression for a process name. The install is skipped while a running process name matches it. Required when `enabled` is true.",
+            "type": "string",
+            "example": "zoom.us"
+          }
+        }
+      },
+      "instructions_service.FileExistenceCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "path": {
+            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
+            "type": "string",
+            "example": "/Applications/zoom.us.app.file"
+          }
+        }
+      },
+      "instructions_service.OsVersionCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "operator": {
+            "description": "Operator that compares the device's macOS version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
+            "type": "string",
+            "enum": [
+              "eq",
+              "lt",
+              "gt",
+              "lte",
+              "gte"
+            ],
+            "example": "gte"
+          },
+          "version": {
+            "description": "macOS version of two or more dot-separated numbers, such as `13.0`. Required when `enabled` is true.",
+            "type": "string",
+            "example": "10.15.7"
           }
         }
       },
@@ -34979,22 +35269,6 @@
           }
         }
       },
-      "scripts_service.BashScriptsRequest": {
-        "type": "object",
-        "required": [
-          "commands"
-        ],
-        "properties": {
-          "commands": {
-            "description": "Saved scripts to create. At least one is required.",
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "$ref": "#/components/schemas/scripts_service.BashScript"
-            }
-          }
-        }
-      },
       "scripts_service.BashScript": {
         "type": "object",
         "required": [
@@ -35034,6 +35308,22 @@
           }
         }
       },
+      "scripts_service.BashScriptsRequest": {
+        "type": "object",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "description": "Saved scripts to create. At least one is required.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/scripts_service.BashScript"
+            }
+          }
+        }
+      },
       "scripts.UpdateScriptRequest": {
         "type": "object",
         "required": [
@@ -35067,74 +35357,6 @@
             "description": "Script text, trimmed of leading and trailing whitespace.",
             "type": "string",
             "format": "script"
-          }
-        }
-      },
-      "community.CommunityScriptsQueryRequest": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "description": "Required. Page to return, starting at 1.",
-            "type": "integer",
-            "minimum": 1,
-            "example": 1
-          },
-          "per_page": {
-            "description": "Required. Number of items per page, from 1 to 100.",
-            "type": "integer",
-            "maximum": 100,
-            "minimum": 1,
-            "example": 10
-          },
-          "query": {
-            "description": "Search text and filters. Empty returns every community script that is not disabled.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/community.ScriptsFilter"
-              }
-            ]
-          },
-          "sort_direction": {
-            "description": "Required. Sort direction. One of `asc` or `desc`.",
-            "type": "string",
-            "enum": [
-              "asc",
-              "desc"
-            ]
-          },
-          "sort_fields": {
-            "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`. The last field sets the order.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "community.ScriptsFilter": {
-        "type": "object",
-        "properties": {
-          "ids": {
-            "description": "Return only these community script IDs.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "script_id_author": {
-            "description": "ID of a community script. Its author is added to `submitter_emails`.",
-            "type": "string"
-          },
-          "search_text": {
-            "description": "Words for a full-text search.",
-            "type": "string"
-          },
-          "submitter_emails": {
-            "description": "Return only scripts shared by these email addresses.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           }
         }
       },
@@ -35246,6 +35468,74 @@
           },
           "user_name": {
             "type": "string"
+          }
+        }
+      },
+      "community.CommunityScriptsQueryRequest": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Search text and filters. Empty returns every community script that is not disabled.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/community.ScriptsFilter"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Required. Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_fields": {
+            "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`. The last field sets the order.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "community.ScriptsFilter": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "description": "Return only these community script IDs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "script_id_author": {
+            "description": "ID of a community script. Its author is added to `submitter_emails`.",
+            "type": "string"
+          },
+          "search_text": {
+            "description": "Words for a full-text search.",
+            "type": "string"
+          },
+          "submitter_emails": {
+            "description": "Return only scripts shared by these email addresses.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -35366,7 +35656,7 @@
           }
         }
       },
-      "community_service.DarwinAmd64": {
+      "community_service.LinuxArm": {
         "type": "object",
         "properties": {
           "is_supported": {
@@ -35386,7 +35676,7 @@
           }
         }
       },
-      "community_service.LinuxArm": {
+      "community_service.DarwinAmd64": {
         "type": "object",
         "properties": {
           "is_supported": {
@@ -35677,36 +35967,25 @@
           }
         }
       },
-      "device_users_service.Meta": {
+      "device_users_service.UserName": {
         "type": "object",
         "properties": {
-          "created": {
+          "family_name": {
             "type": "string"
           },
-          "last_modified": {
-            "type": "string"
-          },
-          "location": {
-            "type": "string"
-          },
-          "resource_type": {
-            "type": "string"
-          },
-          "version": {
-            "type": "string"
-          }
-        }
-      },
-      "device_users_service.UserAddress": {
-        "type": "object",
-        "properties": {
           "formatted": {
             "type": "string"
           },
-          "primary": {
-            "type": "boolean"
+          "given_name": {
+            "type": "string"
           },
-          "type": {
+          "honorific_prefix": {
+            "type": "string"
+          },
+          "honorific_suffix": {
+            "type": "string"
+          },
+          "middle_name": {
             "type": "string"
           }
         }
@@ -35741,36 +36020,53 @@
           }
         }
       },
-      "device_users_service.EnterpriseUserExtension": {
+      "device_users_service.UserIm": {
         "type": "object",
         "properties": {
-          "cost_center": {
+          "display": {
             "type": "string"
           },
-          "department": {
+          "primary": {
+            "type": "boolean"
+          },
+          "type": {
             "type": "string"
           },
-          "division": {
-            "type": "string"
-          },
-          "employee_number": {
-            "type": "string"
-          },
-          "manager": {
-            "$ref": "#/components/schemas/device_users_service.EnterpriseUserExtensionManager"
-          },
-          "organization": {
+          "value": {
             "type": "string"
           }
         }
       },
-      "device_users_service.EnterpriseUserExtensionManager": {
+      "device_users_service.Meta": {
         "type": "object",
         "properties": {
-          "display_name": {
+          "created": {
             "type": "string"
           },
-          "value": {
+          "last_modified": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "resource_type": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserAddress": {
+        "type": "object",
+        "properties": {
+          "formatted": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "type": {
             "type": "string"
           }
         }
@@ -35792,51 +36088,11 @@
           }
         }
       },
-      "device_users_service.UserName": {
-        "type": "object",
-        "properties": {
-          "family_name": {
-            "type": "string"
-          },
-          "formatted": {
-            "type": "string"
-          },
-          "given_name": {
-            "type": "string"
-          },
-          "honorific_prefix": {
-            "type": "string"
-          },
-          "honorific_suffix": {
-            "type": "string"
-          },
-          "middle_name": {
-            "type": "string"
-          }
-        }
-      },
       "device_users_service.UserGroup": {
         "type": "object",
         "properties": {
           "display": {
             "type": "string"
-          },
-          "type": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          }
-        }
-      },
-      "device_users_service.UserIm": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string"
-          },
-          "primary": {
-            "type": "boolean"
           },
           "type": {
             "type": "string"
@@ -35880,58 +36136,33 @@
           }
         }
       },
-      "end_users.EndUserGroupQueryResponse": {
+      "device_users_service.EnterpriseUserExtension": {
         "type": "object",
         "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/device_users_service.EndUserGroup"
-            }
+          "cost_center": {
+            "type": "string"
           },
-          "metadata": {
-            "$ref": "#/components/schemas/response_entities.Metadata"
+          "department": {
+            "type": "string"
+          },
+          "division": {
+            "type": "string"
+          },
+          "employee_number": {
+            "type": "string"
+          },
+          "manager": {
+            "$ref": "#/components/schemas/device_users_service.EnterpriseUserExtensionManager"
+          },
+          "organization": {
+            "type": "string"
           }
         }
       },
-      "device_users_service.EndUserGroup": {
+      "device_users_service.EnterpriseUserExtensionManager": {
         "type": "object",
         "properties": {
           "display_name": {
-            "type": "string"
-          },
-          "external_id": {
-            "description": "ID of the group in the identity provider, sent through SCIM as `externalId`.",
-            "type": "string"
-          },
-          "id": {
-            "description": "ID of the end user group. End user records reference it in `groups[].value`.",
-            "type": "string"
-          },
-          "members": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/device_users_service.Member"
-            }
-          },
-          "meta": {
-            "$ref": "#/components/schemas/device_users_service.Meta"
-          },
-          "schemas": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "tenant": {
-            "$ref": "#/components/schemas/device_users_service.UserTenant"
-          }
-        }
-      },
-      "device_users_service.Member": {
-        "type": "object",
-        "properties": {
-          "display": {
             "type": "string"
           },
           "value": {
@@ -35991,6 +36222,65 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "end_users.EndUserGroupQueryResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.EndUserGroup"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "device_users_service.EndUserGroup": {
+        "type": "object",
+        "properties": {
+          "display_name": {
+            "type": "string"
+          },
+          "external_id": {
+            "description": "ID of the group in the identity provider, sent through SCIM as `externalId`.",
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the end user group. End user records reference it in `groups[].value`.",
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.Member"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/device_users_service.Meta"
+          },
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tenant": {
+            "$ref": "#/components/schemas/device_users_service.UserTenant"
+          }
+        }
+      },
+      "device_users_service.Member": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
           }
         }
       },
@@ -36086,54 +36376,6 @@
           }
         }
       },
-      "end_users.PaginatedEndUsersImportMetadataQuery": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "description": "Required. Page to return, starting at 1.",
-            "type": "integer",
-            "minimum": 1,
-            "example": 1
-          },
-          "per_page": {
-            "description": "Required. Number of items per page, from 1 to 100.",
-            "type": "integer",
-            "maximum": 100,
-            "minimum": 1,
-            "example": 10
-          },
-          "query": {
-            "description": "Filters for the imports to return.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/end_users.EndUsersImportMetadataQuery"
-              }
-            ]
-          },
-          "sort_direction": {
-            "description": "Sort direction: `desc` for descending, any other value for ascending.",
-            "type": "string",
-            "example": "asc"
-          },
-          "sort_field": {
-            "description": "Field to sort by, such as `filename`, `requested_timestamp`, `processed_timestamp` or `status`. Leave empty for no sort order.",
-            "type": "string",
-            "example": "name"
-          }
-        }
-      },
-      "end_users.EndUsersImportMetadataQuery": {
-        "type": "object",
-        "properties": {
-          "file_ids": {
-            "description": "Return only these imports, by `file_id`. Omit to return every import. An empty list returns no imports.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
       "device_users_service.EndUsersImportMetadataResponse": {
         "type": "object",
         "properties": {
@@ -36192,6 +36434,54 @@
           },
           "row_number": {
             "type": "integer"
+          }
+        }
+      },
+      "end_users.PaginatedEndUsersImportMetadataQuery": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Filters for the imports to return.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/end_users.EndUsersImportMetadataQuery"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Sort direction: `desc` for descending, any other value for ascending.",
+            "type": "string",
+            "example": "asc"
+          },
+          "sort_field": {
+            "description": "Field to sort by, such as `filename`, `requested_timestamp`, `processed_timestamp` or `status`. Leave empty for no sort order.",
+            "type": "string",
+            "example": "name"
+          }
+        }
+      },
+      "end_users.EndUsersImportMetadataQuery": {
+        "type": "object",
+        "properties": {
+          "file_ids": {
+            "description": "Return only these imports, by `file_id`. Omit to return every import. An empty list returns no imports.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -36369,6 +36659,181 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "alerts_service.AlertLevelsStatsResponse": {
+        "type": "object",
+        "properties": {
+          "levels_stats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/alerts_service.AlertLevelStat"
+            }
+          }
+        }
+      },
+      "alerts_service.AlertLevelStat": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "string"
+          }
+        }
+      },
+      "alert_entities.Filter": {
+        "type": "object",
+        "properties": {
+          "agent_ids": {
+            "description": "Return only alerts raised on these devices, by Addigy agent ID.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "description": "Return only alerts in this monitoring item category. Exact match.",
+            "type": "string"
+          },
+          "end_date": {
+            "description": "End of the date range, as `YYYY-MM-DD`. Inclusive.",
+            "type": "string",
+            "example": "2023-12-31"
+          },
+          "ids": {
+            "description": "Return only these received alert IDs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name_contains": {
+            "description": "Case-insensitive regular expression that the alert name must match. Applies only when listing received alerts.",
+            "type": "string",
+            "example": "disk"
+          },
+          "remediation_status": {
+            "description": "Return only alerts whose automatic remediation is in this state. One of `Pending`, `Done` or `Failed`.",
+            "type": "string",
+            "enum": [
+              "Pending",
+              "Done",
+              "Failed"
+            ],
+            "example": "Pending"
+          },
+          "start_date": {
+            "description": "Start of the date range, as `YYYY-MM-DD`.",
+            "type": "string",
+            "example": "2023-12-31"
+          },
+          "statuses": {
+            "description": "Return only alerts in these statuses. Any of `Unattended`, `Acknowledged` or `Resolved`. `Open` matches both `Unattended` and `Acknowledged`.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "alerts_service.AlertNamesStatsResponse": {
+        "type": "object",
+        "properties": {
+          "names_stats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/alerts_service.AlertNameStat"
+            }
+          }
+        }
+      },
+      "alerts_service.AlertNameStat": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "resolved_count": {
+            "type": "integer"
+          },
+          "total_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "alerts_service.AlertRemediationStatsResponse": {
+        "type": "object",
+        "properties": {
+          "remediation_stats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/alerts_service.AlertRemediationStat"
+            }
+          }
+        }
+      },
+      "alerts_service.AlertRemediationStat": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "remediation_status": {
+            "type": "string"
+          }
+        }
+      },
+      "alerts_service.AlertStatusesStatsResponse": {
+        "type": "object",
+        "properties": {
+          "statuses_stats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/alerts_service.AlertStatusStat"
+            }
+          }
+        }
+      },
+      "alerts_service.AlertStatusStat": {
+        "type": "object",
+        "properties": {
+          "average_ack_seconds": {
+            "type": "number"
+          },
+          "average_resolved_seconds": {
+            "type": "number"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "alerts_service.AlertUsersStatsResponse": {
+        "type": "object",
+        "properties": {
+          "users_stats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/alerts_service.AlertUserStat"
+            }
+          }
+        }
+      },
+      "alerts_service.AlertUserStat": {
+        "type": "object",
+        "properties": {
+          "resolved_count": {
+            "type": "integer"
+          },
+          "user_id": {
+            "description": "Email of the user who resolved the alerts, or `System` for alerts that Addigy resolved automatically.",
+            "type": "string"
           }
         }
       }

@@ -7392,6 +7392,286 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "oa_alerts_stats_levels",
+      "description": "Count received alerts by level. Optional: agent_ids, category, end_date, ids, name_contains, remediation_status, start_date, statuses.",
+      "method": "POST",
+      "path": "/oa/alerts/stats/levels/query",
+      "params": [
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts raised on these devices, by Addigy agent ID"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts in this monitoring item category"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "body",
+          "description": "End of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only these received alert IDs"
+        },
+        {
+          "name": "name_contains",
+          "type": "string",
+          "location": "body",
+          "description": "Case-insensitive regular expression that the alert name must match"
+        },
+        {
+          "name": "remediation_status",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts whose automatic remediation is in this state"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "statuses",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts in these statuses"
+        }
+      ]
+    },
+    {
+      "name": "oa_alerts_stats_names",
+      "description": "Count received alerts per monitoring item. Optional: agent_ids, category, end_date, ids, name_contains, remediation_status, start_date, statuses.",
+      "method": "POST",
+      "path": "/oa/alerts/stats/names/query",
+      "params": [
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts raised on these devices, by Addigy agent ID"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts in this monitoring item category"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "body",
+          "description": "End of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only these received alert IDs"
+        },
+        {
+          "name": "name_contains",
+          "type": "string",
+          "location": "body",
+          "description": "Case-insensitive regular expression that the alert name must match"
+        },
+        {
+          "name": "remediation_status",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts whose automatic remediation is in this state"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "statuses",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts in these statuses"
+        }
+      ]
+    },
+    {
+      "name": "oa_alerts_stats_remediations",
+      "description": "Count received alerts by remediation result. Optional: agent_ids, category, end_date, ids, name_contains, remediation_status, start_date, statuses.",
+      "method": "POST",
+      "path": "/oa/alerts/stats/remediations/query",
+      "params": [
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts raised on these devices, by Addigy agent ID"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts in this monitoring item category"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "body",
+          "description": "End of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only these received alert IDs"
+        },
+        {
+          "name": "name_contains",
+          "type": "string",
+          "location": "body",
+          "description": "Case-insensitive regular expression that the alert name must match"
+        },
+        {
+          "name": "remediation_status",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts whose automatic remediation is in this state"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "statuses",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts in these statuses"
+        }
+      ]
+    },
+    {
+      "name": "oa_alerts_stats_statuses",
+      "description": "Count received alerts by status. Optional: agent_ids, category, end_date, ids, name_contains, remediation_status, start_date, statuses.",
+      "method": "POST",
+      "path": "/oa/alerts/stats/statuses/query",
+      "params": [
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts raised on these devices, by Addigy agent ID"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts in this monitoring item category"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "body",
+          "description": "End of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only these received alert IDs"
+        },
+        {
+          "name": "name_contains",
+          "type": "string",
+          "location": "body",
+          "description": "Case-insensitive regular expression that the alert name must match"
+        },
+        {
+          "name": "remediation_status",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts whose automatic remediation is in this state"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "statuses",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts in these statuses"
+        }
+      ]
+    },
+    {
+      "name": "oa_alerts_stats_users",
+      "description": "Count resolved alerts per user. Optional: agent_ids, category, end_date, ids, name_contains, remediation_status, start_date, statuses.",
+      "method": "POST",
+      "path": "/oa/alerts/stats/users/query",
+      "params": [
+        {
+          "name": "agent_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts raised on these devices, by Addigy agent ID"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts in this monitoring item category"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "body",
+          "description": "End of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "location": "body",
+          "description": "Return only these received alert IDs"
+        },
+        {
+          "name": "name_contains",
+          "type": "string",
+          "location": "body",
+          "description": "Case-insensitive regular expression that the alert name must match"
+        },
+        {
+          "name": "remediation_status",
+          "type": "string",
+          "location": "body",
+          "description": "Return only alerts whose automatic remediation is in this state"
+        },
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "body",
+          "description": "Start of the date range, as `YYYY-MM-DD`"
+        },
+        {
+          "name": "statuses",
+          "type": "array",
+          "location": "body",
+          "description": "Return only alerts in these statuses"
+        }
+      ]
     }
   ]
 }
