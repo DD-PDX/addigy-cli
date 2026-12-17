@@ -12614,6 +12614,191 @@
           }
         ]
       }
+    },
+    "/o/{organization_id}/facts": {
+      "get": {
+        "summary": "List available device facts",
+        "description": "Lists every device fact the organization can read: built-in Addigy facts, custom facts, and Watchman Monitoring and Addigy Shield facts when those integrations are enabled. Addigy Shield facts also require the Addigy Shield feature.",
+        "operationId": "GetAvailableFacts",
+        "tags": [
+          "facts"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/auditor_service.Fact"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/facts/custom/{id}": {
+      "get": {
+        "summary": "Get a custom fact",
+        "description": "Returns one custom fact by ID, with its script for each OS. <br><b>Permission Required:</b> View Custom Facts.",
+        "operationId": "GetCustomFact",
+        "tags": [
+          "custom facts"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID of the custom fact",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/auditor_service.Fact"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/facts/custom/{id}/usage": {
+      "get": {
+        "summary": "Get where a custom fact is used",
+        "description": "Returns where a custom fact is used: its policies and their child policies, and the monitoring items, scheduled reports, integrations and saved device table configurations that read it. <br><b>Permission Required:</b> View Custom Facts.",
+        "operationId": "GetCustomFactUsage",
+        "tags": [
+          "custom facts"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID of the custom fact",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/facts.FactUsage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -30743,35 +30928,6 @@
           }
         }
       },
-      "temp_admins.TempAdminPromotionRequest": {
-        "type": "object",
-        "required": [
-          "end_time",
-          "start_time"
-        ],
-        "properties": {
-          "device_local_time": {
-            "description": "If true, `start_time` and `end_time` are read as clock times in the Mac's own time zone, whatever offset they carry.",
-            "type": "boolean",
-            "example": false
-          },
-          "end_time": {
-            "description": "End of the session, as an RFC 3339 timestamp. Must be in the future and 10 to 60 minutes after `start_time`.",
-            "type": "string",
-            "example": "2024-07-08T19:30:00.000Z"
-          },
-          "reason": {
-            "description": "Reason the user gets admin rights. Shown in the system event for the session.",
-            "type": "string",
-            "example": "Install Slack"
-          },
-          "start_time": {
-            "description": "Start of the session, as an RFC 3339 timestamp.",
-            "type": "string",
-            "example": "2024-07-08T19:00:00.000Z"
-          }
-        }
-      },
       "temp_admins.TempAdminPromotionResponse": {
         "type": "object",
         "required": [
@@ -30800,6 +30956,35 @@
           },
           "start_time": {
             "description": "Start of the session. In UTC unless `device_local_time` is true.",
+            "type": "string",
+            "example": "2024-07-08T19:00:00.000Z"
+          }
+        }
+      },
+      "temp_admins.TempAdminPromotionRequest": {
+        "type": "object",
+        "required": [
+          "end_time",
+          "start_time"
+        ],
+        "properties": {
+          "device_local_time": {
+            "description": "If true, `start_time` and `end_time` are read as clock times in the Mac's own time zone, whatever offset they carry.",
+            "type": "boolean",
+            "example": false
+          },
+          "end_time": {
+            "description": "End of the session, as an RFC 3339 timestamp. Must be in the future and 10 to 60 minutes after `start_time`.",
+            "type": "string",
+            "example": "2024-07-08T19:30:00.000Z"
+          },
+          "reason": {
+            "description": "Reason the user gets admin rights. Shown in the system event for the session.",
+            "type": "string",
+            "example": "Install Slack"
+          },
+          "start_time": {
+            "description": "Start of the session, as an RFC 3339 timestamp.",
             "type": "string",
             "example": "2024-07-08T19:00:00.000Z"
           }
@@ -30917,6 +31102,150 @@
           },
           "stdout": {
             "description": "Standard output of the command.",
+            "type": "string"
+          }
+        }
+      },
+      "auditor_service.Fact": {
+        "type": "object",
+        "properties": {
+          "community_fact_id": {
+            "description": "ID of the related Community fact.",
+            "type": "string"
+          },
+          "community_version": {
+            "type": "integer"
+          },
+          "identifier": {
+            "description": "Fact identifier, used as `audit_field` in filters and in `desired_fact_identifiers`. For a custom fact it is the custom fact ID.",
+            "type": "string"
+          },
+          "instruction_id": {
+            "description": "ID of the policy item that runs a custom fact's script on devices. Set only when one custom fact is read by its ID.",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "orgid": {
+            "description": "ID of the organization that owns the fact.",
+            "type": "string"
+          },
+          "os_architectures": {
+            "$ref": "#/components/schemas/auditor_service.OSArchitectures"
+          },
+          "provider": {
+            "description": "Where the fact comes from, such as `addigy`, `custom-fact`, `watchman` or `addigy-shield`.",
+            "type": "string"
+          },
+          "return_type": {
+            "description": "Type of the fact value: `string`, `number`, `boolean`, `date` or `list`.",
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          }
+        }
+      },
+      "auditor_service.OSArchitectures": {
+        "type": "object",
+        "properties": {
+          "darwin_amd64": {
+            "description": "Script for macOS.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/auditor_service.FactOSArchitecture"
+              }
+            ]
+          },
+          "linux_arm": {
+            "description": "Script for Linux.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/auditor_service.FactOSArchitecture"
+              }
+            ]
+          }
+        }
+      },
+      "auditor_service.FactOSArchitecture": {
+        "type": "object",
+        "properties": {
+          "is_supported": {
+            "type": "boolean"
+          },
+          "language": {
+            "type": "string"
+          },
+          "md5_hash": {
+            "type": "string"
+          },
+          "script": {
+            "type": "string"
+          },
+          "shebang": {
+            "type": "string"
+          }
+        }
+      },
+      "facts.FactUsage": {
+        "type": "object",
+        "properties": {
+          "alerts": {
+            "description": "Monitoring items that watch the fact.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/facts.UsageItem"
+            }
+          },
+          "integrations": {
+            "description": "Integrations that use the fact.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/facts.UsageItem"
+            }
+          },
+          "policies": {
+            "description": "Policies the fact is assigned to, and their child policies.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/facts.UsageItem"
+            }
+          },
+          "reports": {
+            "description": "Scheduled reports that include the fact.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/facts.UsageItem"
+            }
+          },
+          "user_configs": {
+            "description": "Saved device table configurations that show the fact.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/facts.UsageItem"
+            }
+          }
+        }
+      },
+      "facts.UsageItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "ID of the policy, monitoring item or report. Empty for device table configurations and integrations.",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parent_id": {
+            "description": "For a policy, the ID of its parent policy.",
             "type": "string"
           }
         }

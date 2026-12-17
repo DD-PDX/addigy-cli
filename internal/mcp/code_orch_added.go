@@ -122,4 +122,28 @@ var codeOrchAddedEndpoints = []codeOrchEndpoint{
 		Positional: []string{"organization_id", "ticket_id"},
 		keywords:   codeOrchKeywords("tickets", "add-note", "Add a note to a ticket", "/o/{organization_id}/tickets/{ticket_id}/notes"),
 	},
+	{
+		ID:         "o.facts.list",
+		Method:     "GET",
+		Path:       "/o/{organization_id}/facts",
+		Summary:    "List available device facts",
+		Positional: []string{"organization_id"},
+		keywords:   codeOrchKeywords("facts", "list", "List available device facts", "/o/{organization_id}/facts"),
+	},
+	{
+		ID:         "o.facts.get-custom",
+		Method:     "GET",
+		Path:       "/o/{organization_id}/facts/custom/{id}",
+		Summary:    "Get a custom fact",
+		Positional: []string{"organization_id", "id"},
+		keywords:   codeOrchKeywords("facts", "get-custom", "Get a custom fact", "/o/{organization_id}/facts/custom/{id}"),
+	},
+	{
+		ID:         "o.facts.custom-usage",
+		Method:     "GET",
+		Path:       "/o/{organization_id}/facts/custom/{id}/usage",
+		Summary:    "Get where a custom fact is used",
+		Positional: []string{"organization_id", "id"},
+		keywords:   codeOrchKeywords("facts", "custom-usage", "Get where a custom fact is used", "/o/{organization_id}/facts/custom/{id}/usage"),
+	},
 }

@@ -5969,6 +5969,65 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "o_facts_list",
+      "description": "List available device facts. Required: organization_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/facts",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_facts_get-custom",
+      "description": "Get a custom fact. Required: organization_id, id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/facts/custom/{id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_facts_custom-usage",
+      "description": "Get where a custom fact is used. Required: organization_id, id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/facts/custom/{id}/usage",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
     }
   ]
 }
