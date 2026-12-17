@@ -8389,6 +8389,578 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "o_integrations_autotask_accounts",
+      "description": "Find Autotask accounts. Required: organization_id. Optional: phrase.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/autotask/accounts",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "phrase",
+          "type": "string",
+          "location": "query",
+          "description": "Text to search for in Autotask account names"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_autotask_account",
+      "description": "Get one Autotask account. Required: organization_id, account_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/autotask/accounts/{account_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "account_id",
+          "type": "string",
+          "location": "path",
+          "description": "Account id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_connectwise_accounts",
+      "description": "Find ConnectWise accounts. Required: organization_id. Optional: phrase.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/connectwise/accounts",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "phrase",
+          "type": "string",
+          "location": "query",
+          "description": "Text to search for in ConnectWise account names"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_connectwise_account",
+      "description": "Get one ConnectWise account. Required: organization_id, account_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/connectwise/accounts/{account_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "account_id",
+          "type": "string",
+          "location": "path",
+          "description": "Account id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_account",
+      "description": "Get the SentinelOne account and licenses. Required: organization_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/account",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_status",
+      "description": "Check whether the SentinelOne integration is enabled. Required: organization_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/status",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_activities",
+      "description": "List the SentinelOne activity log. Required: organization_id. Optional: threat_ids, site_ids, alert_ids, created_at_gt, limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/activities",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "threat_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only activities of these threat IDs"
+        },
+        {
+          "name": "site_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only results from these site IDs"
+        },
+        {
+          "name": "alert_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only activities of these alert IDs"
+        },
+        {
+          "name": "created_at_gt",
+          "type": "string",
+          "location": "query",
+          "description": "Return only activities created after this UTC time in RFC 3339 format, such as `2024-01-31T00:00:..."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_alerts",
+      "description": "List SentinelOne alerts. Required: organization_id. Optional: site_ids, severity, created_at_gt, limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/alerts",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "site_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only results from these site IDs"
+        },
+        {
+          "name": "severity",
+          "type": "array",
+          "location": "query",
+          "description": "Return only alerts with these SentinelOne severity levels"
+        },
+        {
+          "name": "created_at_gt",
+          "type": "string",
+          "location": "query",
+          "description": "Return only alerts created after this UTC time in RFC 3339 format, such as `2024-01-31T00:00:00Z`"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_sites",
+      "description": "List the SentinelOne sites. Required: organization_id. Optional: name, skip, limit.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/sites",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "query",
+          "description": "Return only sites whose name contains this text"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of sites to skip"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of sites per page"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_threats",
+      "description": "List SentinelOne threats. Required: organization_id. Optional: sentinelone_devices_uuid, site_ids, confidence_levels, confidence_levels_nin, created_at_gt, limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/threats",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "sentinelone_devices_uuid",
+          "type": "array",
+          "location": "query",
+          "description": "Return only threats on these devices, by SentinelOne agent ID"
+        },
+        {
+          "name": "site_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only results from these site IDs"
+        },
+        {
+          "name": "confidence_levels",
+          "type": "array",
+          "location": "query",
+          "description": "Return only threats with these SentinelOne confidence levels"
+        },
+        {
+          "name": "confidence_levels_nin",
+          "type": "array",
+          "location": "query",
+          "description": "Exclude threats with these SentinelOne confidence levels"
+        },
+        {
+          "name": "created_at_gt",
+          "type": "string",
+          "location": "query",
+          "description": "Return only threats created after this UTC time in RFC 3339 format, such as `2024-01-31T00:00:00Z`"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_threat-notes",
+      "description": "List the notes of a SentinelOne threat. Required: organization_id, threat_id. Optional: limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/threats/{threat_id}/notes",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "threat_id",
+          "type": "string",
+          "location": "path",
+          "description": "Threat id",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_vulnerable-apps",
+      "description": "List the vulnerable applications that SentinelOne found. Required: organization_id. Optional: site_ids, highest_severities, limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/vulnerabilities/applications",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "site_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only results from these site IDs"
+        },
+        {
+          "name": "highest_severities",
+          "type": "array",
+          "location": "query",
+          "description": "Return only applications whose `highestSeverity` is one of these values"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_cves",
+      "description": "List the CVEs of vulnerable applications. Required: organization_id. Optional: application_ids, site_ids, severities, limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/vulnerabilities/cves",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "application_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only CVEs of these applications, by the `applicationId` from the vulnerable applications list"
+        },
+        {
+          "name": "site_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only results from these site IDs"
+        },
+        {
+          "name": "severities",
+          "type": "array",
+          "location": "query",
+          "description": "Return only CVEs whose `severity` is one of these values"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_vulnerable-endpoints",
+      "description": "List the devices that have a vulnerable application. Required: organization_id. Optional: application_ids, site_ids, limit, skip, sort_by, sort_order.",
+      "method": "GET",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/vulnerabilities/endpoints",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "application_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only endpoints that have these applications, by the `applicationId` from the vulnerable ap..."
+        },
+        {
+          "name": "site_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Return only results from these site IDs"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results per page"
+        },
+        {
+          "name": "skip",
+          "type": "integer",
+          "location": "query",
+          "description": "Number of results to skip"
+        },
+        {
+          "name": "sort_by",
+          "type": "string",
+          "location": "query",
+          "description": "SentinelOne field to sort by"
+        },
+        {
+          "name": "sort_order",
+          "type": "string",
+          "location": "query",
+          "description": "Sort order: `asc` or `desc`"
+        }
+      ]
+    },
+    {
+      "name": "o_integrations_sentinelone_scan",
+      "description": "Start a SentinelOne vulnerability scan. Required: organization_id.",
+      "method": "POST",
+      "path": "/o/{organization_id}/integrations/sentinelone/accounts/vulnerabilities/scan",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_integrations_entra-ca_accounts-status",
+      "description": "Check if the Microsoft Conditional Access connections are enabled. Optional: policy_ids.",
+      "method": "POST",
+      "path": "/oa/integrations/entra-ca/accounts/status/query",
+      "params": [
+        {
+          "name": "policy_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Policy IDs"
+        }
+      ]
     }
   ]
 }
