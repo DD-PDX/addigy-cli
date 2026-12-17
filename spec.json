@@ -38856,45 +38856,6 @@
           }
         }
       },
-      "response_entities.PaginatedResponse-policy_service_PbaConfiguration": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/policy_service.PbaConfiguration"
-            }
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/response_entities.Metadata"
-          }
-        }
-      },
-      "response_entities.Metadata": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "type": "integer",
-            "example": 1
-          },
-          "page_count": {
-            "type": "integer",
-            "example": 10
-          },
-          "per_page": {
-            "type": "integer",
-            "example": 10
-          },
-          "result_count": {
-            "type": "integer",
-            "example": 10
-          },
-          "total": {
-            "type": "integer",
-            "example": 100
-          }
-        }
-      },
       "policy_prebuilt_app_configurations.QueryConfigurationsRequest": {
         "type": "object",
         "required": [
@@ -39008,511 +38969,42 @@
           }
         }
       },
-      "smart_software.CreateSmartSoftwareRequest": {
+      "response_entities.PaginatedResponse-policy_service_PbaConfiguration": {
         "type": "object",
-        "required": [
-          "base_identifier",
-          "version"
-        ],
         "properties": {
-          "archived": {
-            "description": "When true, the item is archived.",
-            "type": "boolean",
-            "example": false
-          },
-          "base_identifier": {
-            "description": "Name shared by all versions. The item name `<base_identifier> (<version>)` must be unique in the organization (case-insensitive).",
-            "type": "string",
-            "example": "zoom.us"
-          },
-          "category": {
-            "description": "Category of the item. Defaults to `General`.",
-            "type": "string",
-            "example": "Productivity"
-          },
-          "condition": {
-            "description": "Bash script that decides, with `run_on_success`, whether the installation script runs. If neither this nor `predefined_conditions` is set, the installation script runs once per device.",
-            "type": "string",
-            "example": "ls /Applications/zoom.us.app"
-          },
-          "description": {
-            "description": "Description of the software.",
-            "type": "string",
-            "example": "Zoom is a video conferencing software"
-          },
-          "downloads": {
-            "description": "Files the device downloads before the installation script runs.",
+          "items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/smart_software.Download"
+              "$ref": "#/components/schemas/policy_service.PbaConfiguration"
             }
           },
-          "installation_script": {
-            "description": "Bash script that installs the software. It runs in the item's folder under `/Library/Addigy/ansible/packages/`, which holds the downloads.",
-            "type": "string",
-            "example": "/bin/installer -pkg /path/to/zoom.pkg -target /"
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "response_entities.Metadata": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "example": 1
           },
-          "predefined_conditions": {
-            "description": "Built-in checks added to the start of the condition script.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
-              }
-            ]
-          },
-          "priority": {
-            "description": "Priority of the item. Defaults to 0.",
-            "type": "number",
+          "page_count": {
+            "type": "integer",
             "example": 10
           },
-          "profiles": {
-            "description": "Privacy, service management and system extension profiles deployed with the software.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/instructions_service.Profile"
-            }
+          "per_page": {
+            "type": "integer",
+            "example": 10
           },
-          "remove_script": {
-            "description": "Bash script that uninstalls the software.",
-            "type": "string",
-            "example": "rm -rf /Applications/zoom.us.app"
+          "result_count": {
+            "type": "integer",
+            "example": 10
           },
-          "run_on_success": {
-            "description": "True runs the installation script when the condition passes. False runs it when the condition fails.",
-            "type": "boolean",
-            "example": true
-          },
-          "software_icon": {
-            "description": "Icon of the item. Omit to use the default Smart Software icon.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.SoftwareIconRequest"
-              }
-            ]
-          },
-          "status_on_skipped": {
-            "description": "Status reported when the item is skipped: `finished` or `failed`. Defaults to `finished`.",
-            "type": "string",
-            "enum": [
-              "finished",
-              "failed"
-            ],
-            "example": "finished"
-          },
-          "version": {
-            "description": "Version number of two or more dot-separated numbers, such as `1.0`.",
-            "type": "string",
-            "example": "1.0"
-          }
-        }
-      },
-      "instructions_service.Profile": {
-        "type": "object",
-        "required": [
-          "requirements"
-        ],
-        "properties": {
-          "addigy_payload_type": {
-            "description": "Kind of profile: `com.addigy.policy.smart-software.pppc.com.addigy.pppc` for privacy, `com.addigy.policy.smart-software.servicemanagement.com.apple.servicemanagement` for service management, or `com.addigy.policy.smart-software.system-extension-policy.com.apple.system-extension-policy` for system extensions.",
-            "type": "string",
-            "enum": [
-              "com.addigy.policy.smart-software.servicemanagement.com.apple.servicemanagement",
-              "com.addigy.policy.smart-software.system-extension-policy.com.apple.system-extension-policy",
-              "com.addigy.policy.smart-software.pppc.com.addigy.pppc"
-            ]
-          },
-          "allow_user_overrides": {
-            "description": "Stored with the profile.",
-            "type": "boolean"
-          },
-          "allowed_system_extensions": {
-            "description": "System extensions to allow, keyed by team ID. Used when `identifier_type` is `allowed_system_extensions`.",
-            "type": "object",
-            "additionalProperties": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          "allowed_system_extensions_types": {
-            "description": "Allowed system extension types.",
-            "type": "object",
-            "additionalProperties": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          "allowed_team_identifiers": {
-            "description": "Team IDs whose system extensions are allowed. Used when `identifier_type` is `allowed_team_identifiers`.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "bundle": {
-            "description": "Bundle ID of the app. Privacy profiles and `events` require it when `identifier_type` is `bundleID`.",
-            "type": "string"
-          },
-          "custom": {
-            "description": "Custom flag of the app.",
-            "type": "boolean"
-          },
-          "events": {
-            "description": "Apple Events permissions of the app.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/instructions_service.ProfileEvent"
-            }
-          },
-          "file_id": {
-            "description": "File ID of the profile.",
-            "type": "string"
-          },
-          "identifier": {
-            "description": "Identifier of the app.",
-            "type": "string"
-          },
-          "identifier_type": {
-            "description": "Which field identifies the app: `bundleID` uses `bundle` and `path` uses `path`. System extension profiles use `allowed_system_extensions` or `allowed_team_identifiers`.",
-            "type": "string"
-          },
-          "name": {
-            "description": "Name of the app.",
-            "type": "string"
-          },
-          "path": {
-            "description": "Path of the app on the device. Privacy profiles and `events` require it when `identifier_type` is `path`.",
-            "type": "string"
-          },
-          "permissions": {
-            "description": "Privacy permission per macOS service, keyed by service name such as `Accessibility` or `SystemPolicyAllFiles`. `Allow` allows, `Prompt` adds no rule and any other value denies. `Camera` and `Microphone` can only be denied. For `ListenEvent` and `ScreenCapture`, macOS 11 or later gets the value as is, such as `Deny` or `AllowStandardUserToSetSystemService`.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.ProfilePermissions"
-              }
-            ]
-          },
-          "removable_system_extensions": {
-            "description": "Removable system extensions, keyed by team ID.",
-            "type": "object",
-            "additionalProperties": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          "requirements": {
-            "description": "Code signing requirement of the app. Privacy profiles and `events` require it.",
-            "type": "string"
-          },
-          "rules": {
-            "description": "Service management rules, used when `addigy_payload_type` is the service management type.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/instructions_service.ServiceManagementRule"
-            }
-          },
-          "signature": {
-            "description": "Code signature of the app.",
-            "type": "string"
-          }
-        }
-      },
-      "instructions_service.ProfilePermissions": {
-        "type": "object",
-        "additionalProperties": {
-          "type": "string"
-        }
-      },
-      "instructions_service.ServiceManagementRule": {
-        "type": "object",
-        "properties": {
-          "comment": {
-            "description": "Note about the rule.",
-            "type": "string"
-          },
-          "rule_type": {
-            "description": "Rule type, for example `BundleIdentifier`.",
-            "type": "string"
-          },
-          "rule_value": {
-            "description": "Value the rule matches, for example a bundle ID.",
-            "type": "string"
-          }
-        }
-      },
-      "instructions_service.ProfileEvent": {
-        "type": "object",
-        "properties": {
-          "application": {
-            "description": "App that receives the Apple Events.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.Application"
-              }
-            ]
-          },
-          "permission": {
-            "description": "Permission for the events: `Allow` allows, `Prompt` adds no rule and any other value denies.",
-            "type": "string"
-          }
-        }
-      },
-      "instructions_service.Application": {
-        "type": "object",
-        "required": [
-          "requirements"
-        ],
-        "properties": {
-          "bundle": {
-            "description": "Bundle ID of the app. Privacy profiles and `events` require it when `identifier_type` is `bundleID`.",
-            "type": "string"
-          },
-          "custom": {
-            "description": "Custom flag of the app.",
-            "type": "boolean"
-          },
-          "identifier": {
-            "description": "Identifier of the app.",
-            "type": "string"
-          },
-          "identifier_type": {
-            "description": "Which field identifies the app: `bundleID` uses `bundle` and `path` uses `path`. System extension profiles use `allowed_system_extensions` or `allowed_team_identifiers`.",
-            "type": "string"
-          },
-          "name": {
-            "description": "Name of the app.",
-            "type": "string"
-          },
-          "path": {
-            "description": "Path of the app on the device. Privacy profiles and `events` require it when `identifier_type` is `path`.",
-            "type": "string"
-          },
-          "requirements": {
-            "description": "Code signing requirement of the app. Privacy profiles and `events` require it.",
-            "type": "string"
-          },
-          "signature": {
-            "description": "Code signature of the app.",
-            "type": "string"
-          }
-        }
-      },
-      "instructions_service.PredefinedConditions": {
-        "type": "object",
-        "properties": {
-          "app_exists": {
-            "description": "Install only when the version of the app at `path` matches `operator` and `version`, or when the app is missing and `install_if_not_present` is true.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.AppExistsCondition"
-              }
-            ]
-          },
-          "file_exists": {
-            "description": "Install only when a file or folder exists.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.FileExistenceCondition"
-              }
-            ]
-          },
-          "file_not_exists": {
-            "description": "Install only when a file or folder does not exist.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.FileExistenceCondition"
-              }
-            ]
-          },
-          "os_version": {
-            "description": "Install only when the device's macOS version matches `operator` and `version`.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.OsVersionCondition"
-              }
-            ]
-          },
-          "process_not_running": {
-            "description": "Install only when a process is not running.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.ProcessNotRunningCondition"
-              }
-            ]
-          },
-          "profile_exists": {
-            "description": "Install only when a configuration profile is installed.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.ProfileExistsCondition"
-              }
-            ]
-          },
-          "required_architecture": {
-            "description": "Install only on Apple Silicon or only on Intel Macs.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.RequiredArchitectureCondition"
-              }
-            ]
-          }
-        }
-      },
-      "instructions_service.FileExistenceCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "path": {
-            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
-            "type": "string",
-            "example": "/Applications/zoom.us.app.file"
-          }
-        }
-      },
-      "instructions_service.ProfileExistsCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "profile_id": {
-            "description": "Identifier of the configuration profile, as a regular expression matched against the installed profiles. Required when `enabled` is true.",
-            "type": "string",
-            "example": "com.addigy.example.profile"
-          }
-        }
-      },
-      "instructions_service.ProcessNotRunningCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "process_name": {
-            "description": "Regular expression for a process name. The install is skipped while a running process name matches it. Required when `enabled` is true.",
-            "type": "string",
-            "example": "zoom.us"
-          }
-        }
-      },
-      "instructions_service.AppExistsCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "install_if_not_present": {
-            "description": "When true, a missing app passes this check.",
-            "type": "boolean",
-            "example": true
-          },
-          "operator": {
-            "description": "Operator that compares the installed app's version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
-            "type": "string",
-            "enum": [
-              "eq",
-              "lt",
-              "gt",
-              "lte",
-              "gte"
-            ],
-            "example": "eq"
-          },
-          "path": {
-            "description": "Path of the app bundle on the device. Required when `enabled` is true.",
-            "type": "string",
-            "example": "/Applications/zoom.us.app"
-          },
-          "version": {
-            "description": "App version of two or more dot-separated numbers, such as `5.0.0`. Required when `enabled` is true.",
-            "type": "string",
-            "example": "5.0.0"
-          }
-        }
-      },
-      "instructions_service.RequiredArchitectureCondition": {
-        "type": "object",
-        "properties": {
-          "apple_silicon": {
-            "description": "When true, install only on Apple Silicon Macs. When false, install only on Intel Macs.",
-            "type": "boolean",
-            "example": true
-          },
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          }
-        }
-      },
-      "instructions_service.OsVersionCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "operator": {
-            "description": "Operator that compares the device's macOS version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
-            "type": "string",
-            "enum": [
-              "eq",
-              "lt",
-              "gt",
-              "lte",
-              "gte"
-            ],
-            "example": "gte"
-          },
-          "version": {
-            "description": "macOS version of two or more dot-separated numbers, such as `13.0`. Required when `enabled` is true.",
-            "type": "string",
-            "example": "10.15.7"
-          }
-        }
-      },
-      "instructions_service.SoftwareIconRequest": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
-            "type": "string",
-            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
-          },
-          "provider": {
-            "description": "Source of the icon. `cloud-storage` for a file in the organization's files, or `web` for a URL. Required when `id` is set.",
-            "type": "string",
-            "enum": [
-              "cloud-storage",
-              "web"
-            ],
-            "example": "cloud-storage"
-          }
-        }
-      },
-      "smart_software.Download": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "description": "ID of a file in the organization's files.",
-            "type": "string",
-            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
+          "total": {
+            "type": "integer",
+            "example": 100
           }
         }
       },
@@ -39666,6 +39158,514 @@
           "user_email": {
             "type": "string",
             "example": "email@addigy.com"
+          }
+        }
+      },
+      "instructions_service.PredefinedConditions": {
+        "type": "object",
+        "properties": {
+          "app_exists": {
+            "description": "Install only when the version of the app at `path` matches `operator` and `version`, or when the app is missing and `install_if_not_present` is true.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.AppExistsCondition"
+              }
+            ]
+          },
+          "file_exists": {
+            "description": "Install only when a file or folder exists.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.FileExistenceCondition"
+              }
+            ]
+          },
+          "file_not_exists": {
+            "description": "Install only when a file or folder does not exist.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.FileExistenceCondition"
+              }
+            ]
+          },
+          "os_version": {
+            "description": "Install only when the device's macOS version matches `operator` and `version`.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.OsVersionCondition"
+              }
+            ]
+          },
+          "process_not_running": {
+            "description": "Install only when a process is not running.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.ProcessNotRunningCondition"
+              }
+            ]
+          },
+          "profile_exists": {
+            "description": "Install only when a configuration profile is installed.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.ProfileExistsCondition"
+              }
+            ]
+          },
+          "required_architecture": {
+            "description": "Install only on Apple Silicon or only on Intel Macs.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.RequiredArchitectureCondition"
+              }
+            ]
+          }
+        }
+      },
+      "instructions_service.AppExistsCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "install_if_not_present": {
+            "description": "When true, a missing app passes this check.",
+            "type": "boolean",
+            "example": true
+          },
+          "operator": {
+            "description": "Operator that compares the installed app's version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
+            "type": "string",
+            "enum": [
+              "eq",
+              "lt",
+              "gt",
+              "lte",
+              "gte"
+            ],
+            "example": "eq"
+          },
+          "path": {
+            "description": "Path of the app bundle on the device. Required when `enabled` is true.",
+            "type": "string",
+            "example": "/Applications/zoom.us.app"
+          },
+          "version": {
+            "description": "App version of two or more dot-separated numbers, such as `5.0.0`. Required when `enabled` is true.",
+            "type": "string",
+            "example": "5.0.0"
+          }
+        }
+      },
+      "instructions_service.FileExistenceCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "path": {
+            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
+            "type": "string",
+            "example": "/Applications/zoom.us.app.file"
+          }
+        }
+      },
+      "instructions_service.OsVersionCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "operator": {
+            "description": "Operator that compares the device's macOS version with `version`. One of `eq`, `lt`, `lte`, `gt` or `gte`. Required when `enabled` is true.",
+            "type": "string",
+            "enum": [
+              "eq",
+              "lt",
+              "gt",
+              "lte",
+              "gte"
+            ],
+            "example": "gte"
+          },
+          "version": {
+            "description": "macOS version of two or more dot-separated numbers, such as `13.0`. Required when `enabled` is true.",
+            "type": "string",
+            "example": "10.15.7"
+          }
+        }
+      },
+      "instructions_service.ProcessNotRunningCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "process_name": {
+            "description": "Regular expression for a process name. The install is skipped while a running process name matches it. Required when `enabled` is true.",
+            "type": "string",
+            "example": "zoom.us"
+          }
+        }
+      },
+      "instructions_service.ProfileExistsCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "profile_id": {
+            "description": "Identifier of the configuration profile, as a regular expression matched against the installed profiles. Required when `enabled` is true.",
+            "type": "string",
+            "example": "com.addigy.example.profile"
+          }
+        }
+      },
+      "instructions_service.RequiredArchitectureCondition": {
+        "type": "object",
+        "properties": {
+          "apple_silicon": {
+            "description": "When true, install only on Apple Silicon Macs. When false, install only on Intel Macs.",
+            "type": "boolean",
+            "example": true
+          },
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "instructions_service.Profile": {
+        "type": "object",
+        "required": [
+          "requirements"
+        ],
+        "properties": {
+          "addigy_payload_type": {
+            "description": "Kind of profile: `com.addigy.policy.smart-software.pppc.com.addigy.pppc` for privacy, `com.addigy.policy.smart-software.servicemanagement.com.apple.servicemanagement` for service management, or `com.addigy.policy.smart-software.system-extension-policy.com.apple.system-extension-policy` for system extensions.",
+            "type": "string",
+            "enum": [
+              "com.addigy.policy.smart-software.servicemanagement.com.apple.servicemanagement",
+              "com.addigy.policy.smart-software.system-extension-policy.com.apple.system-extension-policy",
+              "com.addigy.policy.smart-software.pppc.com.addigy.pppc"
+            ]
+          },
+          "allow_user_overrides": {
+            "description": "Stored with the profile.",
+            "type": "boolean"
+          },
+          "allowed_system_extensions": {
+            "description": "System extensions to allow, keyed by team ID. Used when `identifier_type` is `allowed_system_extensions`.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allowed_system_extensions_types": {
+            "description": "Allowed system extension types.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "allowed_team_identifiers": {
+            "description": "Team IDs whose system extensions are allowed. Used when `identifier_type` is `allowed_team_identifiers`.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bundle": {
+            "description": "Bundle ID of the app. Privacy profiles and `events` require it when `identifier_type` is `bundleID`.",
+            "type": "string"
+          },
+          "custom": {
+            "description": "Custom flag of the app.",
+            "type": "boolean"
+          },
+          "events": {
+            "description": "Apple Events permissions of the app.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.ProfileEvent"
+            }
+          },
+          "file_id": {
+            "description": "File ID of the profile.",
+            "type": "string"
+          },
+          "identifier": {
+            "description": "Identifier of the app.",
+            "type": "string"
+          },
+          "identifier_type": {
+            "description": "Which field identifies the app: `bundleID` uses `bundle` and `path` uses `path`. System extension profiles use `allowed_system_extensions` or `allowed_team_identifiers`.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the app.",
+            "type": "string"
+          },
+          "path": {
+            "description": "Path of the app on the device. Privacy profiles and `events` require it when `identifier_type` is `path`.",
+            "type": "string"
+          },
+          "permissions": {
+            "description": "Privacy permission per macOS service, keyed by service name such as `Accessibility` or `SystemPolicyAllFiles`. `Allow` allows, `Prompt` adds no rule and any other value denies. `Camera` and `Microphone` can only be denied. For `ListenEvent` and `ScreenCapture`, macOS 11 or later gets the value as is, such as `Deny` or `AllowStandardUserToSetSystemService`.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.ProfilePermissions"
+              }
+            ]
+          },
+          "removable_system_extensions": {
+            "description": "Removable system extensions, keyed by team ID.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "requirements": {
+            "description": "Code signing requirement of the app. Privacy profiles and `events` require it.",
+            "type": "string"
+          },
+          "rules": {
+            "description": "Service management rules, used when `addigy_payload_type` is the service management type.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.ServiceManagementRule"
+            }
+          },
+          "signature": {
+            "description": "Code signature of the app.",
+            "type": "string"
+          }
+        }
+      },
+      "instructions_service.ProfileEvent": {
+        "type": "object",
+        "properties": {
+          "application": {
+            "description": "App that receives the Apple Events.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.Application"
+              }
+            ]
+          },
+          "permission": {
+            "description": "Permission for the events: `Allow` allows, `Prompt` adds no rule and any other value denies.",
+            "type": "string"
+          }
+        }
+      },
+      "instructions_service.Application": {
+        "type": "object",
+        "required": [
+          "requirements"
+        ],
+        "properties": {
+          "bundle": {
+            "description": "Bundle ID of the app. Privacy profiles and `events` require it when `identifier_type` is `bundleID`.",
+            "type": "string"
+          },
+          "custom": {
+            "description": "Custom flag of the app.",
+            "type": "boolean"
+          },
+          "identifier": {
+            "description": "Identifier of the app.",
+            "type": "string"
+          },
+          "identifier_type": {
+            "description": "Which field identifies the app: `bundleID` uses `bundle` and `path` uses `path`. System extension profiles use `allowed_system_extensions` or `allowed_team_identifiers`.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the app.",
+            "type": "string"
+          },
+          "path": {
+            "description": "Path of the app on the device. Privacy profiles and `events` require it when `identifier_type` is `path`.",
+            "type": "string"
+          },
+          "requirements": {
+            "description": "Code signing requirement of the app. Privacy profiles and `events` require it.",
+            "type": "string"
+          },
+          "signature": {
+            "description": "Code signature of the app.",
+            "type": "string"
+          }
+        }
+      },
+      "instructions_service.ProfilePermissions": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "instructions_service.ServiceManagementRule": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "description": "Note about the rule.",
+            "type": "string"
+          },
+          "rule_type": {
+            "description": "Rule type, for example `BundleIdentifier`.",
+            "type": "string"
+          },
+          "rule_value": {
+            "description": "Value the rule matches, for example a bundle ID.",
+            "type": "string"
+          }
+        }
+      },
+      "smart_software.CreateSmartSoftwareRequest": {
+        "type": "object",
+        "required": [
+          "base_identifier",
+          "version"
+        ],
+        "properties": {
+          "archived": {
+            "description": "When true, the item is archived.",
+            "type": "boolean",
+            "example": false
+          },
+          "base_identifier": {
+            "description": "Name shared by all versions. The item name `<base_identifier> (<version>)` must be unique in the organization (case-insensitive).",
+            "type": "string",
+            "example": "zoom.us"
+          },
+          "category": {
+            "description": "Category of the item. Defaults to `General`.",
+            "type": "string",
+            "example": "Productivity"
+          },
+          "condition": {
+            "description": "Bash script that decides, with `run_on_success`, whether the installation script runs. If neither this nor `predefined_conditions` is set, the installation script runs once per device.",
+            "type": "string",
+            "example": "ls /Applications/zoom.us.app"
+          },
+          "description": {
+            "description": "Description of the software.",
+            "type": "string",
+            "example": "Zoom is a video conferencing software"
+          },
+          "downloads": {
+            "description": "Files the device downloads before the installation script runs.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/smart_software.Download"
+            }
+          },
+          "installation_script": {
+            "description": "Bash script that installs the software. It runs in the item's folder under `/Library/Addigy/ansible/packages/`, which holds the downloads.",
+            "type": "string",
+            "example": "/bin/installer -pkg /path/to/zoom.pkg -target /"
+          },
+          "predefined_conditions": {
+            "description": "Built-in checks added to the start of the condition script.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
+              }
+            ]
+          },
+          "priority": {
+            "description": "Priority of the item. Defaults to 0.",
+            "type": "number",
+            "example": 10
+          },
+          "profiles": {
+            "description": "Privacy, service management and system extension profiles deployed with the software.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.Profile"
+            }
+          },
+          "remove_script": {
+            "description": "Bash script that uninstalls the software.",
+            "type": "string",
+            "example": "rm -rf /Applications/zoom.us.app"
+          },
+          "run_on_success": {
+            "description": "True runs the installation script when the condition passes. False runs it when the condition fails.",
+            "type": "boolean",
+            "example": true
+          },
+          "software_icon": {
+            "description": "Icon of the item. Omit to use the default Smart Software icon.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.SoftwareIconRequest"
+              }
+            ]
+          },
+          "status_on_skipped": {
+            "description": "Status reported when the item is skipped: `finished` or `failed`. Defaults to `finished`.",
+            "type": "string",
+            "enum": [
+              "finished",
+              "failed"
+            ],
+            "example": "finished"
+          },
+          "version": {
+            "description": "Version number of two or more dot-separated numbers, such as `1.0`.",
+            "type": "string",
+            "example": "1.0"
+          }
+        }
+      },
+      "instructions_service.SoftwareIconRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
+            "type": "string",
+            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
+          },
+          "provider": {
+            "description": "Source of the icon. `cloud-storage` for a file in the organization's files, or `web` for a URL. Required when `id` is set.",
+            "type": "string",
+            "enum": [
+              "cloud-storage",
+              "web"
+            ],
+            "example": "cloud-storage"
+          }
+        }
+      },
+      "smart_software.Download": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "ID of a file in the organization's files.",
+            "type": "string",
+            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
           }
         }
       },
@@ -39906,22 +39906,6 @@
           }
         }
       },
-      "scripts_service.BashScriptsRequest": {
-        "type": "object",
-        "required": [
-          "commands"
-        ],
-        "properties": {
-          "commands": {
-            "description": "Saved scripts to create. At least one is required.",
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "$ref": "#/components/schemas/scripts_service.BashScript"
-            }
-          }
-        }
-      },
       "scripts_service.BashScript": {
         "type": "object",
         "required": [
@@ -39958,6 +39942,22 @@
             "description": "Script text, trimmed of leading and trailing whitespace. Empty in list results.",
             "type": "string",
             "format": "script"
+          }
+        }
+      },
+      "scripts_service.BashScriptsRequest": {
+        "type": "object",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "description": "Saved scripts to create. At least one is required.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/scripts_service.BashScript"
+            }
           }
         }
       },
@@ -40430,72 +40430,6 @@
           }
         }
       },
-      "end_users.PaginatedEndUsersRequestQuery": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "description": "Required. Page to return, starting at 1.",
-            "type": "integer",
-            "minimum": 1,
-            "example": 1
-          },
-          "per_page": {
-            "description": "Required. Number of items per page, from 1 to 100.",
-            "type": "integer",
-            "maximum": 100,
-            "minimum": 1,
-            "example": 10
-          },
-          "query": {
-            "description": "Filters for the end users to return.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/end_users.EndUsersFilter"
-              }
-            ]
-          },
-          "sort_direction": {
-            "description": "Sort direction. One of `asc` or `desc`.",
-            "type": "string",
-            "enum": [
-              "asc",
-              "desc"
-            ]
-          },
-          "sort_field": {
-            "description": "Field to sort by, for example `display_name`. Leave empty for no sort order.",
-            "type": "string",
-            "example": "display_name"
-          }
-        }
-      },
-      "end_users.EndUsersFilter": {
-        "type": "object",
-        "properties": {
-          "active": {
-            "description": "If true, returns only active end users. If false, returns only inactive ones.",
-            "type": "boolean"
-          },
-          "group_ids": {
-            "description": "Return only end users in these end user groups, by group ID.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "search": {
-            "description": "Text to find in the display name, user name or email. The match ignores case.",
-            "type": "string"
-          },
-          "tenant_ids": {
-            "description": "Return only end users synced by these SCIM integrations, by external ID.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
       "end_users.EndUsersQueryResponse": {
         "type": "object",
         "properties": {
@@ -40638,40 +40572,6 @@
           }
         }
       },
-      "device_users_service.UserRole": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string"
-          },
-          "primary": {
-            "type": "boolean"
-          },
-          "type": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          }
-        }
-      },
-      "device_users_service.UserPhoneNumber": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string"
-          },
-          "primary": {
-            "type": "boolean"
-          },
-          "type": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          }
-        }
-      },
       "device_users_service.Meta": {
         "type": "object",
         "properties": {
@@ -40692,25 +40592,16 @@
           }
         }
       },
-      "device_users_service.UserName": {
+      "device_users_service.UserAddress": {
         "type": "object",
         "properties": {
-          "family_name": {
-            "type": "string"
-          },
           "formatted": {
             "type": "string"
           },
-          "given_name": {
-            "type": "string"
+          "primary": {
+            "type": "boolean"
           },
-          "honorific_prefix": {
-            "type": "string"
-          },
-          "honorific_suffix": {
-            "type": "string"
-          },
-          "middle_name": {
+          "type": {
             "type": "string"
           }
         }
@@ -40749,15 +40640,16 @@
           }
         }
       },
-      "device_users_service.UserTenant": {
+      "device_users_service.UserGroup": {
         "type": "object",
         "properties": {
-          "connection_id": {
-            "description": "External ID of the SCIM integration that synced this record.",
+          "display": {
             "type": "string"
           },
-          "organization_id": {
-            "description": "ID of the Addigy organization that the record belongs to.",
+          "type": {
+            "type": "string"
+          },
+          "value": {
             "type": "string"
           }
         }
@@ -40779,11 +40671,37 @@
           }
         }
       },
-      "device_users_service.UserGroup": {
+      "device_users_service.UserName": {
+        "type": "object",
+        "properties": {
+          "family_name": {
+            "type": "string"
+          },
+          "formatted": {
+            "type": "string"
+          },
+          "given_name": {
+            "type": "string"
+          },
+          "honorific_prefix": {
+            "type": "string"
+          },
+          "honorific_suffix": {
+            "type": "string"
+          },
+          "middle_name": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserPhoneNumber": {
         "type": "object",
         "properties": {
           "display": {
             "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
           },
           "type": {
             "type": "string"
@@ -40793,10 +40711,10 @@
           }
         }
       },
-      "device_users_service.UserAddress": {
+      "device_users_service.UserRole": {
         "type": "object",
         "properties": {
-          "formatted": {
+          "display": {
             "type": "string"
           },
           "primary": {
@@ -40804,10 +40722,26 @@
           },
           "type": {
             "type": "string"
+          },
+          "value": {
+            "type": "string"
           }
         }
       },
-      "end_users.PaginatedEndUserGroupsRequestQuery": {
+      "device_users_service.UserTenant": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "description": "External ID of the SCIM integration that synced this record.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the Addigy organization that the record belongs to.",
+            "type": "string"
+          }
+        }
+      },
+      "end_users.PaginatedEndUsersRequestQuery": {
         "type": "object",
         "properties": {
           "page": {
@@ -40824,10 +40758,10 @@
             "example": 10
           },
           "query": {
-            "description": "Filters for the end user groups to return.",
+            "description": "Filters for the end users to return.",
             "allOf": [
               {
-                "$ref": "#/components/schemas/end_users.EndUserGroupsFilter"
+                "$ref": "#/components/schemas/end_users.EndUsersFilter"
               }
             ]
           },
@@ -40842,19 +40776,30 @@
           "sort_field": {
             "description": "Field to sort by, for example `display_name`. Leave empty for no sort order.",
             "type": "string",
-            "example": "displayName"
+            "example": "display_name"
           }
         }
       },
-      "end_users.EndUserGroupsFilter": {
+      "end_users.EndUsersFilter": {
         "type": "object",
         "properties": {
+          "active": {
+            "description": "If true, returns only active end users. If false, returns only inactive ones.",
+            "type": "boolean"
+          },
+          "group_ids": {
+            "description": "Return only end users in these end user groups, by group ID.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "search": {
-            "description": "Regular expression to find in the group's display name. The match ignores case.",
+            "description": "Text to find in the display name, user name or email. The match ignores case.",
             "type": "string"
           },
           "tenant_ids": {
-            "description": "Return only groups synced by these SCIM integrations, by the integration's external ID.",
+            "description": "Return only end users synced by these SCIM integrations, by external ID.",
             "type": "array",
             "items": {
               "type": "string"
@@ -40918,6 +40863,61 @@
           },
           "value": {
             "type": "string"
+          }
+        }
+      },
+      "end_users.PaginatedEndUserGroupsRequestQuery": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Filters for the end user groups to return.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/end_users.EndUserGroupsFilter"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_field": {
+            "description": "Field to sort by, for example `display_name`. Leave empty for no sort order.",
+            "type": "string",
+            "example": "displayName"
+          }
+        }
+      },
+      "end_users.EndUserGroupsFilter": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "description": "Regular expression to find in the group's display name. The match ignores case.",
+            "type": "string"
+          },
+          "tenant_ids": {
+            "description": "Return only groups synced by these SCIM integrations, by the integration's external ID.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -41013,54 +41013,6 @@
           }
         }
       },
-      "end_users.PaginatedEndUsersImportMetadataQuery": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "description": "Required. Page to return, starting at 1.",
-            "type": "integer",
-            "minimum": 1,
-            "example": 1
-          },
-          "per_page": {
-            "description": "Required. Number of items per page, from 1 to 100.",
-            "type": "integer",
-            "maximum": 100,
-            "minimum": 1,
-            "example": 10
-          },
-          "query": {
-            "description": "Filters for the imports to return.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/end_users.EndUsersImportMetadataQuery"
-              }
-            ]
-          },
-          "sort_direction": {
-            "description": "Sort direction: `desc` for descending, any other value for ascending.",
-            "type": "string",
-            "example": "asc"
-          },
-          "sort_field": {
-            "description": "Field to sort by, such as `filename`, `requested_timestamp`, `processed_timestamp` or `status`. Leave empty for no sort order.",
-            "type": "string",
-            "example": "name"
-          }
-        }
-      },
-      "end_users.EndUsersImportMetadataQuery": {
-        "type": "object",
-        "properties": {
-          "file_ids": {
-            "description": "Return only these imports, by `file_id`. Omit to return every import. An empty list returns no imports.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
       "device_users_service.EndUsersImportMetadataResponse": {
         "type": "object",
         "properties": {
@@ -41119,6 +41071,54 @@
           },
           "row_number": {
             "type": "integer"
+          }
+        }
+      },
+      "end_users.PaginatedEndUsersImportMetadataQuery": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Filters for the imports to return.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/end_users.EndUsersImportMetadataQuery"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Sort direction: `desc` for descending, any other value for ascending.",
+            "type": "string",
+            "example": "asc"
+          },
+          "sort_field": {
+            "description": "Field to sort by, such as `filename`, `requested_timestamp`, `processed_timestamp` or `status`. Leave empty for no sort order.",
+            "type": "string",
+            "example": "name"
+          }
+        }
+      },
+      "end_users.EndUsersImportMetadataQuery": {
+        "type": "object",
+        "properties": {
+          "file_ids": {
+            "description": "Return only these imports, by `file_id`. Omit to return every import. An empty list returns no imports.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -41195,20 +41195,6 @@
           }
         }
       },
-      "end_users.ScimCredentialsQueryResponse": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/device_users_service.ScimCredentials"
-            }
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/response_entities.Metadata"
-          }
-        }
-      },
       "end_users.PaginatedScimCredentialsRequestQuery": {
         "type": "object",
         "properties": {
@@ -41252,6 +41238,20 @@
           },
           "search": {
             "type": "string"
+          }
+        }
+      },
+      "end_users.ScimCredentialsQueryResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/device_users_service.ScimCredentials"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
           }
         }
       },
@@ -41673,6 +41673,47 @@
           }
         }
       },
+      "dm_checkin_service.DeviceStatusesRequest": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "description": "Cursor for the next page, from the `X-Next-After` header of the previous response.",
+            "type": "string"
+          },
+          "includeUserChannel": {
+            "description": "Whether to also return user-channel entries, which have a `user_id`. Defaults to `false`.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Maximum number of status reports per page, 1 to 2000. Defaults to `500`.",
+            "type": "integer",
+            "maximum": 2000,
+            "minimum": 1,
+            "example": 500
+          },
+          "policyIds": {
+            "description": "Policy IDs whose devices to return. Used only when `udids` is empty.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "statuses": {
+            "description": "Status sections to include, such as `device` or `softwareUpdate`.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "udids": {
+            "description": "UDIDs of the devices to return. Takes precedence over `policyIds`.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "dm_checkin_service.StatusItems": {
         "type": "object",
         "properties": {
@@ -41726,111 +41767,87 @@
           }
         }
       },
-      "dm_checkin_service.Security": {
+      "dm_checkin_service.Device": {
         "type": "object",
         "properties": {
-          "certificate": {
-            "$ref": "#/components/schemas/dm_checkin_service.Certificate"
+          "identifier": {
+            "$ref": "#/components/schemas/dm_checkin_service.Identifier"
+          },
+          "model": {
+            "$ref": "#/components/schemas/dm_checkin_service.Model"
+          },
+          "operating-system": {
+            "$ref": "#/components/schemas/dm_checkin_service.OperatingSystem"
+          },
+          "power": {
+            "$ref": "#/components/schemas/dm_checkin_service.Power"
           }
         }
       },
-      "dm_checkin_service.Certificate": {
+      "dm_checkin_service.Identifier": {
         "type": "object",
         "properties": {
-          "list": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/dm_checkin_service.SecurityCertificateList"
-            }
-          }
-        }
-      },
-      "dm_checkin_service.SecurityCertificateList": {
-        "type": "object",
-        "properties": {
-          "data": {
+          "serial-number": {
             "type": "string"
           },
-          "declaration-identifier": {
+          "udid": {
+            "description": "UDID of the device, as the device reports it.",
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Model": {
+        "type": "object",
+        "properties": {
+          "family": {
             "type": "string"
           },
           "identifier": {
             "type": "string"
           },
-          "is-identity": {
-            "type": "boolean"
+          "marketing-name": {
+            "type": "string"
           },
-          "removed": {
-            "type": "boolean"
-          },
-          "subject-summary": {
+          "number": {
             "type": "string"
           }
         }
       },
-      "dm_checkin_service.SoftwareUpdateStatusItem": {
-        "type": "object",
-        "properties": {
-          "beta-enrollment": {
-            "type": "string"
-          },
-          "failure-reason": {
-            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdateFailureReason"
-          },
-          "install-reason": {
-            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdateInstallReason"
-          },
-          "install-state": {
-            "type": "string"
-          },
-          "pending-version": {
-            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdatePendingVersion"
-          }
-        }
-      },
-      "dm_checkin_service.SoftwareUpdateFailureReason": {
-        "type": "object",
-        "properties": {
-          "count": {
-            "type": "integer"
-          },
-          "reason": {
-            "type": "string"
-          },
-          "timestamp": {
-            "type": "string"
-          }
-        }
-      },
-      "dm_checkin_service.SoftwareUpdatePendingVersion": {
+      "dm_checkin_service.OperatingSystem": {
         "type": "object",
         "properties": {
           "build-version": {
             "type": "string"
           },
-          "os-version": {
+          "family": {
             "type": "string"
           },
-          "softwareupdate.target-local-date-time": {
-            "type": "string"
-          },
-          "target-local-date-time": {
+          "version": {
             "type": "string"
           }
         }
       },
-      "dm_checkin_service.SoftwareUpdateInstallReason": {
+      "dm_checkin_service.Power": {
         "type": "object",
         "properties": {
-          "declaration-id": {
-            "description": "Identifier of the declaration that caused the software update.",
+          "battery-health": {
             "type": "string"
-          },
-          "reason": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          }
+        }
+      },
+      "dm_checkin_service.DiskManagement": {
+        "type": "object",
+        "properties": {
+          "filevault": {
+            "$ref": "#/components/schemas/dm_checkin_service.FileVault"
+          }
+        }
+      },
+      "dm_checkin_service.FileVault": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
           }
         }
       },
@@ -41861,6 +41878,9 @@
             }
           }
         }
+      },
+      "dm_checkin_service.SupportedFeatures": {
+        "type": "object"
       },
       "dm_checkin_service.SupportedPayloads": {
         "type": "object",
@@ -41904,9 +41924,6 @@
             }
           }
         }
-      },
-      "dm_checkin_service.SupportedFeatures": {
-        "type": "object"
       },
       "dm_checkin_service.ManagementDeclarations": {
         "type": "object",
@@ -42017,67 +42034,6 @@
           }
         }
       },
-      "dm_checkin_service.Services": {
-        "type": "object",
-        "properties": {
-          "background-task": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/dm_checkin_service.BackgroundTask"
-            }
-          }
-        }
-      },
-      "dm_checkin_service.BackgroundTask": {
-        "type": "object",
-        "properties": {
-          "code-signature": {
-            "type": "string"
-          },
-          "identifier": {
-            "type": "string"
-          },
-          "launchd": {
-            "$ref": "#/components/schemas/dm_checkin_service.Launchd"
-          },
-          "path": {
-            "type": "string"
-          },
-          "removed": {
-            "type": "boolean"
-          },
-          "state": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string"
-          },
-          "uid": {
-            "description": "Numeric user ID of the background task, as the device reports it.",
-            "type": "integer"
-          }
-        }
-      },
-      "dm_checkin_service.Launchd": {
-        "type": "object",
-        "properties": {
-          "checksum": {
-            "type": "string"
-          },
-          "label": {
-            "type": "string"
-          },
-          "program": {
-            "type": "string"
-          },
-          "program-arguments": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
       "dm_checkin_service.Package": {
         "type": "object",
         "properties": {
@@ -42144,70 +42100,171 @@
           }
         }
       },
-      "dm_checkin_service.Device": {
+      "dm_checkin_service.Security": {
         "type": "object",
         "properties": {
+          "certificate": {
+            "$ref": "#/components/schemas/dm_checkin_service.Certificate"
+          }
+        }
+      },
+      "dm_checkin_service.Certificate": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.SecurityCertificateList"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.SecurityCertificateList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string"
+          },
+          "declaration-identifier": {
+            "type": "string"
+          },
           "identifier": {
-            "$ref": "#/components/schemas/dm_checkin_service.Identifier"
+            "type": "string"
           },
-          "model": {
-            "$ref": "#/components/schemas/dm_checkin_service.Model"
+          "is-identity": {
+            "type": "boolean"
           },
-          "operating-system": {
-            "$ref": "#/components/schemas/dm_checkin_service.OperatingSystem"
+          "removed": {
+            "type": "boolean"
           },
-          "power": {
-            "$ref": "#/components/schemas/dm_checkin_service.Power"
+          "subject-summary": {
+            "type": "string"
           }
         }
       },
-      "dm_checkin_service.Model": {
+      "dm_checkin_service.Services": {
         "type": "object",
         "properties": {
-          "family": {
+          "background-task": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.BackgroundTask"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.BackgroundTask": {
+        "type": "object",
+        "properties": {
+          "code-signature": {
             "type": "string"
           },
           "identifier": {
             "type": "string"
           },
-          "marketing-name": {
+          "launchd": {
+            "$ref": "#/components/schemas/dm_checkin_service.Launchd"
+          },
+          "path": {
             "type": "string"
           },
-          "number": {
-            "type": "string"
-          }
-        }
-      },
-      "dm_checkin_service.Power": {
-        "type": "object",
-        "properties": {
-          "battery-health": {
-            "type": "string"
-          }
-        }
-      },
-      "dm_checkin_service.Identifier": {
-        "type": "object",
-        "properties": {
-          "serial-number": {
+          "removed": {
+            "type": "boolean"
+          },
+          "state": {
             "type": "string"
           },
-          "udid": {
-            "description": "UDID of the device, as the device reports it.",
+          "type": {
+            "type": "string"
+          },
+          "uid": {
+            "description": "Numeric user ID of the background task, as the device reports it.",
+            "type": "integer"
+          }
+        }
+      },
+      "dm_checkin_service.Launchd": {
+        "type": "object",
+        "properties": {
+          "checksum": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "program": {
+            "type": "string"
+          },
+          "program-arguments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.SoftwareUpdateStatusItem": {
+        "type": "object",
+        "properties": {
+          "beta-enrollment": {
+            "type": "string"
+          },
+          "failure-reason": {
+            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdateFailureReason"
+          },
+          "install-reason": {
+            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdateInstallReason"
+          },
+          "install-state": {
+            "type": "string"
+          },
+          "pending-version": {
+            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdatePendingVersion"
+          }
+        }
+      },
+      "dm_checkin_service.SoftwareUpdateFailureReason": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "timestamp": {
             "type": "string"
           }
         }
       },
-      "dm_checkin_service.OperatingSystem": {
+      "dm_checkin_service.SoftwareUpdateInstallReason": {
+        "type": "object",
+        "properties": {
+          "declaration-id": {
+            "description": "Identifier of the declaration that caused the software update.",
+            "type": "string"
+          },
+          "reason": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.SoftwareUpdatePendingVersion": {
         "type": "object",
         "properties": {
           "build-version": {
             "type": "string"
           },
-          "family": {
+          "os-version": {
             "type": "string"
           },
-          "version": {
+          "softwareupdate.target-local-date-time": {
+            "type": "string"
+          },
+          "target-local-date-time": {
             "type": "string"
           }
         }
@@ -42226,63 +42283,6 @@
           }
         }
       },
-      "dm_checkin_service.DiskManagement": {
-        "type": "object",
-        "properties": {
-          "filevault": {
-            "$ref": "#/components/schemas/dm_checkin_service.FileVault"
-          }
-        }
-      },
-      "dm_checkin_service.FileVault": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "type": "boolean"
-          }
-        }
-      },
-      "dm_checkin_service.DeviceStatusesRequest": {
-        "type": "object",
-        "properties": {
-          "after": {
-            "description": "Cursor for the next page, from the `X-Next-After` header of the previous response.",
-            "type": "string"
-          },
-          "includeUserChannel": {
-            "description": "Whether to also return user-channel entries, which have a `user_id`. Defaults to `false`.",
-            "type": "boolean"
-          },
-          "limit": {
-            "description": "Maximum number of status reports per page, 1 to 2000. Defaults to `500`.",
-            "type": "integer",
-            "maximum": 2000,
-            "minimum": 1,
-            "example": 500
-          },
-          "policyIds": {
-            "description": "Policy IDs whose devices to return. Used only when `udids` is empty.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "statuses": {
-            "description": "Status sections to include, such as `device` or `softwareUpdate`.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "udids": {
-            "description": "UDIDs of the devices to return. Takes precedence over `policyIds`.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
       "mdm_service_devices.EraseDeviceCommandExample": {
         "type": "object",
         "properties": {
@@ -42297,6 +42297,28 @@
           },
           "PreserveDataPlan": {
             "type": "boolean"
+          }
+        }
+      },
+      "mdm_service_devices.EraseDeviceRequest": {
+        "type": "object",
+        "properties": {
+          "device_uuid": {
+            "type": "string"
+          },
+          "disallow_proximity_setup": {
+            "type": "boolean",
+            "default": false
+          },
+          "obliteration_behavior": {
+            "type": "string"
+          },
+          "pin": {
+            "type": "string"
+          },
+          "preserve_data_plan": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -42371,25 +42393,17 @@
           }
         }
       },
-      "mdm_service_devices.EraseDeviceRequest": {
+      "mdm_commands.LockDeviceCommandExample": {
         "type": "object",
         "properties": {
-          "device_uuid": {
+          "message": {
             "type": "string"
           },
-          "disallow_proximity_setup": {
-            "type": "boolean",
-            "default": false
-          },
-          "obliteration_behavior": {
+          "phone_number": {
             "type": "string"
           },
           "pin": {
             "type": "string"
-          },
-          "preserve_data_plan": {
-            "type": "boolean",
-            "default": false
           }
         }
       },
@@ -42414,25 +42428,31 @@
           }
         }
       },
-      "mdm_commands.LockDeviceCommandExample": {
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string"
-          },
-          "phone_number": {
-            "type": "string"
-          },
-          "pin": {
-            "type": "string"
-          }
-        }
-      },
       "mdm_service_devices.MdmCommandRequest": {
         "type": "object",
         "properties": {
           "agent_id": {
             "description": "Required. Addigy agent ID of the device.",
+            "type": "string"
+          }
+        }
+      },
+      "mdm_commands.EnableLostModeCommandExample": {
+        "type": "object",
+        "properties": {
+          "Footnote": {
+            "type": "string"
+          },
+          "Message": {
+            "type": "string"
+          },
+          "PhoneNumber": {
+            "type": "string"
+          },
+          "RequestRequiresNetworkTether": {
+            "type": "boolean"
+          },
+          "RequestType": {
             "type": "string"
           }
         }
@@ -42454,26 +42474,6 @@
           },
           "phone_number": {
             "description": "Phone number shown on the screen of the lost device. Send `message`, `phone_number` or both.",
-            "type": "string"
-          }
-        }
-      },
-      "mdm_commands.EnableLostModeCommandExample": {
-        "type": "object",
-        "properties": {
-          "Footnote": {
-            "type": "string"
-          },
-          "Message": {
-            "type": "string"
-          },
-          "PhoneNumber": {
-            "type": "string"
-          },
-          "RequestRequiresNetworkTether": {
-            "type": "boolean"
-          },
-          "RequestType": {
             "type": "string"
           }
         }
@@ -42907,6 +42907,44 @@
           }
         }
       },
+      "client.IrFields": {
+        "type": "object",
+        "required": [
+          "companyName",
+          "contactEmail",
+          "contactFirstName",
+          "contactLastName",
+          "country",
+          "industry",
+          "numberOfEmployeesEndpoints"
+        ],
+        "properties": {
+          "companyName": {
+            "type": "string"
+          },
+          "contactEmail": {
+            "type": "string"
+          },
+          "contactFirstName": {
+            "type": "string"
+          },
+          "contactLastName": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "industry": {
+            "type": "string"
+          },
+          "numberOfEmployeesEndpoints": {
+            "type": "integer"
+          },
+          "region": {
+            "type": "string"
+          }
+        }
+      },
       "client.Licenses": {
         "type": "object",
         "properties": {
@@ -42982,44 +43020,6 @@
             "type": "string"
           },
           "setting": {
-            "type": "string"
-          }
-        }
-      },
-      "client.IrFields": {
-        "type": "object",
-        "required": [
-          "companyName",
-          "contactEmail",
-          "contactFirstName",
-          "contactLastName",
-          "country",
-          "industry",
-          "numberOfEmployeesEndpoints"
-        ],
-        "properties": {
-          "companyName": {
-            "type": "string"
-          },
-          "contactEmail": {
-            "type": "string"
-          },
-          "contactFirstName": {
-            "type": "string"
-          },
-          "contactLastName": {
-            "type": "string"
-          },
-          "country": {
-            "type": "string"
-          },
-          "industry": {
-            "type": "string"
-          },
-          "numberOfEmployeesEndpoints": {
-            "type": "integer"
-          },
-          "region": {
             "type": "string"
           }
         }
@@ -43212,75 +43212,34 @@
           }
         }
       },
-      "client.TargetProcessInfo": {
+      "client.AgentAlertDetectionInfo": {
         "type": "object",
         "properties": {
-          "tgtFileCreatedAt": {
+          "accountId": {
             "type": "string"
           },
-          "tgtFileHashSha1": {
-            "type": "string"
-          },
-          "tgtFileHashSha256": {
-            "type": "string"
-          },
-          "tgtFileId": {
-            "type": "string"
-          },
-          "tgtFileIsSigned": {
-            "type": "string"
-          },
-          "tgtFileModifiedAt": {
-            "type": "string"
-          },
-          "tgtFileOldPath": {
-            "type": "string"
-          },
-          "tgtFilePath": {
-            "type": "string"
-          },
-          "tgtProcCmdLine": {
-            "type": "string"
-          },
-          "tgtProcImagePath": {
-            "type": "string"
-          },
-          "tgtProcIntegrityLevel": {
-            "type": "string"
-          },
-          "tgtProcName": {
-            "type": "string"
-          },
-          "tgtProcPid": {
-            "type": "string"
-          },
-          "tgtProcSignedStatus": {
-            "type": "string"
-          },
-          "tgtProcStorylineId": {
-            "type": "string"
-          },
-          "tgtProcUid": {
-            "type": "string"
-          },
-          "tgtProcessStartTime": {
-            "type": "string"
-          }
-        }
-      },
-      "client.ContainerAlertInfo": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "image": {
-            "type": "string"
-          },
-          "labels": {
+          "machineType": {
             "type": "string"
           },
           "name": {
+            "type": "string"
+          },
+          "osFamily": {
+            "type": "string"
+          },
+          "osName": {
+            "type": "string"
+          },
+          "osRevision": {
+            "type": "string"
+          },
+          "siteId": {
+            "type": "string"
+          },
+          "uuid": {
+            "type": "string"
+          },
+          "version": {
             "type": "string"
           }
         }
@@ -43407,122 +43366,19 @@
           }
         }
       },
-      "client.RuleInfo": {
+      "client.ContainerAlertInfo": {
         "type": "object",
         "properties": {
-          "description": {
-            "type": "string"
-          },
           "id": {
             "type": "string"
           },
-          "name": {
+          "image": {
             "type": "string"
           },
-          "queryLang": {
-            "type": "string"
-          },
-          "queryType": {
-            "type": "string"
-          },
-          "s1ql": {
-            "type": "string"
-          },
-          "scopeLevel": {
-            "type": "string"
-          },
-          "severity": {
-            "type": "string"
-          },
-          "treatAsThreat": {
-            "type": "string"
-          }
-        }
-      },
-      "client.AgentAlertDetectionInfo": {
-        "type": "object",
-        "properties": {
-          "accountId": {
-            "type": "string"
-          },
-          "machineType": {
+          "labels": {
             "type": "string"
           },
           "name": {
-            "type": "string"
-          },
-          "osFamily": {
-            "type": "string"
-          },
-          "osName": {
-            "type": "string"
-          },
-          "osRevision": {
-            "type": "string"
-          },
-          "siteId": {
-            "type": "string"
-          },
-          "uuid": {
-            "type": "string"
-          },
-          "version": {
-            "type": "string"
-          }
-        }
-      },
-      "client.SourceProcessInfo": {
-        "type": "object",
-        "properties": {
-          "commandline": {
-            "type": "string"
-          },
-          "effectiveUser": {
-            "type": "string"
-          },
-          "fileHashMd5": {
-            "type": "string"
-          },
-          "fileHashSha1": {
-            "type": "string"
-          },
-          "fileHashSha256": {
-            "type": "string"
-          },
-          "filePath": {
-            "type": "string"
-          },
-          "fileSignerIdentity": {
-            "type": "string"
-          },
-          "integrityLevel": {
-            "type": "string"
-          },
-          "loginUser": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "pid": {
-            "type": "string"
-          },
-          "pidStarttime": {
-            "type": "string"
-          },
-          "realUser": {
-            "type": "string"
-          },
-          "storyline": {
-            "type": "string"
-          },
-          "subsystem": {
-            "type": "string"
-          },
-          "uniqueId": {
-            "type": "string"
-          },
-          "user": {
             "type": "string"
           }
         }
@@ -43555,6 +43411,38 @@
             "type": "string"
           },
           "podLabels": {
+            "type": "string"
+          }
+        }
+      },
+      "client.RuleInfo": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "queryLang": {
+            "type": "string"
+          },
+          "queryType": {
+            "type": "string"
+          },
+          "s1ql": {
+            "type": "string"
+          },
+          "scopeLevel": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "treatAsThreat": {
             "type": "string"
           }
         }
@@ -43615,6 +43503,118 @@
           }
         }
       },
+      "client.SourceProcessInfo": {
+        "type": "object",
+        "properties": {
+          "commandline": {
+            "type": "string"
+          },
+          "effectiveUser": {
+            "type": "string"
+          },
+          "fileHashMd5": {
+            "type": "string"
+          },
+          "fileHashSha1": {
+            "type": "string"
+          },
+          "fileHashSha256": {
+            "type": "string"
+          },
+          "filePath": {
+            "type": "string"
+          },
+          "fileSignerIdentity": {
+            "type": "string"
+          },
+          "integrityLevel": {
+            "type": "string"
+          },
+          "loginUser": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "pid": {
+            "type": "string"
+          },
+          "pidStarttime": {
+            "type": "string"
+          },
+          "realUser": {
+            "type": "string"
+          },
+          "storyline": {
+            "type": "string"
+          },
+          "subsystem": {
+            "type": "string"
+          },
+          "uniqueId": {
+            "type": "string"
+          },
+          "user": {
+            "type": "string"
+          }
+        }
+      },
+      "client.TargetProcessInfo": {
+        "type": "object",
+        "properties": {
+          "tgtFileCreatedAt": {
+            "type": "string"
+          },
+          "tgtFileHashSha1": {
+            "type": "string"
+          },
+          "tgtFileHashSha256": {
+            "type": "string"
+          },
+          "tgtFileId": {
+            "type": "string"
+          },
+          "tgtFileIsSigned": {
+            "type": "string"
+          },
+          "tgtFileModifiedAt": {
+            "type": "string"
+          },
+          "tgtFileOldPath": {
+            "type": "string"
+          },
+          "tgtFilePath": {
+            "type": "string"
+          },
+          "tgtProcCmdLine": {
+            "type": "string"
+          },
+          "tgtProcImagePath": {
+            "type": "string"
+          },
+          "tgtProcIntegrityLevel": {
+            "type": "string"
+          },
+          "tgtProcName": {
+            "type": "string"
+          },
+          "tgtProcPid": {
+            "type": "string"
+          },
+          "tgtProcSignedStatus": {
+            "type": "string"
+          },
+          "tgtProcStorylineId": {
+            "type": "string"
+          },
+          "tgtProcUid": {
+            "type": "string"
+          },
+          "tgtProcessStartTime": {
+            "type": "string"
+          }
+        }
+      },
       "sentinelone.GetSitesResponse": {
         "type": "object",
         "properties": {
@@ -43641,6 +43641,17 @@
             "items": {
               "$ref": "#/components/schemas/client.GetSiteData"
             }
+          }
+        }
+      },
+      "client.AllSitesData": {
+        "type": "object",
+        "properties": {
+          "activeLicenses": {
+            "type": "integer"
+          },
+          "totalLicenses": {
+            "type": "integer"
           }
         }
       },
@@ -43712,17 +43723,6 @@
           }
         }
       },
-      "client.AllSitesData": {
-        "type": "object",
-        "properties": {
-          "activeLicenses": {
-            "type": "integer"
-          },
-          "totalLicenses": {
-            "type": "integer"
-          }
-        }
-      },
       "sentinelone.GetThreatsResponse": {
         "type": "object",
         "properties": {
@@ -43782,6 +43782,139 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "client.AgentRealtimeInfo": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "accountName": {
+            "type": "string"
+          },
+          "activeThreats": {
+            "type": "integer"
+          },
+          "agentComputerName": {
+            "type": "string"
+          },
+          "agentDecommissionedAt": {
+            "type": "boolean"
+          },
+          "agentDomain": {
+            "type": "string"
+          },
+          "agentId": {
+            "type": "string"
+          },
+          "agentInfected": {
+            "type": "boolean"
+          },
+          "agentIsActive": {
+            "type": "boolean"
+          },
+          "agentIsDecommissioned": {
+            "type": "boolean"
+          },
+          "agentMachineType": {
+            "type": "string"
+          },
+          "agentMitigationMode": {
+            "type": "string"
+          },
+          "agentNetworkStatus": {
+            "type": "string"
+          },
+          "agentOsName": {
+            "type": "string"
+          },
+          "agentOsRevision": {
+            "type": "string"
+          },
+          "agentOsType": {
+            "type": "string"
+          },
+          "agentUuid": {
+            "type": "string"
+          },
+          "agentVersion": {
+            "type": "string"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "groupName": {
+            "type": "string"
+          },
+          "networkInterfaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/client.AgentRealtimeInfoNetworkInterface"
+            }
+          },
+          "operationalState": {
+            "type": "string"
+          },
+          "rebootRequired": {
+            "type": "boolean"
+          },
+          "scanAbortedAt": {
+            "type": "string"
+          },
+          "scanFinishedAt": {
+            "type": "string"
+          },
+          "scanStartedAt": {
+            "type": "string"
+          },
+          "scanStatus": {
+            "type": "string"
+          },
+          "siteId": {
+            "type": "string"
+          },
+          "siteName": {
+            "type": "string"
+          },
+          "storageName": {
+            "type": "string"
+          },
+          "storageType": {
+            "type": "string"
+          },
+          "userActionsNeeded": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "client.AgentRealtimeInfoNetworkInterface": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "inet": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inet6": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "physical": {
+            "type": "string"
           }
         }
       },
@@ -43918,6 +44051,64 @@
           }
         }
       },
+      "client.ContainerThreatInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "isContainerQuarantine": {
+            "type": "boolean"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "client.EcsInfo": {
+        "type": "object",
+        "properties": {
+          "clusterName": {
+            "type": "string"
+          },
+          "serviceArn": {
+            "type": "string"
+          },
+          "serviceName": {
+            "type": "string"
+          },
+          "taskArn": {
+            "type": "string"
+          },
+          "taskAvailabilityZone": {
+            "type": "string"
+          },
+          "taskDefinitionArn": {
+            "type": "string"
+          },
+          "taskDefinitionFamily": {
+            "type": "string"
+          },
+          "taskDefinitionRevision": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
       "client.Indicator": {
         "type": "object",
         "properties": {
@@ -43969,171 +44160,53 @@
           }
         }
       },
-      "client.EcsInfo": {
+      "client.KubernetesThreatsInfo": {
         "type": "object",
         "properties": {
-          "clusterName": {
+          "cluster": {
             "type": "string"
           },
-          "serviceArn": {
+          "controllerKind": {
             "type": "string"
           },
-          "serviceName": {
-            "type": "string"
-          },
-          "taskArn": {
-            "type": "string"
-          },
-          "taskAvailabilityZone": {
-            "type": "string"
-          },
-          "taskDefinitionArn": {
-            "type": "string"
-          },
-          "taskDefinitionFamily": {
-            "type": "string"
-          },
-          "taskDefinitionRevision": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string"
-          },
-          "version": {
-            "type": "string"
-          }
-        }
-      },
-      "client.AgentRealtimeInfo": {
-        "type": "object",
-        "properties": {
-          "accountId": {
-            "type": "string"
-          },
-          "accountName": {
-            "type": "string"
-          },
-          "activeThreats": {
-            "type": "integer"
-          },
-          "agentComputerName": {
-            "type": "string"
-          },
-          "agentDecommissionedAt": {
-            "type": "boolean"
-          },
-          "agentDomain": {
-            "type": "string"
-          },
-          "agentId": {
-            "type": "string"
-          },
-          "agentInfected": {
-            "type": "boolean"
-          },
-          "agentIsActive": {
-            "type": "boolean"
-          },
-          "agentIsDecommissioned": {
-            "type": "boolean"
-          },
-          "agentMachineType": {
-            "type": "string"
-          },
-          "agentMitigationMode": {
-            "type": "string"
-          },
-          "agentNetworkStatus": {
-            "type": "string"
-          },
-          "agentOsName": {
-            "type": "string"
-          },
-          "agentOsRevision": {
-            "type": "string"
-          },
-          "agentOsType": {
-            "type": "string"
-          },
-          "agentUuid": {
-            "type": "string"
-          },
-          "agentVersion": {
-            "type": "string"
-          },
-          "groupId": {
-            "type": "string"
-          },
-          "groupName": {
-            "type": "string"
-          },
-          "networkInterfaces": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/client.AgentRealtimeInfoNetworkInterface"
-            }
-          },
-          "operationalState": {
-            "type": "string"
-          },
-          "rebootRequired": {
-            "type": "boolean"
-          },
-          "scanAbortedAt": {
-            "type": "string"
-          },
-          "scanFinishedAt": {
-            "type": "string"
-          },
-          "scanStartedAt": {
-            "type": "string"
-          },
-          "scanStatus": {
-            "type": "string"
-          },
-          "siteId": {
-            "type": "string"
-          },
-          "siteName": {
-            "type": "string"
-          },
-          "storageName": {
-            "type": "string"
-          },
-          "storageType": {
-            "type": "string"
-          },
-          "userActionsNeeded": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "client.AgentRealtimeInfoNetworkInterface": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "inet": {
+          "controllerLabels": {
             "type": "array",
             "items": {
               "type": "string"
             }
           },
-          "inet6": {
+          "controllerName": {
+            "type": "string"
+          },
+          "isContainerQuarantine": {
+            "type": "boolean"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "namespaceLabels": {
             "type": "array",
             "items": {
               "type": "string"
             }
           },
-          "name": {
+          "node": {
             "type": "string"
           },
-          "physical": {
+          "nodeLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pod": {
             "type": "string"
+          },
+          "podLabels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -44342,79 +44415,6 @@
           },
           "sha256": {
             "type": "string"
-          }
-        }
-      },
-      "client.ContainerThreatInfo": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "image": {
-            "type": "string"
-          },
-          "isContainerQuarantine": {
-            "type": "boolean"
-          },
-          "labels": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "name": {
-            "type": "string"
-          }
-        }
-      },
-      "client.KubernetesThreatsInfo": {
-        "type": "object",
-        "properties": {
-          "cluster": {
-            "type": "string"
-          },
-          "controllerKind": {
-            "type": "string"
-          },
-          "controllerLabels": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "controllerName": {
-            "type": "string"
-          },
-          "isContainerQuarantine": {
-            "type": "boolean"
-          },
-          "namespace": {
-            "type": "string"
-          },
-          "namespaceLabels": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "node": {
-            "type": "string"
-          },
-          "nodeLabels": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "pod": {
-            "type": "string"
-          },
-          "podLabels": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           }
         }
       },
@@ -44736,6 +44736,17 @@
           }
         }
       },
+      "client.ExternalTicketSystem": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
       "client.StatusHistory": {
         "type": "object",
         "properties": {
@@ -44758,17 +44769,6 @@
             "type": "string"
           },
           "reason": {
-            "type": "string"
-          }
-        }
-      },
-      "client.ExternalTicketSystem": {
-        "type": "object",
-        "properties": {
-          "available": {
-            "type": "boolean"
-          },
-          "type": {
             "type": "string"
           }
         }
@@ -45018,6 +45018,23 @@
           }
         }
       },
+      "events_client.Query": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "action_sender.type"
+            ]
+          },
+          "query": {
+            "type": "string"
+          }
+        }
+      },
       "events_client.SearchEventOptions": {
         "type": "object",
         "properties": {
@@ -45032,19 +45049,19 @@
           }
         }
       },
-      "events_client.Query": {
+      "apps_and_books_service.AssignManageAppConfigRequest": {
         "type": "object",
         "properties": {
-          "fields": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "example": [
-              "action_sender.type"
-            ]
+          "bundle_id": {
+            "description": "Required. Bundle ID of the app.",
+            "type": "string"
           },
-          "query": {
+          "is_assigned": {
+            "description": "If true, assigns the configuration to the app. If false or omitted, unassigns it.",
+            "type": "boolean"
+          },
+          "location_id": {
+            "description": "Required. Apps & Books location ID.",
             "type": "string"
           }
         }
@@ -45094,23 +45111,6 @@
           },
           "value": {
             "description": "Value of the setting, matching `type`. For an `array`, a list of entries with `name`, `type` and `value`. For an `object`, a map of such entries."
-          }
-        }
-      },
-      "apps_and_books_service.AssignManageAppConfigRequest": {
-        "type": "object",
-        "properties": {
-          "bundle_id": {
-            "description": "Required. Bundle ID of the app.",
-            "type": "string"
-          },
-          "is_assigned": {
-            "description": "If true, assigns the configuration to the app. If false or omitted, unassigns it.",
-            "type": "boolean"
-          },
-          "location_id": {
-            "description": "Required. Apps & Books location ID.",
-            "type": "string"
           }
         }
       },
@@ -45325,6 +45325,23 @@
           }
         }
       },
+      "prebuilt_apps_cve_dashboard.DashboardSummaryRequest": {
+        "type": "object",
+        "properties": {
+          "policy_ids": {
+            "description": "Policy IDs to limit the summary to. Leave empty for the whole organization.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "top_apps_limit": {
+            "description": "Number of apps to return in `top_apps`, at least 1. Defaults to 7.",
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
       "prebuilt_apps_service.DashboardSummaryResponse": {
         "type": "object",
         "properties": {
@@ -45383,20 +45400,66 @@
           }
         }
       },
-      "prebuilt_apps_cve_dashboard.DashboardSummaryRequest": {
+      "prebuilt_apps_cve_dashboard.CVETableRequest": {
         "type": "object",
         "properties": {
+          "kev_only": {
+            "description": "When true, returns only CVEs in CISA's Known Exploited Vulnerabilities catalog.",
+            "type": "boolean"
+          },
+          "page": {
+            "description": "Page number, starting at 1.",
+            "type": "integer",
+            "default": 1,
+            "minimum": 1
+          },
+          "per_page": {
+            "description": "Rows per page, from 1 to 100. Defaults to 50.",
+            "type": "integer",
+            "default": 50,
+            "maximum": 100,
+            "minimum": 1
+          },
           "policy_ids": {
-            "description": "Policy IDs to limit the summary to. Leave empty for the whole organization.",
+            "description": "Policy IDs to limit the rows to. Leave empty for the whole organization.",
             "type": "array",
             "items": {
               "type": "string"
             }
           },
-          "top_apps_limit": {
-            "description": "Number of apps to return in `top_apps`, at least 1. Defaults to 7.",
-            "type": "integer",
-            "minimum": 1
+          "search_text": {
+            "description": "Text to find in the CVE ID or app name. The match ignores case.",
+            "type": "string"
+          },
+          "severity": {
+            "description": "Severity to return. One of `critical`, `high`, `medium` or `low`. `all` or an empty value returns every severity.",
+            "type": "string",
+            "enum": [
+              "all",
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "sort_direction": {
+            "description": "Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_field": {
+            "description": "Field to sort by. One of `app_name`, `severity`, `first_detected` or `devices_patched`. Defaults to CVSS score, highest first.",
+            "type": "string",
+            "enum": [
+              "app_name",
+              "severity",
+              "first_detected",
+              "devices_patched"
+            ]
           }
         }
       },
@@ -45469,69 +45532,6 @@
           },
           "pct": {
             "type": "number"
-          }
-        }
-      },
-      "prebuilt_apps_cve_dashboard.CVETableRequest": {
-        "type": "object",
-        "properties": {
-          "kev_only": {
-            "description": "When true, returns only CVEs in CISA's Known Exploited Vulnerabilities catalog.",
-            "type": "boolean"
-          },
-          "page": {
-            "description": "Page number, starting at 1.",
-            "type": "integer",
-            "default": 1,
-            "minimum": 1
-          },
-          "per_page": {
-            "description": "Rows per page, from 1 to 100. Defaults to 50.",
-            "type": "integer",
-            "default": 50,
-            "maximum": 100,
-            "minimum": 1
-          },
-          "policy_ids": {
-            "description": "Policy IDs to limit the rows to. Leave empty for the whole organization.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "search_text": {
-            "description": "Text to find in the CVE ID or app name. The match ignores case.",
-            "type": "string"
-          },
-          "severity": {
-            "description": "Severity to return. One of `critical`, `high`, `medium` or `low`. `all` or an empty value returns every severity.",
-            "type": "string",
-            "enum": [
-              "all",
-              "critical",
-              "high",
-              "medium",
-              "low"
-            ]
-          },
-          "sort_direction": {
-            "description": "Sort direction. One of `asc` or `desc`.",
-            "type": "string",
-            "default": "desc",
-            "enum": [
-              "asc",
-              "desc"
-            ]
-          },
-          "sort_field": {
-            "description": "Field to sort by. One of `app_name`, `severity`, `first_detected` or `devices_patched`. Defaults to CVSS score, highest first.",
-            "type": "string",
-            "enum": [
-              "app_name",
-              "severity",
-              "first_detected",
-              "devices_patched"
-            ]
           }
         }
       },
@@ -45712,6 +45712,21 @@
           }
         }
       },
+      "prebuilt_apps_service.CVEAppRef": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "description": "ID of the affected Prebuilt App.",
+            "type": "string"
+          },
+          "app_name": {
+            "type": "string"
+          },
+          "icon_url": {
+            "type": "string"
+          }
+        }
+      },
       "prebuilt_apps_service.CVECounts": {
         "type": "object",
         "properties": {
@@ -45729,21 +45744,6 @@
           }
         }
       },
-      "prebuilt_apps_service.CVEAppRef": {
-        "type": "object",
-        "properties": {
-          "app_id": {
-            "description": "ID of the affected Prebuilt App.",
-            "type": "string"
-          },
-          "app_name": {
-            "type": "string"
-          },
-          "icon_url": {
-            "type": "string"
-          }
-        }
-      },
       "prebuilt_apps_service.Remediation": {
         "type": "object",
         "properties": {
@@ -45758,17 +45758,6 @@
           },
           "pct": {
             "type": "number"
-          }
-        }
-      },
-      "prebuilt_apps_service.CreateExclusionsResponse": {
-        "type": "object",
-        "properties": {
-          "already_excluded": {
-            "type": "integer"
-          },
-          "created": {
-            "type": "integer"
           }
         }
       },
@@ -45800,6 +45789,17 @@
           }
         }
       },
+      "prebuilt_apps_service.CreateExclusionsResponse": {
+        "type": "object",
+        "properties": {
+          "already_excluded": {
+            "type": "integer"
+          },
+          "created": {
+            "type": "integer"
+          }
+        }
+      },
       "prebuilt_apps_cve_dashboard.DeleteExclusionRequest": {
         "type": "object",
         "required": [
@@ -45827,248 +45827,6 @@
         "properties": {
           "removed": {
             "type": "integer"
-          }
-        }
-      },
-      "instructions_service.SelfServiceConfigurationRequest": {
-        "type": "object",
-        "properties": {
-          "allow_location_tracking": {
-            "description": "iOS only. Location tracking setting of the app.",
-            "type": "boolean"
-          },
-          "app_logo": {
-            "description": "Logo of the app.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.File"
-              }
-            ]
-          },
-          "asset_version": {
-            "description": "Asset version of the configuration. Addigy sets it on the default configurations that it creates.",
-            "type": "integer"
-          },
-          "beta_program_acknowledgement": {
-            "description": "Acknowledgement flag of the Self Service beta program.",
-            "type": "boolean"
-          },
-          "beta_program_enabled": {
-            "description": "macOS only. Opts devices into the Self Service app beta. A device gets the beta only when the beta is enabled for its organization and every macOS configuration in the device's policies, other than onboarding configurations, opts in.",
-            "type": "boolean"
-          },
-          "dark_mode_app_logo": {
-            "description": "Logo of the app in dark mode.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.File"
-              }
-            ]
-          },
-          "description": {
-            "description": "Description of the configuration.",
-            "type": "string"
-          },
-          "display_mode": {
-            "description": "Assist onboarding setting, used when `is_onboarding_config` is true.",
-            "type": "string"
-          },
-          "dock_icon": {
-            "description": "Icon of the app in the Dock.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.File"
-              }
-            ]
-          },
-          "enrollment_trigger": {
-            "description": "Assist onboarding setting, used when `is_onboarding_config` is true.",
-            "type": "string"
-          },
-          "exit_code": {
-            "description": "Assist onboarding setting, used when `is_onboarding_config` is true.",
-            "type": "string"
-          },
-          "filevault_prompt_text": {
-            "description": "Text of the FileVault prompt.",
-            "type": "string"
-          },
-          "grace_period": {
-            "description": "Assist onboarding setting, used when `is_onboarding_config` is true.",
-            "type": "integer"
-          },
-          "hide_chat": {
-            "description": "When true, the app hides its chat.",
-            "type": "boolean"
-          },
-          "home_screen_address": {
-            "description": "Address on the Self Service home screen. Shown when `home_screen_configure_details` and `home_screen_show_address` are true.",
-            "type": "string"
-          },
-          "home_screen_company_name": {
-            "description": "Company name on the Self Service home screen. Used when `home_screen_configure_details` is true.",
-            "type": "string"
-          },
-          "home_screen_configure_details": {
-            "description": "When true, the home screen shows the `home_screen_*` values instead of the organization's own details.",
-            "type": "boolean"
-          },
-          "home_screen_description": {
-            "description": "Description on the Self Service home screen. Shown when `home_screen_configure_details` and `home_screen_show_description` are true.",
-            "type": "string"
-          },
-          "home_screen_email": {
-            "description": "Support email on the Self Service home screen. Shown when `home_screen_configure_details` and `home_screen_show_email` are true.",
-            "type": "string"
-          },
-          "home_screen_phone": {
-            "description": "Support phone number on the Self Service home screen. Shown when `home_screen_configure_details` and `home_screen_show_phone` are true.",
-            "type": "string"
-          },
-          "home_screen_show_address": {
-            "description": "When true, the home screen shows `home_screen_address`. Used when `home_screen_configure_details` is true.",
-            "type": "boolean"
-          },
-          "home_screen_show_description": {
-            "description": "When true, the home screen shows `home_screen_description`. Used when `home_screen_configure_details` is true.",
-            "type": "boolean"
-          },
-          "home_screen_show_email": {
-            "description": "When true, the home screen shows `home_screen_email`. Used when `home_screen_configure_details` is true.",
-            "type": "boolean"
-          },
-          "home_screen_show_phone": {
-            "description": "When true, the home screen shows `home_screen_phone`. Used when `home_screen_configure_details` is true.",
-            "type": "boolean"
-          },
-          "instruction_id": {
-            "description": "Configuration ID. Required for an update.",
-            "type": "string"
-          },
-          "integration_intune_enabled": {
-            "description": "When true, the app enables the Microsoft Intune integration.",
-            "type": "boolean"
-          },
-          "is_in_blueprint": {
-            "description": "Reserved for Addigy use.",
-            "type": "boolean"
-          },
-          "is_onboarding_config": {
-            "description": "When true, this is an Assist onboarding configuration. Only macOS supports it.",
-            "type": "boolean"
-          },
-          "label": {
-            "description": "Set by Addigy to the configuration name.",
-            "type": "string"
-          },
-          "maintenance_prompt_text": {
-            "description": "Text of the maintenance prompt.",
-            "type": "string"
-          },
-          "menubar_icon": {
-            "description": "Icon of the app in the menu bar.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.File"
-              }
-            ]
-          },
-          "ms_office_updates_prompt_text": {
-            "description": "Text of the Microsoft Office updates prompt.",
-            "type": "string"
-          },
-          "name": {
-            "description": "Required. Name of the configuration.",
-            "type": "string"
-          },
-          "os_type": {
-            "description": "Platform. One of `macOS` or `iOS`. Defaults to `macOS` on create. Required for an update.",
-            "type": "string"
-          },
-          "policy_restricted": {
-            "description": "Policy restriction flag of the configuration.",
-            "type": "boolean"
-          },
-          "provider": {
-            "description": "Set by Addigy to `self-service-configuration`.",
-            "type": "string"
-          },
-          "restart_after_complete": {
-            "description": "Assist onboarding setting, used when `is_onboarding_config` is true.",
-            "type": "boolean"
-          },
-          "screenview_prompt_text": {
-            "description": "Text of the screen view prompt.",
-            "type": "string"
-          },
-          "show_complete_screen": {
-            "description": "Assist onboarding setting, used when `is_onboarding_config` is true.",
-            "type": "boolean"
-          },
-          "show_dock_icon": {
-            "description": "When true, the app shows its icon in the Dock.",
-            "type": "boolean"
-          },
-          "show_in_applications": {
-            "description": "When true, the app shows in the Applications folder.",
-            "type": "boolean"
-          },
-          "show_menubar_icon": {
-            "description": "When true, the app shows its icon in the menu bar.",
-            "type": "boolean"
-          },
-          "show_support": {
-            "description": "When true, the app shows its support section.",
-            "type": "boolean"
-          },
-          "user_sentiment_prompt_text": {
-            "description": "Text of the user sentiment prompt.",
-            "type": "string"
-          }
-        }
-      },
-      "instructions_service.File": {
-        "type": "object",
-        "properties": {
-          "content_type": {
-            "description": "MIME type of the file.",
-            "type": "string"
-          },
-          "created": {
-            "description": "Date and time the file was uploaded.",
-            "type": "string"
-          },
-          "file_path": {
-            "description": "File path.",
-            "type": "string"
-          },
-          "filename": {
-            "description": "File name.",
-            "type": "string"
-          },
-          "id": {
-            "description": "File ID. Empty for no file.",
-            "type": "string"
-          },
-          "md5_hash": {
-            "description": "MD5 hash of the file.",
-            "type": "string"
-          },
-          "orgid": {
-            "description": "ID of the organization that owns the file.",
-            "type": "string"
-          },
-          "provider": {
-            "description": "Storage provider of the file.",
-            "type": "string"
-          },
-          "size": {
-            "description": "File size in bytes.",
-            "type": "integer"
-          },
-          "user_email": {
-            "description": "Email of the user who uploaded the file.",
-            "type": "string"
           }
         }
       },
@@ -46225,6 +45983,248 @@
           },
           "organization_id": {
             "description": "ID of the organization that owns the configuration.",
+            "type": "string"
+          },
+          "os_type": {
+            "description": "Platform. One of `macOS` or `iOS`. Defaults to `macOS` on create. Required for an update.",
+            "type": "string"
+          },
+          "policy_restricted": {
+            "description": "Policy restriction flag of the configuration.",
+            "type": "boolean"
+          },
+          "provider": {
+            "description": "Set by Addigy to `self-service-configuration`.",
+            "type": "string"
+          },
+          "restart_after_complete": {
+            "description": "Assist onboarding setting, used when `is_onboarding_config` is true.",
+            "type": "boolean"
+          },
+          "screenview_prompt_text": {
+            "description": "Text of the screen view prompt.",
+            "type": "string"
+          },
+          "show_complete_screen": {
+            "description": "Assist onboarding setting, used when `is_onboarding_config` is true.",
+            "type": "boolean"
+          },
+          "show_dock_icon": {
+            "description": "When true, the app shows its icon in the Dock.",
+            "type": "boolean"
+          },
+          "show_in_applications": {
+            "description": "When true, the app shows in the Applications folder.",
+            "type": "boolean"
+          },
+          "show_menubar_icon": {
+            "description": "When true, the app shows its icon in the menu bar.",
+            "type": "boolean"
+          },
+          "show_support": {
+            "description": "When true, the app shows its support section.",
+            "type": "boolean"
+          },
+          "user_sentiment_prompt_text": {
+            "description": "Text of the user sentiment prompt.",
+            "type": "string"
+          }
+        }
+      },
+      "instructions_service.File": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "description": "MIME type of the file.",
+            "type": "string"
+          },
+          "created": {
+            "description": "Date and time the file was uploaded.",
+            "type": "string"
+          },
+          "file_path": {
+            "description": "File path.",
+            "type": "string"
+          },
+          "filename": {
+            "description": "File name.",
+            "type": "string"
+          },
+          "id": {
+            "description": "File ID. Empty for no file.",
+            "type": "string"
+          },
+          "md5_hash": {
+            "description": "MD5 hash of the file.",
+            "type": "string"
+          },
+          "orgid": {
+            "description": "ID of the organization that owns the file.",
+            "type": "string"
+          },
+          "provider": {
+            "description": "Storage provider of the file.",
+            "type": "string"
+          },
+          "size": {
+            "description": "File size in bytes.",
+            "type": "integer"
+          },
+          "user_email": {
+            "description": "Email of the user who uploaded the file.",
+            "type": "string"
+          }
+        }
+      },
+      "instructions_service.SelfServiceConfigurationRequest": {
+        "type": "object",
+        "properties": {
+          "allow_location_tracking": {
+            "description": "iOS only. Location tracking setting of the app.",
+            "type": "boolean"
+          },
+          "app_logo": {
+            "description": "Logo of the app.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.File"
+              }
+            ]
+          },
+          "asset_version": {
+            "description": "Asset version of the configuration. Addigy sets it on the default configurations that it creates.",
+            "type": "integer"
+          },
+          "beta_program_acknowledgement": {
+            "description": "Acknowledgement flag of the Self Service beta program.",
+            "type": "boolean"
+          },
+          "beta_program_enabled": {
+            "description": "macOS only. Opts devices into the Self Service app beta. A device gets the beta only when the beta is enabled for its organization and every macOS configuration in the device's policies, other than onboarding configurations, opts in.",
+            "type": "boolean"
+          },
+          "dark_mode_app_logo": {
+            "description": "Logo of the app in dark mode.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.File"
+              }
+            ]
+          },
+          "description": {
+            "description": "Description of the configuration.",
+            "type": "string"
+          },
+          "display_mode": {
+            "description": "Assist onboarding setting, used when `is_onboarding_config` is true.",
+            "type": "string"
+          },
+          "dock_icon": {
+            "description": "Icon of the app in the Dock.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.File"
+              }
+            ]
+          },
+          "enrollment_trigger": {
+            "description": "Assist onboarding setting, used when `is_onboarding_config` is true.",
+            "type": "string"
+          },
+          "exit_code": {
+            "description": "Assist onboarding setting, used when `is_onboarding_config` is true.",
+            "type": "string"
+          },
+          "filevault_prompt_text": {
+            "description": "Text of the FileVault prompt.",
+            "type": "string"
+          },
+          "grace_period": {
+            "description": "Assist onboarding setting, used when `is_onboarding_config` is true.",
+            "type": "integer"
+          },
+          "hide_chat": {
+            "description": "When true, the app hides its chat.",
+            "type": "boolean"
+          },
+          "home_screen_address": {
+            "description": "Address on the Self Service home screen. Shown when `home_screen_configure_details` and `home_screen_show_address` are true.",
+            "type": "string"
+          },
+          "home_screen_company_name": {
+            "description": "Company name on the Self Service home screen. Used when `home_screen_configure_details` is true.",
+            "type": "string"
+          },
+          "home_screen_configure_details": {
+            "description": "When true, the home screen shows the `home_screen_*` values instead of the organization's own details.",
+            "type": "boolean"
+          },
+          "home_screen_description": {
+            "description": "Description on the Self Service home screen. Shown when `home_screen_configure_details` and `home_screen_show_description` are true.",
+            "type": "string"
+          },
+          "home_screen_email": {
+            "description": "Support email on the Self Service home screen. Shown when `home_screen_configure_details` and `home_screen_show_email` are true.",
+            "type": "string"
+          },
+          "home_screen_phone": {
+            "description": "Support phone number on the Self Service home screen. Shown when `home_screen_configure_details` and `home_screen_show_phone` are true.",
+            "type": "string"
+          },
+          "home_screen_show_address": {
+            "description": "When true, the home screen shows `home_screen_address`. Used when `home_screen_configure_details` is true.",
+            "type": "boolean"
+          },
+          "home_screen_show_description": {
+            "description": "When true, the home screen shows `home_screen_description`. Used when `home_screen_configure_details` is true.",
+            "type": "boolean"
+          },
+          "home_screen_show_email": {
+            "description": "When true, the home screen shows `home_screen_email`. Used when `home_screen_configure_details` is true.",
+            "type": "boolean"
+          },
+          "home_screen_show_phone": {
+            "description": "When true, the home screen shows `home_screen_phone`. Used when `home_screen_configure_details` is true.",
+            "type": "boolean"
+          },
+          "instruction_id": {
+            "description": "Configuration ID. Required for an update.",
+            "type": "string"
+          },
+          "integration_intune_enabled": {
+            "description": "When true, the app enables the Microsoft Intune integration.",
+            "type": "boolean"
+          },
+          "is_in_blueprint": {
+            "description": "Reserved for Addigy use.",
+            "type": "boolean"
+          },
+          "is_onboarding_config": {
+            "description": "When true, this is an Assist onboarding configuration. Only macOS supports it.",
+            "type": "boolean"
+          },
+          "label": {
+            "description": "Set by Addigy to the configuration name.",
+            "type": "string"
+          },
+          "maintenance_prompt_text": {
+            "description": "Text of the maintenance prompt.",
+            "type": "string"
+          },
+          "menubar_icon": {
+            "description": "Icon of the app in the menu bar.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.File"
+              }
+            ]
+          },
+          "ms_office_updates_prompt_text": {
+            "description": "Text of the Microsoft Office updates prompt.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Required. Name of the configuration.",
             "type": "string"
           },
           "os_type": {

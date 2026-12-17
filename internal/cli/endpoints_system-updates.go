@@ -65,7 +65,7 @@ var systemUpdatesEndpointDefs = []endpointDef{
 		Args:     []string{"organization_id"},
 		Query: []epParam{
 			{Flag: "agent-id", Key: "agent_id", Kind: epString, Required: true, Help: "Addigy agent ID of the device"},
-			{Flag: "os-type", Key: "os_type", Kind: epString, Required: true, Help: "OS type"},
+			{Flag: "os-type", Key: "os_type", Kind: epString, Required: true, Help: "One of macOS, iOS, iPadOS, tvOS (case-sensitive)"},
 		},
 		ReadOnly: true,
 	},

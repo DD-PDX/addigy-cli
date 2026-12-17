@@ -716,7 +716,7 @@ Environment variables:
 - **Output-format flags are limited on scalar-array payloads.** Endpoints that return an array of plain strings (e.g. `configuration`) render as JSON under `--csv`/`--plain`, and `--quiet` produces no output. Use `--json` for these. `--select`/`--compact` apply only to object-array responses.
 - **Some generated commands call endpoints Addigy has since removed.** For example `oa create-prebuiltapps` (`POST /oa/prebuilt-apps/configurations/query`) returns HTTP 404; use `oa policies prebuilt-apps-query` instead. Running bare `addigy-cli o` sends a POST to the removed Azure CA expand-request endpoint. The full list, with replacements, is in [`docs/endpoint-gap-closure-2026-12-16.md`](docs/endpoint-gap-closure-2026-12-16.md).
 - **File uploads are not supported.** The client sends JSON only, so the two multipart endpoints (custom MDM profile upload and end-user device CSV import) have no command. Use the Addigy console for those.
-- **The commands added from the live spec are not yet verified against a live tenant.** They are covered by the mock-server smoke test and `--dry-run`; report anything that behaves differently against the real API.
+- **The commands added from the live spec are only partly verified live.** Their read commands were run against a real tenant (see the Live check section of [`docs/endpoint-gap-closure-2026-12-16.md`](docs/endpoint-gap-closure-2026-12-16.md)); the writes are covered only by the mock-server smoke test and `--dry-run`. Report anything that behaves differently against the real API.
 - **Billing endpoints are not wrapped.** The `/o/{org}/billing/*` API surface (account, cards, invoices, contact) is deliberately excluded from this CLI.
 
 ## License

@@ -7746,7 +7746,7 @@
           "name": "os_type",
           "type": "string",
           "location": "query",
-          "description": "OS type",
+          "description": "One of macOS, iOS, iPadOS, tvOS (case-sensitive)",
           "required": true
         }
       ]

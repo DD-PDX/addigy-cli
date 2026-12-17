@@ -32,8 +32,33 @@ tree walker see no difference. Each also has a `tools-manifest.json` tool, an
 - `o policies rules` calls `/o/{organization_id}/policies/rules/` with a trailing slash, which the live
   API needs (it redirects otherwise; found by the sync work in PR #3). `spec.json` keeps Addigy's path.
 
-Not yet verified against a live tenant: the local write key currently returns 401. All commands
-are checked by the mock-server smoke test and `--dry-run`.
+All commands are checked by the mock-server smoke test and `--dry-run`. Read commands were also
+run against a live tenant; see [Live check](#live-check-2026-12-17).
+
+## Live check (2026-12-17)
+
+Read commands were run against the Automa organization with a key that has partial permissions.
+No write was sent: the runs never passed `--yes`, so the client refused any write.
+
+- **Worked (36):** `configuration whoami`; `o devices policy-assignments`, `managed-users`; `o facts
+  list`, `get-custom`, `custom-usage`; `o end-users query`, `get`, `groups`, `devices`,
+  `device-imports`, `scim query`; `o policies rules`, `o policies prebuilt-apps get`, `oa policies
+  prebuilt-apps-query`; `oa smart-software query`, `o smart-software get`; `oa community scripts|facts
+  query/featured/get`; `oa alerts stats` (all 5); `system-updates installed-ddm`, `device-updates`,
+  `catalog`; `o ddm-updates effective-setting`, `pending-updates`; `o ddm device-statuses`;
+  `oa integrations entra-ca accounts-status`; `events query`; `oa files get`; `oa installed-apps
+  query`; `managed-app-configurations search`.
+- **Fixed after the check:** the four end-user/SCIM queries returned HTTP 500 until both sort fields
+  were sent, so they now default; `events query` needs a page number, so `--page` defaults to 1;
+  `oa community * get` takes the `_id` field; `oa installed-apps query` needs `agent_ids` in
+  `--query`; `effective-setting --os-type` is case-sensitive (`macOS`). Help text says so.
+- **Reached the API but the tenant has no data or feature:** `o integrations autotask|connectwise
+  accounts` (integration not enabled); `o devices tickets` (HTTP 500, same through Addigy's hosted MCP).
+- **Key lacks permission (HTTP 403):** all `o integrations sentinelone` reads, `oa exports sources`,
+  `prebuilt-apps cves summary|table`.
+- **Not run:** every write; the sensitive reads (managed admin password, SCIM credentials, device
+  location); reads that needed ids the tenant did not have (ticket notes, threat notes, single
+  Autotask/ConnectWise account, export download, CVE devices/patch report).
 
 ## Added
 
