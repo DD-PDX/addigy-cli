@@ -7672,6 +7672,157 @@
           "description": "Return only alerts in these statuses"
         }
       ]
+    },
+    {
+      "name": "system-updates_installed-ddm",
+      "description": "Get the OS updates a device installed through DDM. Required: device_uuid. Optional: from, to.",
+      "method": "GET",
+      "path": "/system-updates/installed/ddm",
+      "params": [
+        {
+          "name": "device_uuid",
+          "type": "string",
+          "location": "query",
+          "description": "UDID of the device",
+          "required": true
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "Only return updates installed at or after this RFC3339 timestamp, for example 2026-03-15T19:02:31..."
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "Only return updates installed at or before this RFC3339 timestamp, for example 2026-06-15T19:02:3..."
+        }
+      ]
+    },
+    {
+      "name": "system-updates_device-updates",
+      "description": "Get the OS updates Apple offers a device. Required: agent_id.",
+      "method": "GET",
+      "path": "/system-updates/updates",
+      "params": [
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "query",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "system-updates_catalog",
+      "description": "Get all OS updates in the Apple catalog.",
+      "method": "GET",
+      "path": "/system-updates/updates/available",
+      "params": []
+    },
+    {
+      "name": "o_ddm-updates_effective-setting",
+      "description": "Get the software update setting that applies to a device. Required: organization_id, agent_id, os_type.",
+      "method": "GET",
+      "path": "/o/{organization_id}/ddm-updates/devices/effective-setting",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "location": "query",
+          "description": "Addigy agent ID of the device",
+          "required": true
+        },
+        {
+          "name": "os_type",
+          "type": "string",
+          "location": "query",
+          "description": "OS type",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_ddm-updates_pending-updates",
+      "description": "Get the pending DDM software updates of devices. Required: organization_id, device_uuids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/ddm-updates/devices/status/pending-updates",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "device_uuids",
+          "type": "array",
+          "location": "body",
+          "description": "UDIDs of the devices to check",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_ddm_device-statuses",
+      "description": "Get the DDM status reports of devices. Required: organization_id. Optional: after, includeUserChannel, limit, policyIds, statuses, udids.",
+      "method": "POST",
+      "path": "/o/{organization_id}/ddm/devices/statuses",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "after",
+          "type": "string",
+          "location": "body",
+          "description": "Cursor for the next page, from the `X-Next-After` header of the previous response"
+        },
+        {
+          "name": "includeUserChannel",
+          "type": "boolean",
+          "location": "body",
+          "description": "Whether to also return user-channel entries, which have a `user_id`"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "location": "body",
+          "description": "Maximum number of status reports per page, 1 to 2000"
+        },
+        {
+          "name": "policyIds",
+          "type": "array",
+          "location": "body",
+          "description": "Policy IDs whose devices to return"
+        },
+        {
+          "name": "statuses",
+          "type": "array",
+          "location": "body",
+          "description": "Status sections to include, such as `device` or `softwareUpdate`"
+        },
+        {
+          "name": "udids",
+          "type": "array",
+          "location": "body",
+          "description": "UDIDs of the devices to return"
+        }
+      ]
     }
   ]
 }

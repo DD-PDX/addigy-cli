@@ -15609,6 +15609,406 @@
           }
         ]
       }
+    },
+    "/system-updates/installed/ddm": {
+      "get": {
+        "summary": "Get the OS updates a device installed through DDM",
+        "description": "Returns the OS updates a device installed through DDM, newest first, with one entry per OS build. If neither `from` nor `to` is set, returns the full history. <br><b>Permission Required:</b> View System Updates Settings.",
+        "operationId": "GetDeviceInstalledDdmSystemUpdates",
+        "tags": [
+          "system updates (ddm)"
+        ],
+        "parameters": [
+          {
+            "name": "device_uuid",
+            "in": "query",
+            "required": true,
+            "description": "UDID of the device",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "description": "Only return updates installed at or after this RFC3339 timestamp, for example 2026-03-15T19:02:31.500Z",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "description": "Only return updates installed at or before this RFC3339 timestamp, for example 2026-06-15T19:02:31.500Z",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/software_updates_service.DdmInstalledSystemUpdates"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/system-updates/updates": {
+      "get": {
+        "summary": "Get the OS updates Apple offers a device",
+        "description": "Returns the OS updates and Rapid Security Responses that the Apple software catalog offers a device, newer than its current OS version. <br><b>Permission Required:</b> View Devices.",
+        "operationId": "GetDeviceOsUpdates",
+        "tags": [
+          "system updates (ddm)"
+        ],
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "query",
+            "required": true,
+            "description": "Addigy agent ID of the device",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/software_updates_service.DeviceUpdatesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/system-updates/updates/available": {
+      "get": {
+        "summary": "Get all OS updates in the Apple catalog",
+        "description": "Returns all available OS updates for macOS, iOS and iPadOS from the Apple software catalog, with the hardware models each one supports. Requires only a valid API key.",
+        "operationId": "GetAvailableOsUpdates",
+        "tags": [
+          "system updates (ddm)"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/software_updates_service.AvailableOsUpdatesResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/ddm-updates/devices/effective-setting": {
+      "get": {
+        "summary": "Get the software update setting that applies to a device",
+        "description": "Returns the policy whose software update setting governs DDM updates for a device's OS. <br><b>Permission Required:</b> View Devices.",
+        "operationId": "GetDeviceEffectiveSoftwareUpdateSetting",
+        "tags": [
+          "system updates (ddm)"
+        ],
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "query",
+            "required": true,
+            "description": "Addigy agent ID of the device. Not its UDID.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "os_type",
+            "in": "query",
+            "required": true,
+            "description": "OS type",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "macOS",
+                "iOS",
+                "iPadOS",
+                "tvOS"
+              ]
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dm_checkin_service.EffectiveSoftwareUpdateSetting"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/ddm-updates/devices/status/pending-updates": {
+      "post": {
+        "summary": "Get the pending DDM software updates of devices",
+        "description": "Returns the pending software update that each device reports in its declarative device management status report. The response is keyed by device UDID. Devices with no pending update are omitted. <br><b>Permission Required:</b> View Devices.",
+        "operationId": "GetDevicesPendingUpdates",
+        "tags": [
+          "system updates (ddm)"
+        ],
+        "requestBody": {
+          "description": "Device UDIDs, 1 to 100",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ddm_updates.PendingUpdatesRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/dm_checkin_service.PendingUpdate"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/ddm/devices/statuses": {
+      "post": {
+        "summary": "Get the DDM status reports of devices",
+        "description": "Returns the Declarative Device Management (DDM) status reports of the organization's devices. <br><b>Permission Required:</b> View Devices.",
+        "operationId": "GetDeviceStatuses",
+        "tags": [
+          "Declarative Device Manager"
+        ],
+        "requestBody": {
+          "description": "Devices, sections and page",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dm_checkin_service.DeviceStatusesRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/dm_checkin_service.StatusItems"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -33738,35 +34138,6 @@
           }
         }
       },
-      "temp_admins.TempAdminPromotionRequest": {
-        "type": "object",
-        "required": [
-          "end_time",
-          "start_time"
-        ],
-        "properties": {
-          "device_local_time": {
-            "description": "If true, `start_time` and `end_time` are read as clock times in the Mac's own time zone, whatever offset they carry.",
-            "type": "boolean",
-            "example": false
-          },
-          "end_time": {
-            "description": "End of the session, as an RFC 3339 timestamp. Must be in the future and 10 to 60 minutes after `start_time`.",
-            "type": "string",
-            "example": "2024-07-08T19:30:00.000Z"
-          },
-          "reason": {
-            "description": "Reason the user gets admin rights. Shown in the system event for the session.",
-            "type": "string",
-            "example": "Install Slack"
-          },
-          "start_time": {
-            "description": "Start of the session, as an RFC 3339 timestamp.",
-            "type": "string",
-            "example": "2024-07-08T19:00:00.000Z"
-          }
-        }
-      },
       "temp_admins.TempAdminPromotionResponse": {
         "type": "object",
         "required": [
@@ -33795,6 +34166,35 @@
           },
           "start_time": {
             "description": "Start of the session. In UTC unless `device_local_time` is true.",
+            "type": "string",
+            "example": "2024-07-08T19:00:00.000Z"
+          }
+        }
+      },
+      "temp_admins.TempAdminPromotionRequest": {
+        "type": "object",
+        "required": [
+          "end_time",
+          "start_time"
+        ],
+        "properties": {
+          "device_local_time": {
+            "description": "If true, `start_time` and `end_time` are read as clock times in the Mac's own time zone, whatever offset they carry.",
+            "type": "boolean",
+            "example": false
+          },
+          "end_time": {
+            "description": "End of the session, as an RFC 3339 timestamp. Must be in the future and 10 to 60 minutes after `start_time`.",
+            "type": "string",
+            "example": "2024-07-08T19:30:00.000Z"
+          },
+          "reason": {
+            "description": "Reason the user gets admin rights. Shown in the system event for the session.",
+            "type": "string",
+            "example": "Install Slack"
+          },
+          "start_time": {
+            "description": "Start of the session, as an RFC 3339 timestamp.",
             "type": "string",
             "example": "2024-07-08T19:00:00.000Z"
           }
@@ -33840,6 +34240,35 @@
           }
         }
       },
+      "scripts_service.Command": {
+        "type": "object",
+        "properties": {
+          "action_id": {
+            "description": "Action ID of the command on this device.",
+            "type": "string"
+          },
+          "agent_id": {
+            "description": "Agent ID of the device the command was sent to.",
+            "type": "string"
+          },
+          "command": {
+            "description": "Command or script that was sent.",
+            "type": "string"
+          },
+          "job_id": {
+            "description": "ID shared by all the commands sent in one request.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "Organization ID.",
+            "type": "string"
+          },
+          "status": {
+            "description": "Status when the command was queued. Always `pending`.",
+            "type": "string"
+          }
+        }
+      },
       "scripts_service.DevicesRunCommandRequest": {
         "type": "object",
         "required": [
@@ -33867,35 +34296,6 @@
           "run_as_client": {
             "description": "If true, the command is sent as a client command. Defaults to false.",
             "type": "boolean"
-          }
-        }
-      },
-      "scripts_service.Command": {
-        "type": "object",
-        "properties": {
-          "action_id": {
-            "description": "Action ID of the command on this device.",
-            "type": "string"
-          },
-          "agent_id": {
-            "description": "Agent ID of the device the command was sent to.",
-            "type": "string"
-          },
-          "command": {
-            "description": "Command or script that was sent.",
-            "type": "string"
-          },
-          "job_id": {
-            "description": "ID shared by all the commands sent in one request.",
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "Organization ID.",
-            "type": "string"
-          },
-          "status": {
-            "description": "Status when the command was queued. Always `pending`.",
-            "type": "string"
           }
         }
       },
@@ -34371,115 +34771,121 @@
           }
         }
       },
-      "instructions_service.CustomSoftware": {
+      "smart_software.CreateSmartSoftwareRequest": {
         "type": "object",
+        "required": [
+          "base_identifier",
+          "version"
+        ],
         "properties": {
           "archived": {
-            "type": "boolean"
+            "description": "When true, the item is archived.",
+            "type": "boolean",
+            "example": false
           },
           "base_identifier": {
-            "type": "string"
+            "description": "Name shared by all versions. The item name `<base_identifier> (<version>)` must be unique in the organization (case-insensitive).",
+            "type": "string",
+            "example": "zoom.us"
           },
           "category": {
-            "type": "string"
+            "description": "Category of the item. Defaults to `General`.",
+            "type": "string",
+            "example": "Productivity"
           },
           "condition": {
-            "type": "string"
+            "description": "Bash script that decides, with `run_on_success`, whether the installation script runs. If neither this nor `predefined_conditions` is set, the installation script runs once per device.",
+            "type": "string",
+            "example": "ls /Applications/zoom.us.app"
           },
           "description": {
-            "type": "string"
+            "description": "Description of the software.",
+            "type": "string",
+            "example": "Zoom is a video conferencing software"
           },
           "downloads": {
+            "description": "Files the device downloads before the installation script runs.",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/instructions_service.Download"
+              "$ref": "#/components/schemas/smart_software.Download"
             }
           },
-          "fact_identifier": {
-            "type": "string"
-          },
-          "identifier": {
-            "type": "string"
-          },
-          "install": {
-            "type": "boolean"
-          },
           "installation_script": {
-            "type": "string"
-          },
-          "instruction_id": {
-            "description": "Smart Software ID of this version. Each version has its own ID.",
-            "type": "string"
-          },
-          "is_onboarding_config": {
-            "type": "boolean"
-          },
-          "label": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "ID of the organization that owns the item.",
-            "type": "string"
-          },
-          "os_type": {
-            "type": "string"
-          },
-          "policy_restricted": {
-            "type": "boolean"
+            "description": "Bash script that installs the software. It runs in the item's folder under `/Library/Addigy/ansible/packages/`, which holds the downloads.",
+            "type": "string",
+            "example": "/bin/installer -pkg /path/to/zoom.pkg -target /"
           },
           "predefined_conditions": {
-            "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
-          },
-          "price_per_device": {
-            "type": "number"
+            "description": "Built-in checks added to the start of the condition script.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
+              }
+            ]
           },
           "priority": {
-            "type": "number"
+            "description": "Priority of the item. Defaults to 0.",
+            "type": "number",
+            "example": 10
           },
           "profiles": {
+            "description": "Privacy, service management and system extension profiles deployed with the software.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/instructions_service.Profile"
             }
           },
-          "provider": {
-            "type": "string"
-          },
-          "public": {
-            "type": "boolean"
-          },
-          "public_software_instruction_id": {
-            "description": "For public software, ID of the original public software item. Self Service assignments use this ID.",
-            "type": "string"
-          },
           "remove_script": {
-            "type": "string"
+            "description": "Bash script that uninstalls the software.",
+            "type": "string",
+            "example": "rm -rf /Applications/zoom.us.app"
           },
           "run_on_success": {
-            "type": "boolean"
-          },
-          "set_group_name": {
-            "type": "boolean"
+            "description": "True runs the installation script when the condition passes. False runs it when the condition fails.",
+            "type": "boolean",
+            "example": true
           },
           "software_icon": {
-            "$ref": "#/components/schemas/instructions_service.Download"
+            "description": "Icon of the item. Omit to use the default Smart Software icon.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/instructions_service.SoftwareIconRequest"
+              }
+            ]
           },
           "status_on_skipped": {
-            "type": "string"
+            "description": "Status reported when the item is skipped: `finished` or `failed`. Defaults to `finished`.",
+            "type": "string",
+            "enum": [
+              "finished",
+              "failed"
+            ],
+            "example": "finished"
           },
-          "tcc_version": {
-            "type": "integer"
+          "version": {
+            "description": "Version number of two or more dot-separated numbers, such as `1.0`.",
+            "type": "string",
+            "example": "1.0"
+          }
+        }
+      },
+      "instructions_service.SoftwareIconRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
+            "type": "string",
+            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
           },
-          "type": {
-            "type": "string"
-          },
-          "user_email": {
-            "type": "string"
-          },
-          "version": {}
+          "provider": {
+            "description": "Source of the icon. `cloud-storage` for a file in the organization's files, or `web` for a URL. Required when `id` is set.",
+            "type": "string",
+            "enum": [
+              "cloud-storage",
+              "web"
+            ],
+            "example": "cloud-storage"
+          }
         }
       },
       "instructions_service.Profile": {
@@ -34598,6 +35004,23 @@
           }
         }
       },
+      "instructions_service.ServiceManagementRule": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "description": "Note about the rule.",
+            "type": "string"
+          },
+          "rule_type": {
+            "description": "Rule type, for example `BundleIdentifier`.",
+            "type": "string"
+          },
+          "rule_value": {
+            "description": "Value the rule matches, for example a bundle ID.",
+            "type": "string"
+          }
+        }
+      },
       "instructions_service.ProfileEvent": {
         "type": "object",
         "properties": {
@@ -34659,65 +35082,6 @@
         "type": "object",
         "additionalProperties": {
           "type": "string"
-        }
-      },
-      "instructions_service.ServiceManagementRule": {
-        "type": "object",
-        "properties": {
-          "comment": {
-            "description": "Note about the rule.",
-            "type": "string"
-          },
-          "rule_type": {
-            "description": "Rule type, for example `BundleIdentifier`.",
-            "type": "string"
-          },
-          "rule_value": {
-            "description": "Value the rule matches, for example a bundle ID.",
-            "type": "string"
-          }
-        }
-      },
-      "instructions_service.Download": {
-        "type": "object",
-        "properties": {
-          "content_type": {
-            "type": "string",
-            "example": "application/octet-stream"
-          },
-          "created": {
-            "type": "string",
-            "example": "2021-01-01T00:00:00Z"
-          },
-          "file_path": {
-            "type": "string",
-            "example": "https://example.com/path/to/zoom.pkg"
-          },
-          "filename": {
-            "type": "string",
-            "example": "zoom.pkg"
-          },
-          "id": {
-            "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
-            "type": "string",
-            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3"
-          },
-          "md5_hash": {
-            "type": "string",
-            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e"
-          },
-          "provider": {
-            "type": "string",
-            "example": "web"
-          },
-          "size": {
-            "type": "integer",
-            "example": 1337
-          },
-          "user_email": {
-            "type": "string",
-            "example": "email@addigy.com"
-          }
         }
       },
       "instructions_service.PredefinedConditions": {
@@ -34796,21 +35160,6 @@
           }
         }
       },
-      "instructions_service.RequiredArchitectureCondition": {
-        "type": "object",
-        "properties": {
-          "apple_silicon": {
-            "description": "When true, install only on Apple Silicon Macs. When false, install only on Intel Macs.",
-            "type": "boolean",
-            "example": true
-          },
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          }
-        }
-      },
       "instructions_service.AppExistsCondition": {
         "type": "object",
         "properties": {
@@ -34848,36 +35197,6 @@
           }
         }
       },
-      "instructions_service.ProcessNotRunningCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "process_name": {
-            "description": "Regular expression for a process name. The install is skipped while a running process name matches it. Required when `enabled` is true.",
-            "type": "string",
-            "example": "zoom.us"
-          }
-        }
-      },
-      "instructions_service.FileExistenceCondition": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "description": "When true, the check runs.",
-            "type": "boolean",
-            "example": true
-          },
-          "path": {
-            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
-            "type": "string",
-            "example": "/Applications/zoom.us.app.file"
-          }
-        }
-      },
       "instructions_service.OsVersionCondition": {
         "type": "object",
         "properties": {
@@ -34905,101 +35224,48 @@
           }
         }
       },
-      "smart_software.CreateSmartSoftwareRequest": {
+      "instructions_service.FileExistenceCondition": {
         "type": "object",
-        "required": [
-          "base_identifier",
-          "version"
-        ],
         "properties": {
-          "archived": {
-            "description": "When true, the item is archived.",
-            "type": "boolean",
-            "example": false
-          },
-          "base_identifier": {
-            "description": "Name shared by all versions. The item name `<base_identifier> (<version>)` must be unique in the organization (case-insensitive).",
-            "type": "string",
-            "example": "zoom.us"
-          },
-          "category": {
-            "description": "Category of the item. Defaults to `General`.",
-            "type": "string",
-            "example": "Productivity"
-          },
-          "condition": {
-            "description": "Bash script that decides, with `run_on_success`, whether the installation script runs. If neither this nor `predefined_conditions` is set, the installation script runs once per device.",
-            "type": "string",
-            "example": "ls /Applications/zoom.us.app"
-          },
-          "description": {
-            "description": "Description of the software.",
-            "type": "string",
-            "example": "Zoom is a video conferencing software"
-          },
-          "downloads": {
-            "description": "Files the device downloads before the installation script runs.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/smart_software.Download"
-            }
-          },
-          "installation_script": {
-            "description": "Bash script that installs the software. It runs in the item's folder under `/Library/Addigy/ansible/packages/`, which holds the downloads.",
-            "type": "string",
-            "example": "/bin/installer -pkg /path/to/zoom.pkg -target /"
-          },
-          "predefined_conditions": {
-            "description": "Built-in checks added to the start of the condition script.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
-              }
-            ]
-          },
-          "priority": {
-            "description": "Priority of the item. Defaults to 0.",
-            "type": "number",
-            "example": 10
-          },
-          "profiles": {
-            "description": "Privacy, service management and system extension profiles deployed with the software.",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/instructions_service.Profile"
-            }
-          },
-          "remove_script": {
-            "description": "Bash script that uninstalls the software.",
-            "type": "string",
-            "example": "rm -rf /Applications/zoom.us.app"
-          },
-          "run_on_success": {
-            "description": "True runs the installation script when the condition passes. False runs it when the condition fails.",
+          "enabled": {
+            "description": "When true, the check runs.",
             "type": "boolean",
             "example": true
           },
-          "software_icon": {
-            "description": "Icon of the item. Omit to use the default Smart Software icon.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/instructions_service.SoftwareIconRequest"
-              }
-            ]
-          },
-          "status_on_skipped": {
-            "description": "Status reported when the item is skipped: `finished` or `failed`. Defaults to `finished`.",
+          "path": {
+            "description": "Path of the file or folder on the device. Required when `enabled` is true.",
             "type": "string",
-            "enum": [
-              "finished",
-              "failed"
-            ],
-            "example": "finished"
+            "example": "/Applications/zoom.us.app.file"
+          }
+        }
+      },
+      "instructions_service.RequiredArchitectureCondition": {
+        "type": "object",
+        "properties": {
+          "apple_silicon": {
+            "description": "When true, install only on Apple Silicon Macs. When false, install only on Intel Macs.",
+            "type": "boolean",
+            "example": true
           },
-          "version": {
-            "description": "Version number of two or more dot-separated numbers, such as `1.0`.",
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "instructions_service.ProcessNotRunningCondition": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "description": "When true, the check runs.",
+            "type": "boolean",
+            "example": true
+          },
+          "process_name": {
+            "description": "Regular expression for a process name. The install is skipped while a running process name matches it. Required when `enabled` is true.",
             "type": "string",
-            "example": "1.0"
+            "example": "zoom.us"
           }
         }
       },
@@ -35013,22 +35279,156 @@
           }
         }
       },
-      "instructions_service.SoftwareIconRequest": {
+      "instructions_service.CustomSoftware": {
         "type": "object",
         "properties": {
+          "archived": {
+            "type": "boolean"
+          },
+          "base_identifier": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "downloads": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.Download"
+            }
+          },
+          "fact_identifier": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "install": {
+            "type": "boolean"
+          },
+          "installation_script": {
+            "type": "string"
+          },
+          "instruction_id": {
+            "description": "Smart Software ID of this version. Each version has its own ID.",
+            "type": "string"
+          },
+          "is_onboarding_config": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the organization that owns the item.",
+            "type": "string"
+          },
+          "os_type": {
+            "type": "string"
+          },
+          "policy_restricted": {
+            "type": "boolean"
+          },
+          "predefined_conditions": {
+            "$ref": "#/components/schemas/instructions_service.PredefinedConditions"
+          },
+          "price_per_device": {
+            "type": "number"
+          },
+          "priority": {
+            "type": "number"
+          },
+          "profiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.Profile"
+            }
+          },
+          "provider": {
+            "type": "string"
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "public_software_instruction_id": {
+            "description": "For public software, ID of the original public software item. Self Service assignments use this ID.",
+            "type": "string"
+          },
+          "remove_script": {
+            "type": "string"
+          },
+          "run_on_success": {
+            "type": "boolean"
+          },
+          "set_group_name": {
+            "type": "boolean"
+          },
+          "software_icon": {
+            "$ref": "#/components/schemas/instructions_service.Download"
+          },
+          "status_on_skipped": {
+            "type": "string"
+          },
+          "tcc_version": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "user_email": {
+            "type": "string"
+          },
+          "version": {}
+        }
+      },
+      "instructions_service.Download": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "example": "application/octet-stream"
+          },
+          "created": {
+            "type": "string",
+            "example": "2021-01-01T00:00:00Z"
+          },
+          "file_path": {
+            "type": "string",
+            "example": "https://example.com/path/to/zoom.pkg"
+          },
+          "filename": {
+            "type": "string",
+            "example": "zoom.pkg"
+          },
           "id": {
             "description": "File ID when `provider` is `cloud-storage`, or the image URL when `provider` is `web`.",
             "type": "string",
-            "example": "00000000-1111-2222-aaaa-bbbbbbbbbbbb"
+            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3"
+          },
+          "md5_hash": {
+            "type": "string",
+            "example": "5f3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e"
           },
           "provider": {
-            "description": "Source of the icon. `cloud-storage` for a file in the organization's files, or `web` for a URL. Required when `id` is set.",
             "type": "string",
-            "enum": [
-              "cloud-storage",
-              "web"
-            ],
-            "example": "cloud-storage"
+            "example": "web"
+          },
+          "size": {
+            "type": "integer",
+            "example": 1337
+          },
+          "user_email": {
+            "type": "string",
+            "example": "email@addigy.com"
           }
         }
       },
@@ -35165,20 +35565,6 @@
           }
         }
       },
-      "response_entities.PaginatedResponse-instructions_service_CustomSoftware": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/instructions_service.CustomSoftware"
-            }
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/response_entities.Metadata"
-          }
-        }
-      },
       "smart_software.SmartSoftwareQueryRequest": {
         "type": "object",
         "required": [
@@ -35269,6 +35655,36 @@
           }
         }
       },
+      "response_entities.PaginatedResponse-instructions_service_CustomSoftware": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/instructions_service.CustomSoftware"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "scripts_service.BashScriptsRequest": {
+        "type": "object",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "description": "Saved scripts to create. At least one is required.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/scripts_service.BashScript"
+            }
+          }
+        }
+      },
       "scripts_service.BashScript": {
         "type": "object",
         "required": [
@@ -35308,22 +35724,6 @@
           }
         }
       },
-      "scripts_service.BashScriptsRequest": {
-        "type": "object",
-        "required": [
-          "commands"
-        ],
-        "properties": {
-          "commands": {
-            "description": "Saved scripts to create. At least one is required.",
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "$ref": "#/components/schemas/scripts_service.BashScript"
-            }
-          }
-        }
-      },
       "scripts.UpdateScriptRequest": {
         "type": "object",
         "required": [
@@ -35357,6 +35757,74 @@
             "description": "Script text, trimmed of leading and trailing whitespace.",
             "type": "string",
             "format": "script"
+          }
+        }
+      },
+      "community.CommunityScriptsQueryRequest": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "description": "Required. Page to return, starting at 1.",
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Required. Number of items per page, from 1 to 100.",
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Search text and filters. Empty returns every community script that is not disabled.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/community.ScriptsFilter"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Required. Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "sort_fields": {
+            "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`. The last field sets the order.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "community.ScriptsFilter": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "description": "Return only these community script IDs.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "script_id_author": {
+            "description": "ID of a community script. Its author is added to `submitter_emails`.",
+            "type": "string"
+          },
+          "search_text": {
+            "description": "Words for a full-text search.",
+            "type": "string"
+          },
+          "submitter_emails": {
+            "description": "Return only scripts shared by these email addresses.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -35468,74 +35936,6 @@
           },
           "user_name": {
             "type": "string"
-          }
-        }
-      },
-      "community.CommunityScriptsQueryRequest": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "description": "Required. Page to return, starting at 1.",
-            "type": "integer",
-            "minimum": 1,
-            "example": 1
-          },
-          "per_page": {
-            "description": "Required. Number of items per page, from 1 to 100.",
-            "type": "integer",
-            "maximum": 100,
-            "minimum": 1,
-            "example": 10
-          },
-          "query": {
-            "description": "Search text and filters. Empty returns every community script that is not disabled.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/community.ScriptsFilter"
-              }
-            ]
-          },
-          "sort_direction": {
-            "description": "Required. Sort direction. One of `asc` or `desc`.",
-            "type": "string",
-            "enum": [
-              "asc",
-              "desc"
-            ]
-          },
-          "sort_fields": {
-            "description": "Fields to sort by, for example `name`, `number_of_copies` or `published_date`. The last field sets the order.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "community.ScriptsFilter": {
-        "type": "object",
-        "properties": {
-          "ids": {
-            "description": "Return only these community script IDs.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "script_id_author": {
-            "description": "ID of a community script. Its author is added to `submitter_emails`.",
-            "type": "string"
-          },
-          "search_text": {
-            "description": "Words for a full-text search.",
-            "type": "string"
-          },
-          "submitter_emails": {
-            "description": "Return only scripts shared by these email addresses.",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           }
         }
       },
@@ -35656,7 +36056,7 @@
           }
         }
       },
-      "community_service.LinuxArm": {
+      "community_service.DarwinAmd64": {
         "type": "object",
         "properties": {
           "is_supported": {
@@ -35676,7 +36076,7 @@
           }
         }
       },
-      "community_service.DarwinAmd64": {
+      "community_service.LinuxArm": {
         "type": "object",
         "properties": {
           "is_supported": {
@@ -35967,42 +36367,6 @@
           }
         }
       },
-      "device_users_service.UserName": {
-        "type": "object",
-        "properties": {
-          "family_name": {
-            "type": "string"
-          },
-          "formatted": {
-            "type": "string"
-          },
-          "given_name": {
-            "type": "string"
-          },
-          "honorific_prefix": {
-            "type": "string"
-          },
-          "honorific_suffix": {
-            "type": "string"
-          },
-          "middle_name": {
-            "type": "string"
-          }
-        }
-      },
-      "device_users_service.UserTenant": {
-        "type": "object",
-        "properties": {
-          "connection_id": {
-            "description": "External ID of the SCIM integration that synced this record.",
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "ID of the Addigy organization that the record belongs to.",
-            "type": "string"
-          }
-        }
-      },
       "device_users_service.UserEmail": {
         "type": "object",
         "properties": {
@@ -36057,37 +36421,6 @@
           }
         }
       },
-      "device_users_service.UserAddress": {
-        "type": "object",
-        "properties": {
-          "formatted": {
-            "type": "string"
-          },
-          "primary": {
-            "type": "boolean"
-          },
-          "type": {
-            "type": "string"
-          }
-        }
-      },
-      "device_users_service.UserEntitlement": {
-        "type": "object",
-        "properties": {
-          "display": {
-            "type": "string"
-          },
-          "primary": {
-            "type": "boolean"
-          },
-          "type": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          }
-        }
-      },
       "device_users_service.UserGroup": {
         "type": "object",
         "properties": {
@@ -36115,6 +36448,20 @@
             "type": "string"
           },
           "value": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserAddress": {
+        "type": "object",
+        "properties": {
+          "formatted": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "type": {
             "type": "string"
           }
         }
@@ -36163,6 +36510,59 @@
         "type": "object",
         "properties": {
           "display_name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserTenant": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "description": "External ID of the SCIM integration that synced this record.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the Addigy organization that the record belongs to.",
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserName": {
+        "type": "object",
+        "properties": {
+          "family_name": {
+            "type": "string"
+          },
+          "formatted": {
+            "type": "string"
+          },
+          "given_name": {
+            "type": "string"
+          },
+          "honorific_prefix": {
+            "type": "string"
+          },
+          "honorific_suffix": {
+            "type": "string"
+          },
+          "middle_name": {
+            "type": "string"
+          }
+        }
+      },
+      "device_users_service.UserEntitlement": {
+        "type": "object",
+        "properties": {
+          "display": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "type": {
             "type": "string"
           },
           "value": {
@@ -36662,28 +37062,6 @@
           }
         }
       },
-      "alerts_service.AlertLevelsStatsResponse": {
-        "type": "object",
-        "properties": {
-          "levels_stats": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/alerts_service.AlertLevelStat"
-            }
-          }
-        }
-      },
-      "alerts_service.AlertLevelStat": {
-        "type": "object",
-        "properties": {
-          "count": {
-            "type": "integer"
-          },
-          "level": {
-            "type": "string"
-          }
-        }
-      },
       "alert_entities.Filter": {
         "type": "object",
         "properties": {
@@ -36736,6 +37114,28 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "alerts_service.AlertLevelsStatsResponse": {
+        "type": "object",
+        "properties": {
+          "levels_stats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/alerts_service.AlertLevelStat"
+            }
+          }
+        }
+      },
+      "alerts_service.AlertLevelStat": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "string"
           }
         }
       },
@@ -36834,6 +37234,815 @@
           "user_id": {
             "description": "Email of the user who resolved the alerts, or `System` for alerts that Addigy resolved automatically.",
             "type": "string"
+          }
+        }
+      },
+      "software_updates_service.DdmInstalledSystemUpdates": {
+        "type": "object",
+        "properties": {
+          "build_version": {
+            "description": "Build version of the update that was pending when the device's OS version increased.",
+            "type": "string"
+          },
+          "created_date": {
+            "description": "Date and time the new version was recorded.",
+            "type": "string"
+          },
+          "device_uuid": {
+            "description": "UDID of the device.",
+            "type": "string"
+          },
+          "os_version": {
+            "description": "OS version of the update that was pending when the device's OS version increased.",
+            "type": "string"
+          }
+        }
+      },
+      "software_updates_service.DeviceUpdatesResponse": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/software_updates_service.DeviceOsUpdate"
+            }
+          },
+          "current": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/software_updates_service.DeviceOsUpdate"
+            }
+          },
+          "last_updated": {
+            "type": "string",
+            "example": "2026-09-10T12:00:00Z"
+          },
+          "rsr": {
+            "description": "Rapid Security Responses newer than the device's OS version.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/software_updates_service.DeviceOsUpdate"
+            }
+          }
+        }
+      },
+      "software_updates_service.DeviceOsUpdate": {
+        "type": "object",
+        "properties": {
+          "build_version": {
+            "type": "string",
+            "example": "25A362"
+          },
+          "expiration_date": {
+            "type": "string",
+            "example": "2026-12-01"
+          },
+          "posting_date": {
+            "type": "string",
+            "example": "2026-09-01"
+          },
+          "prerequisite_build": {
+            "type": "string",
+            "example": "25A362"
+          },
+          "product_version_extra": {
+            "type": "string",
+            "example": "(a)"
+          },
+          "version": {
+            "type": "string",
+            "example": "26.0.1"
+          }
+        }
+      },
+      "software_updates_service.AvailableOsUpdatesResponse": {
+        "type": "object",
+        "properties": {
+          "ios": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/software_updates_service.CatalogOsUpdate"
+            }
+          },
+          "ipados": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/software_updates_service.CatalogOsUpdate"
+            }
+          },
+          "last_updated": {
+            "type": "string",
+            "example": "2026-09-10T12:00:00Z"
+          },
+          "macos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/software_updates_service.CatalogOsUpdate"
+            }
+          },
+          "source": {
+            "type": "string",
+            "example": "apple-catalog"
+          }
+        }
+      },
+      "software_updates_service.CatalogOsUpdate": {
+        "type": "object",
+        "properties": {
+          "build": {
+            "type": "string",
+            "example": "25A362"
+          },
+          "expiration_date": {
+            "type": "string",
+            "example": "2026-12-01"
+          },
+          "posting_date": {
+            "type": "string",
+            "example": "2026-09-01"
+          },
+          "product_version": {
+            "type": "string",
+            "example": "26.0.1"
+          },
+          "supported_devices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "J132AP",
+              "J137AP"
+            ]
+          }
+        }
+      },
+      "dm_checkin_service.EffectiveSoftwareUpdateSetting": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "os_type": {
+            "type": "string",
+            "example": "macOS"
+          },
+          "policy_id": {
+            "description": "ID of the policy whose software update setting applies to the device. Omitted when no policy enables software updates for this OS.",
+            "type": "string"
+          }
+        }
+      },
+      "ddm_updates.PendingUpdatesRequest": {
+        "type": "object",
+        "required": [
+          "device_uuids"
+        ],
+        "properties": {
+          "device_uuids": {
+            "description": "UDIDs of the devices to check. From 1 to 100 values, none empty.",
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "7DA2F7D1-4C0B-5E5A-9C55-2F3B8E1A0C11"
+            ]
+          }
+        }
+      },
+      "dm_checkin_service.PendingUpdate": {
+        "type": "object",
+        "properties": {
+          "build_version": {
+            "type": "string"
+          },
+          "os_version": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "target_local_date_time": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.StatusItems": {
+        "type": "object",
+        "properties": {
+          "Errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.StatusItemError"
+            }
+          },
+          "device": {
+            "$ref": "#/components/schemas/dm_checkin_service.Device"
+          },
+          "device_name": {
+            "type": "string"
+          },
+          "diskmanagement": {
+            "$ref": "#/components/schemas/dm_checkin_service.DiskManagement"
+          },
+          "management": {
+            "$ref": "#/components/schemas/dm_checkin_service.Management"
+          },
+          "mdm": {
+            "$ref": "#/components/schemas/dm_checkin_service.Mdm"
+          },
+          "org_id": {
+            "description": "ID of the organization that the device belongs to.",
+            "type": "string"
+          },
+          "package": {
+            "$ref": "#/components/schemas/dm_checkin_service.Package"
+          },
+          "passcode": {
+            "$ref": "#/components/schemas/dm_checkin_service.PasscodeStatusItem"
+          },
+          "security": {
+            "$ref": "#/components/schemas/dm_checkin_service.Security"
+          },
+          "services": {
+            "$ref": "#/components/schemas/dm_checkin_service.Services"
+          },
+          "softwareupdate": {
+            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdateStatusItem"
+          },
+          "udid": {
+            "description": "UDID of the device that sent the status report.",
+            "type": "string"
+          },
+          "user_id": {
+            "description": "MDM user ID of the device user whose user channel sent the report. Empty for a report from the device channel.",
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Mdm": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.MdmApp"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.MdmApp": {
+        "type": "object",
+        "properties": {
+          "external-version-id": {
+            "description": "External version ID of the app, as the device reports it.",
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "removed": {
+            "type": "boolean"
+          },
+          "short-version": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Package": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.PackageStatusItem"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.PackageStatusItem": {
+        "type": "object",
+        "properties": {
+          "declaration-identifier": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.StatusErrorReason"
+            }
+          },
+          "removed": {
+            "type": "boolean"
+          },
+          "state": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.StatusErrorReason": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "dm_checkin_service.StatusItemError": {
+        "type": "object",
+        "properties": {
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.StatusErrorReason"
+            }
+          },
+          "statusItem": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Device": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "$ref": "#/components/schemas/dm_checkin_service.Identifier"
+          },
+          "model": {
+            "$ref": "#/components/schemas/dm_checkin_service.Model"
+          },
+          "operating-system": {
+            "$ref": "#/components/schemas/dm_checkin_service.OperatingSystem"
+          },
+          "power": {
+            "$ref": "#/components/schemas/dm_checkin_service.Power"
+          }
+        }
+      },
+      "dm_checkin_service.Model": {
+        "type": "object",
+        "properties": {
+          "family": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "marketing-name": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.OperatingSystem": {
+        "type": "object",
+        "properties": {
+          "build-version": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Power": {
+        "type": "object",
+        "properties": {
+          "battery-health": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Identifier": {
+        "type": "object",
+        "properties": {
+          "serial-number": {
+            "type": "string"
+          },
+          "udid": {
+            "description": "UDID of the device, as the device reports it.",
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Security": {
+        "type": "object",
+        "properties": {
+          "certificate": {
+            "$ref": "#/components/schemas/dm_checkin_service.Certificate"
+          }
+        }
+      },
+      "dm_checkin_service.Certificate": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.SecurityCertificateList"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.SecurityCertificateList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string"
+          },
+          "declaration-identifier": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "is-identity": {
+            "type": "boolean"
+          },
+          "removed": {
+            "type": "boolean"
+          },
+          "subject-summary": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.DiskManagement": {
+        "type": "object",
+        "properties": {
+          "filevault": {
+            "$ref": "#/components/schemas/dm_checkin_service.FileVault"
+          }
+        }
+      },
+      "dm_checkin_service.FileVault": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dm_checkin_service.Management": {
+        "type": "object",
+        "properties": {
+          "client-capabilities": {
+            "$ref": "#/components/schemas/dm_checkin_service.ClientCapabilities"
+          },
+          "declarations": {
+            "$ref": "#/components/schemas/dm_checkin_service.ManagementDeclarations"
+          }
+        }
+      },
+      "dm_checkin_service.ManagementDeclarations": {
+        "type": "object",
+        "properties": {
+          "activations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.ManagementDeclaration"
+            }
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.ManagementDeclaration"
+            }
+          },
+          "configurations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.ManagementDeclaration"
+            }
+          },
+          "management": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.ManagementDeclaration"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.ManagementDeclaration": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "declaration_type": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.Reason"
+            }
+          },
+          "server-token": {
+            "type": "string"
+          },
+          "valid": {
+            "description": "Validity of the declaration, as the device reports it. Any value other than `valid` means the device found it invalid.",
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Reason": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "dm_checkin_service.ClientCapabilities": {
+        "type": "object",
+        "properties": {
+          "supported-features": {
+            "$ref": "#/components/schemas/dm_checkin_service.SupportedFeatures"
+          },
+          "supported-payloads": {
+            "$ref": "#/components/schemas/dm_checkin_service.SupportedPayloads"
+          },
+          "supported-versions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.SupportedFeatures": {
+        "type": "object"
+      },
+      "dm_checkin_service.SupportedPayloads": {
+        "type": "object",
+        "properties": {
+          "declarations": {
+            "$ref": "#/components/schemas/dm_checkin_service.ClientSupportedDeclarations"
+          },
+          "status-items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.ClientSupportedDeclarations": {
+        "type": "object",
+        "properties": {
+          "activations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "configurations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "management": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.PasscodeStatusItem": {
+        "type": "object",
+        "properties": {
+          "is-compliant": {
+            "type": "boolean"
+          },
+          "is-present": {
+            "type": "boolean"
+          }
+        }
+      },
+      "dm_checkin_service.SoftwareUpdateStatusItem": {
+        "type": "object",
+        "properties": {
+          "beta-enrollment": {
+            "type": "string"
+          },
+          "failure-reason": {
+            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdateFailureReason"
+          },
+          "install-reason": {
+            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdateInstallReason"
+          },
+          "install-state": {
+            "type": "string"
+          },
+          "pending-version": {
+            "$ref": "#/components/schemas/dm_checkin_service.SoftwareUpdatePendingVersion"
+          }
+        }
+      },
+      "dm_checkin_service.SoftwareUpdateFailureReason": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.SoftwareUpdateInstallReason": {
+        "type": "object",
+        "properties": {
+          "declaration-id": {
+            "description": "Identifier of the declaration that caused the software update.",
+            "type": "string"
+          },
+          "reason": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.SoftwareUpdatePendingVersion": {
+        "type": "object",
+        "properties": {
+          "build-version": {
+            "type": "string"
+          },
+          "os-version": {
+            "type": "string"
+          },
+          "softwareupdate.target-local-date-time": {
+            "type": "string"
+          },
+          "target-local-date-time": {
+            "type": "string"
+          }
+        }
+      },
+      "dm_checkin_service.Services": {
+        "type": "object",
+        "properties": {
+          "background-task": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/dm_checkin_service.BackgroundTask"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.BackgroundTask": {
+        "type": "object",
+        "properties": {
+          "code-signature": {
+            "type": "string"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "launchd": {
+            "$ref": "#/components/schemas/dm_checkin_service.Launchd"
+          },
+          "path": {
+            "type": "string"
+          },
+          "removed": {
+            "type": "boolean"
+          },
+          "state": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "uid": {
+            "description": "Numeric user ID of the background task, as the device reports it.",
+            "type": "integer"
+          }
+        }
+      },
+      "dm_checkin_service.Launchd": {
+        "type": "object",
+        "properties": {
+          "checksum": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "program": {
+            "type": "string"
+          },
+          "program-arguments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "dm_checkin_service.DeviceStatusesRequest": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "description": "Cursor for the next page, from the `X-Next-After` header of the previous response.",
+            "type": "string"
+          },
+          "includeUserChannel": {
+            "description": "Whether to also return user-channel entries, which have a `user_id`. Defaults to `false`.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Maximum number of status reports per page, 1 to 2000. Defaults to `500`.",
+            "type": "integer",
+            "maximum": 2000,
+            "minimum": 1,
+            "example": 500
+          },
+          "policyIds": {
+            "description": "Policy IDs whose devices to return. Used only when `udids` is empty.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "statuses": {
+            "description": "Status sections to include, such as `device` or `softwareUpdate`.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "udids": {
+            "description": "UDIDs of the devices to return. Takes precedence over `policyIds`.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       }
