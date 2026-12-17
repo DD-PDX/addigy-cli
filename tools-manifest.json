@@ -6028,6 +6028,371 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "o_policies_rules",
+      "description": "List all automatic policy assignment rules. Required: organization_id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/policies/rules/",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_assign-os-user",
+      "description": "Assign an OS user to a policy. Required: organization_id, policy_id, asset_id.",
+      "method": "POST",
+      "path": "/o/{organization_id}/policies/{policy_id}/os-users/{asset_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "location": "path",
+          "description": "Policy id",
+          "required": true
+        },
+        {
+          "name": "asset_id",
+          "type": "string",
+          "location": "path",
+          "description": "Asset id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_unassign-os-user",
+      "description": "Unassign an OS user from a policy. Required: organization_id, policy_id, asset_id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/policies/{policy_id}/os-users/{asset_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "location": "path",
+          "description": "Policy id",
+          "required": true
+        },
+        {
+          "name": "asset_id",
+          "type": "string",
+          "location": "path",
+          "description": "Asset id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_assign-smart-software",
+      "description": "Assign a Smart Software version to a policy. Required: organization_id, policy_id, asset_id.",
+      "method": "POST",
+      "path": "/o/{organization_id}/policies/{policy_id}/smart-software/{asset_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "location": "path",
+          "description": "Policy id",
+          "required": true
+        },
+        {
+          "name": "asset_id",
+          "type": "string",
+          "location": "path",
+          "description": "Asset id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_unassign-smart-software",
+      "description": "Unassign a Smart Software version from a policy. Required: organization_id, policy_id, asset_id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/policies/{policy_id}/smart-software/{asset_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "location": "path",
+          "description": "Policy id",
+          "required": true
+        },
+        {
+          "name": "asset_id",
+          "type": "string",
+          "location": "path",
+          "description": "Asset id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_prebuilt-apps_create",
+      "description": "Add a Prebuilt App to a policy. Required: organization_id, enforcement_days, policy_id, prebuilt_app_id, prebuilt_app_version_id, provider. Optional: auto_update, run_removal_script, update_only.",
+      "method": "POST",
+      "path": "/o/{organization_id}/policies/prebuilt-apps/configurations",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "auto_update",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the configuration moves to new versions of the app"
+        },
+        {
+          "name": "enforcement_days",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of days, from 0 to 14, that users can defer the install",
+          "required": true
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the policy to add the app to",
+          "required": true
+        },
+        {
+          "name": "prebuilt_app_id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the Prebuilt App that `prebuilt_app_version_id` belongs to",
+          "required": true
+        },
+        {
+          "name": "prebuilt_app_version_id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the version to install, for example the app's `latest_id`",
+          "required": true
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "location": "body",
+          "description": "`prebuilt-app` installs the app through the policy",
+          "required": true
+        },
+        {
+          "name": "run_removal_script",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app's remove script runs on the devices when the app leaves the policy"
+        },
+        {
+          "name": "update_only",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, devices only update the app where it is already installed"
+        }
+      ]
+    },
+    {
+      "name": "o_policies_prebuilt-apps_get",
+      "description": "Get one Prebuilt App configuration. Required: organization_id, id.",
+      "method": "GET",
+      "path": "/o/{organization_id}/policies/prebuilt-apps/configurations/{id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_policies_prebuilt-apps_update",
+      "description": "Update a Prebuilt App configuration. Required: organization_id, id. Optional: assist_onboarding, auto_update, enforcement_days, prebuilt_app_version_id, run_removal_script, update_only.",
+      "method": "PUT",
+      "path": "/o/{organization_id}/policies/prebuilt-apps/configurations/{id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        },
+        {
+          "name": "assist_onboarding",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app is part of Assist onboarding"
+        },
+        {
+          "name": "auto_update",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the configuration moves to new versions of the app"
+        },
+        {
+          "name": "enforcement_days",
+          "type": "integer",
+          "location": "body",
+          "description": "Number of days, from 0 to 14, that users can defer the install"
+        },
+        {
+          "name": "prebuilt_app_version_id",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the new version"
+        },
+        {
+          "name": "run_removal_script",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, the app's remove script runs on the devices when the app leaves the policy"
+        },
+        {
+          "name": "update_only",
+          "type": "boolean",
+          "location": "body",
+          "description": "When true, devices only update the app where it is already installed"
+        }
+      ]
+    },
+    {
+      "name": "o_policies_prebuilt-apps_delete",
+      "description": "Remove a Prebuilt App from a policy. Required: organization_id, id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/policies/prebuilt-apps/configurations/{id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "oa_policies_prebuilt-apps-query",
+      "description": "List the catalog apps assigned to policies. Required: page, per_page, sort_direction, sort_field. Optional: query.",
+      "method": "POST",
+      "path": "/oa/policies/prebuilt-apps/configurations/query",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "body",
+          "description": "Page number, starting at 1",
+          "required": true
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "location": "body",
+          "description": "Configurations per page, from 1 to 100",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "location": "body",
+          "description": "Filters for the configurations to return"
+        },
+        {
+          "name": "sort_direction",
+          "type": "string",
+          "location": "body",
+          "description": "Sort direction",
+          "required": true
+        },
+        {
+          "name": "sort_field",
+          "type": "string",
+          "location": "body",
+          "description": "Field to sort by",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "o_os-users_delete",
+      "description": "Delete an OS user. Required: organization_id, asset_id. Destructive.",
+      "method": "DELETE",
+      "path": "/o/{organization_id}/os-users/{asset_id}",
+      "params": [
+        {
+          "name": "organization_id",
+          "type": "string",
+          "location": "path",
+          "description": "Organization id",
+          "required": true
+        },
+        {
+          "name": "asset_id",
+          "type": "string",
+          "location": "path",
+          "description": "Asset id",
+          "required": true
+        }
+      ]
     }
   ]
 }

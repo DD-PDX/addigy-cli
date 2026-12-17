@@ -12799,6 +12799,777 @@
           }
         ]
       }
+    },
+    "/o/{organization_id}/policies/rules": {
+      "get": {
+        "summary": "List all automatic policy assignment rules",
+        "description": "Lists every automatic policy assignment rule in the organization. A rule with auto-remove appears twice: once as an assign rule and once as a remove rule. <br><b>Permission Required:</b> Automatic Policy Assignments.",
+        "operationId": "GetPolicyAssignmentRules",
+        "tags": [
+          "policy rules"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/correlation_engine.Rule"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/policies/{policy_id}/os-users/{asset_id}": {
+      "post": {
+        "summary": "Assign an OS user to a policy",
+        "description": "Assigns an OS user, a local macOS user account defined in the Addigy catalog, to a policy. <br><b>Permission Required:</b> Add asset to policy.",
+        "operationId": "AssignOSUserToPolicy",
+        "tags": [
+          "os-users"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asset_id",
+            "in": "path",
+            "required": true,
+            "description": "ID of the OS user in the Addigy catalog",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "policy_id",
+            "in": "path",
+            "required": true,
+            "description": "ID of the policy to add the OS user to",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Unassign an OS user from a policy",
+        "description": "Unassigns an OS user, a local macOS user account defined in the Addigy catalog, from one policy. The OS user stays in the catalog and in its other policies. <br><b>Permission Required:</b> Remove asset from policy.",
+        "operationId": "UnassignOSUserFromPolicy",
+        "tags": [
+          "os-users"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asset_id",
+            "in": "path",
+            "required": true,
+            "description": "ID of the OS user in the Addigy catalog",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "policy_id",
+            "in": "path",
+            "required": true,
+            "description": "ID of the policy to remove the OS user from",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/policies/{policy_id}/smart-software/{asset_id}": {
+      "post": {
+        "summary": "Assign a Smart Software version to a policy",
+        "description": "Assigns one version of a Smart Software item to a policy, so that devices in the policy deploy it. Assigning a new version does not unassign the previous one. <br><b>Permission Required:</b> Add asset to policy.",
+        "operationId": "AssignSmartSoftwareToPolicy",
+        "tags": [
+          "smart software"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "policy_id",
+            "in": "path",
+            "required": true,
+            "description": "Policy ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asset_id",
+            "in": "path",
+            "required": true,
+            "description": "Smart Software ID of the version to assign",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Unassign a Smart Software version from a policy",
+        "description": "Unassigns one version of a Smart Software item from a policy and removes it from the policy's Self Service software. If the version is not assigned to the policy, nothing changes. <br><b>Permission Required:</b> Remove asset from policy.",
+        "operationId": "UnassignSmartSoftwareFromPolicy",
+        "tags": [
+          "smart software"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "policy_id",
+            "in": "path",
+            "required": true,
+            "description": "Policy ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asset_id",
+            "in": "path",
+            "required": true,
+            "description": "Smart Software ID of the version to remove",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/policies/prebuilt-apps/configurations": {
+      "post": {
+        "summary": "Add a Prebuilt App to a policy",
+        "description": "Adds a Prebuilt App version to a policy, so the policy's devices install it. With `provider` set to `prebuilt-app-self-service`, the app is offered in Self Service instead and must use the app's latest version. <br><b>Permission Required:</b> Add asset to policy.",
+        "operationId": "CreatePolicyPrebuiltAppConfiguration",
+        "tags": [
+          "policy prebuilt-app configurations"
+        ],
+        "requestBody": {
+          "description": "Request for Creating a Prebuilt App Configuration",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/policy_prebuilt_app_configurations.CreateConfigurationRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/policy_service.PbaConfiguration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/policies/prebuilt-apps/configurations/{id}": {
+      "get": {
+        "summary": "Get one Prebuilt App configuration",
+        "description": "Returns one Prebuilt App configuration by its ID: the policy, the Prebuilt App and version it installs, and its install options. <br><b>Permission Required:</b> View Prebuilt Apps.",
+        "operationId": "GetPolicyPrebuiltAppConfiguration",
+        "tags": [
+          "policy prebuilt-app configurations"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Prebuilt App configuration ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/policy_service.PbaConfiguration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "Update a Prebuilt App configuration",
+        "description": "Updates a policy's Prebuilt App configuration. Send only the fields to change. Self Service configurations, where `provider` is `prebuilt-app-self-service`, cannot be changed and return 400. <br><b>Permission Required:</b> Edit Prebuilt Apps.",
+        "operationId": "UpdatePolicyPrebuiltAppConfiguration",
+        "tags": [
+          "policy prebuilt-app configurations"
+        ],
+        "requestBody": {
+          "description": "Request for updating a Prebuilt App Configuration",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/policy_prebuilt_app_configurations.UpdateConfigurationRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Prebuilt App configuration ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/policy_service.PbaConfiguration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Remove a Prebuilt App from a policy",
+        "description": "Removes a Prebuilt App from a policy by deleting its configuration. When the configuration has `run_removal_script` true, the app's removal script runs on the policy's devices. <br><b>Permission Required:</b> Remove asset from policy.",
+        "operationId": "DeletePolicyPrebuiltAppConfiguration",
+        "tags": [
+          "policy prebuilt-app configurations"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Prebuilt App configuration ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/oa/policies/prebuilt-apps/configurations/query": {
+      "post": {
+        "summary": "List the catalog apps assigned to policies",
+        "description": "Lists the Prebuilt Apps assigned to policies and the configuration of each catalog software assignment. Filter with `query.policy_ids` to list the software assigned to one policy. <br><b>Permission Required:</b> View Prebuilt Apps.",
+        "operationId": "GetPolicyPrebuiltAppConfigurations",
+        "tags": [
+          "policy prebuilt-app configurations"
+        ],
+        "requestBody": {
+          "description": "Request for querying Prebuilt App Configurations",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/policy_prebuilt_app_configurations.QueryConfigurationsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.PaginatedResponse-policy_service_PbaConfiguration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/o/{organization_id}/os-users/{asset_id}": {
+      "delete": {
+        "summary": "Delete an OS user",
+        "description": "Deletes an OS user, a local macOS user account defined in the Addigy catalog, and removes it from every policy it is assigned to. <br><b>Permission Required:</b> Delete OS Users.",
+        "operationId": "DeleteOSUser",
+        "tags": [
+          "os-users"
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "description": "Organization ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asset_id",
+            "in": "path",
+            "required": true,
+            "description": "ID of the OS user in the Addigy catalog",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/response_entities.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -31030,35 +31801,6 @@
           }
         }
       },
-      "scripts_service.Command": {
-        "type": "object",
-        "properties": {
-          "action_id": {
-            "description": "Action ID of the command on this device.",
-            "type": "string"
-          },
-          "agent_id": {
-            "description": "Agent ID of the device the command was sent to.",
-            "type": "string"
-          },
-          "command": {
-            "description": "Command or script that was sent.",
-            "type": "string"
-          },
-          "job_id": {
-            "description": "ID shared by all the commands sent in one request.",
-            "type": "string"
-          },
-          "organization_id": {
-            "description": "Organization ID.",
-            "type": "string"
-          },
-          "status": {
-            "description": "Status when the command was queued. Always `pending`.",
-            "type": "string"
-          }
-        }
-      },
       "scripts_service.DevicesRunCommandRequest": {
         "type": "object",
         "required": [
@@ -31086,6 +31828,35 @@
           "run_as_client": {
             "description": "If true, the command is sent as a client command. Defaults to false.",
             "type": "boolean"
+          }
+        }
+      },
+      "scripts_service.Command": {
+        "type": "object",
+        "properties": {
+          "action_id": {
+            "description": "Action ID of the command on this device.",
+            "type": "string"
+          },
+          "agent_id": {
+            "description": "Agent ID of the device the command was sent to.",
+            "type": "string"
+          },
+          "command": {
+            "description": "Command or script that was sent.",
+            "type": "string"
+          },
+          "job_id": {
+            "description": "ID shared by all the commands sent in one request.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "Organization ID.",
+            "type": "string"
+          },
+          "status": {
+            "description": "Status when the command was queued. Always `pending`.",
+            "type": "string"
           }
         }
       },
@@ -31247,6 +32018,317 @@
           "parent_id": {
             "description": "For a policy, the ID of its parent policy.",
             "type": "string"
+          }
+        }
+      },
+      "correlation_engine.Rule": {
+        "type": "object",
+        "properties": {
+          "created": {
+            "description": "Date and time the rule was last saved.",
+            "type": "string"
+          },
+          "disabled": {
+            "description": "Whether the rule is disabled.",
+            "type": "boolean"
+          },
+          "rule_id": {
+            "description": "ID of the rule.",
+            "type": "string"
+          },
+          "script": {
+            "description": "Script of the rule, with its condition and the actions it runs.",
+            "type": "string"
+          }
+        }
+      },
+      "policy_service.PbaConfiguration": {
+        "type": "object",
+        "properties": {
+          "assist_onboarding": {
+            "description": "True when the app is part of Assist onboarding.",
+            "type": "boolean"
+          },
+          "auto_update": {
+            "description": "True when the configuration moves to new versions of the app. False pins the version.",
+            "type": "boolean"
+          },
+          "enforcement_days": {
+            "description": "Number of days users can defer the install after the version is set.",
+            "type": "integer"
+          },
+          "id": {
+            "description": "Prebuilt App configuration ID.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the organization that owns the configuration.",
+            "type": "string"
+          },
+          "policy_id": {
+            "description": "ID of the policy that has the app.",
+            "type": "string"
+          },
+          "prebuilt_app_id": {
+            "description": "Prebuilt App ID.",
+            "type": "string"
+          },
+          "prebuilt_app_version_id": {
+            "description": "ID of the Prebuilt App version that the configuration uses.",
+            "type": "string"
+          },
+          "provider": {
+            "description": "Kind of configuration, such as `prebuilt-app` for a policy install or `prebuilt-app-self-service` for a Self Service app.",
+            "type": "string"
+          },
+          "run_removal_script": {
+            "description": "True when the app's removal script runs on devices when the app is removed from the policy.",
+            "type": "boolean"
+          },
+          "update_only": {
+            "description": "True when devices update the app only where it is already installed. Applies only when the app version has an `app_path`.",
+            "type": "boolean"
+          },
+          "version_set_date": {
+            "description": "Unix time, in seconds, when the current version was set.",
+            "type": "integer"
+          }
+        }
+      },
+      "policy_prebuilt_app_configurations.CreateConfigurationRequest": {
+        "type": "object",
+        "required": [
+          "enforcement_days",
+          "policy_id",
+          "prebuilt_app_id",
+          "prebuilt_app_version_id",
+          "provider"
+        ],
+        "properties": {
+          "auto_update": {
+            "description": "When true, the configuration moves to new versions of the app. Must be true for Self Service.",
+            "type": "boolean",
+            "default": true
+          },
+          "enforcement_days": {
+            "description": "Number of days, from 0 to 14, that users can defer the install. Must be 0 for Self Service.",
+            "type": "integer",
+            "default": 14,
+            "maximum": 14,
+            "minimum": 0
+          },
+          "policy_id": {
+            "description": "ID of the policy to add the app to.",
+            "type": "string"
+          },
+          "prebuilt_app_id": {
+            "description": "ID of the Prebuilt App that `prebuilt_app_version_id` belongs to.",
+            "type": "string"
+          },
+          "prebuilt_app_version_id": {
+            "description": "ID of the version to install, for example the app's `latest_id`.",
+            "type": "string"
+          },
+          "provider": {
+            "description": "`prebuilt-app` installs the app through the policy. `prebuilt-app-self-service` offers it in Self Service.",
+            "type": "string",
+            "enum": [
+              "prebuilt-app",
+              "prebuilt-app-self-service"
+            ]
+          },
+          "run_removal_script": {
+            "description": "When true, the app's remove script runs on the devices when the app leaves the policy. Always treated as true for a version that forces its remove script.",
+            "type": "boolean",
+            "default": false
+          },
+          "update_only": {
+            "description": "When true, devices only update the app where it is already installed. Must be false for Self Service.",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "policy_prebuilt_app_configurations.UpdateConfigurationRequest": {
+        "type": "object",
+        "properties": {
+          "assist_onboarding": {
+            "description": "When true, the app is part of Assist onboarding.",
+            "type": "boolean"
+          },
+          "auto_update": {
+            "description": "When true, the configuration moves to new versions of the app.",
+            "type": "boolean"
+          },
+          "enforcement_days": {
+            "description": "Number of days, from 0 to 14, that users can defer the install.",
+            "type": "integer",
+            "maximum": 14,
+            "minimum": 0
+          },
+          "prebuilt_app_version_id": {
+            "description": "ID of the new version. Must be a version of the same app.",
+            "type": "string"
+          },
+          "run_removal_script": {
+            "description": "When true, the app's remove script runs on the devices when the app leaves the policy. Setting it to false for a version that forces its remove script returns 400.",
+            "type": "boolean"
+          },
+          "update_only": {
+            "description": "When true, devices only update the app where it is already installed.",
+            "type": "boolean"
+          }
+        }
+      },
+      "policy_prebuilt_app_configurations.QueryConfigurationsRequest": {
+        "type": "object",
+        "required": [
+          "page",
+          "per_page",
+          "sort_direction",
+          "sort_field"
+        ],
+        "properties": {
+          "page": {
+            "description": "Page number, starting at 1.",
+            "type": "integer",
+            "default": 1,
+            "minimum": 1,
+            "example": 1
+          },
+          "per_page": {
+            "description": "Configurations per page, from 1 to 100.",
+            "type": "integer",
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "example": 10
+          },
+          "query": {
+            "description": "Filters for the configurations to return.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/policy_prebuilt_app_configurations.QueryConfigurationsFilter"
+              }
+            ]
+          },
+          "sort_direction": {
+            "description": "Sort direction. One of `asc` or `desc`.",
+            "type": "string",
+            "default": "asc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "example": "asc"
+          },
+          "sort_field": {
+            "description": "Field to sort by. One of `id`, `policy_id`, `prebuilt_app_id` or `prebuilt_app_version_id`.",
+            "type": "string",
+            "default": "id",
+            "enum": [
+              "id",
+              "policy_id",
+              "prebuilt_app_id",
+              "prebuilt_app_version_id"
+            ],
+            "example": "id"
+          }
+        }
+      },
+      "policy_prebuilt_app_configurations.QueryConfigurationsFilter": {
+        "type": "object",
+        "properties": {
+          "assist_onboarding": {
+            "description": "Return only configurations with this `assist_onboarding` value.",
+            "type": "boolean"
+          },
+          "auto_update": {
+            "description": "Return only configurations with this `auto_update` value.",
+            "type": "boolean"
+          },
+          "ids": {
+            "description": "Return only these configuration IDs.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "policy_ids": {
+            "description": "Return only configurations of these policies, by policy ID.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "prebuilt_app_ids": {
+            "description": "Return only configurations of these Prebuilt Apps, by app ID.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "prebuilt_app_version_ids": {
+            "description": "Return only configurations of these Prebuilt App versions.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "provider": {
+            "description": "`prebuilt-app` returns only policy installs. `prebuilt-app-self-service` returns only Self Service apps.",
+            "type": "string",
+            "enum": [
+              "prebuilt-app",
+              "prebuilt-app-self-service"
+            ]
+          },
+          "update_only": {
+            "description": "Return only configurations with this `update_only` value.",
+            "type": "boolean"
+          }
+        }
+      },
+      "response_entities.PaginatedResponse-policy_service_PbaConfiguration": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/policy_service.PbaConfiguration"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/response_entities.Metadata"
+          }
+        }
+      },
+      "response_entities.Metadata": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "example": 1
+          },
+          "page_count": {
+            "type": "integer",
+            "example": 10
+          },
+          "per_page": {
+            "type": "integer",
+            "example": 10
+          },
+          "result_count": {
+            "type": "integer",
+            "example": 10
+          },
+          "total": {
+            "type": "integer",
+            "example": 100
           }
         }
       }
