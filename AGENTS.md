@@ -58,16 +58,33 @@ addigy-cli <command> --yes --agent     # only once target + args + effects are c
 ```
 
 Never run device-impacting commands (erase, lock, restart, MDM command push) unless
-the user has explicitly asked for that specific action on that specific device.
+the user has explicitly asked for that specific action on that specific device. That
+includes everything under `mdm device` (`erase`, `lock`, `shutdown`, `lost-mode-*`,
+`clear-passcode`, `rotate-filevault-key`, ...) and `mdm settings`, plus
+`o devices delete`, which also deletes the Mac's escrowed FileVault keys. After an
+`mdm device erase`, confirm the device actually wiped: Addigy can acknowledge an erase
+that never runs.
 
 ## Know the limits
 
-The Addigy v2 API has **no flat list endpoints for devices, policies, or Smart
-Software**, so the local mirror (`sync`) does not contain them. Compound commands that
-read device/policy data (`compliance`, `devices stale`, `fleet-summary`,
-`policy-coverage`, `rollout`) can return empty until that data is present. See the
-**Known limitations** section of `README.md`. For install, auth, and examples, read
-`README.md` and `SKILL.md`.
+Compound commands (`compliance`, `devices stale`, `fleet-summary`,
+`policy-coverage`, `rollout`) read the local mirror, so run `addigy-cli sync` first.
+`sync` pages Addigy's search endpoints for devices, policies, Smart Software, scripts
+and more, but it does not mirror per-device Smart Software install state (`rollout` is
+incomplete) and never deletes rows removed upstream. For a live read, call the search
+commands directly:
+
+```bash
+addigy-cli devices --agent                    # device search (POST /devices)
+addigy-cli oa create-policies --agent         # policies
+addigy-cli oa smart-software query --agent    # Smart Software items
+```
+
+Some generated commands call endpoints Addigy has since removed (for example bare
+`addigy-cli o`, `oa create-prebuiltapps`, the `maintenance ... staged` commands). Check
+`docs/endpoint-gap-closure-2026-12-16.md` before relying on one, and prefer its listed
+replacement. See the **Known limitations** section of `README.md`. For install, auth,
+and examples, read `README.md` and `SKILL.md`.
 
 ## Hit a problem? Open an issue or a PR 🛠️
 
@@ -107,7 +124,17 @@ gh pr create --repo joelcodess/addigy-cli --fill
 ```
 
 Good first-PR targets: a wrong/dropped request parameter, a command whose `--help` or
-example is inaccurate, a missing flag, or a doc fix. Keep the change focused and include
+example is inaccurate, a missing flag, or a doc fix.
+
+**Adding a missing endpoint:** check first that no existing command already calls the
+same operation at another path (Addigy often has an older path and an org-scoped
+`/o/{org}/...` twin). Then add an `endpointDef` to the matching
+`internal/cli/endpoints_<area>.go` table (`endpoint_defs.go` turns it into a command),
+the operation to `spec.json`, a tool to `tools-manifest.json`, and an entry to
+`internal/mcp/code_orch_added.go`. `TestEndpointSmoke`, `TestManifestCoverage` and
+`TestEndpointDefsWellFormed` fail until all of these agree. Set `ReadOnly` only for pure
+reads; a read POST that does not end in `/query` must also be added to the client's
+read-only allowlist. Set `Sensitive` for reads that return secrets or personal data. Keep the change focused and include
 a test that fails before and passes after.
 
 **Security issues** (anything involving the API key or credential handling) must NOT go

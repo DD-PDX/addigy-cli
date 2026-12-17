@@ -4,9 +4,9 @@
 
 > _Unofficial / community project. Not affiliated with or endorsed by Addigy, Inc. "Addigy" is a trademark of its respective owner._
 
-Addigy's REST API is rate-limited to 1,000 requests per 10 seconds. This CLI mirrors the API's list resources — custom facts, MDM profiles and configuration definitions, monitoring alerts, OmniAgent benchmarks and compliance rules, static fields, and system updates — into local SQLite so repeated lookups run as one local query instead of paging the live API. Every spec endpoint is a typed Cobra command with `--json`, `--select`, `--csv`, `--dry-run`, and typed exit codes; agents pipe the output to jq without any HTML-scraping detour. Live writes are guarded by a confirmation prompt (bypass with `--yes`/`--agent`).
+Addigy's REST API is rate-limited to 1,000 requests per 10 seconds. This CLI mirrors devices, policies and policy rules, Smart Software, scripts, variables, webhooks, maintenance, benchmarks and compliance rules, custom facts, MDM profiles and configuration definitions, monitoring alerts, static fields, and system updates and their settings into local SQLite so repeated lookups run as one local query instead of paging the live API. Every spec endpoint is a typed Cobra command with `--json`, `--select`, `--csv`, `--dry-run`, and typed exit codes; agents pipe the output to jq without any HTML-scraping detour. Live writes are guarded by a confirmation prompt (bypass with `--yes`/`--agent`).
 
-> **Compound device/policy commands** (`compliance`, `devices stale`, `fleet-summary`, `policy-coverage`, `rollout`) read from the mirror. The Addigy v2 API exposes devices via a query endpoint (`POST /devices`) rather than a bulk list, and has no Smart Software list endpoint, so these commands can return empty until device/policy data is present in the mirror — see [Known limitations](#known-limitations).
+> **Compound device/policy commands** (`compliance`, `devices stale`, `fleet-summary`, `policy-coverage`, `rollout`) read from the mirror, so run `addigy-cli sync` first. Devices, policies and Smart Software come from paged search endpoints (`POST /devices`, `/oa/policies/query`, `/oa/smart-software/query`). `rollout` still lacks per-device install state — see [Known limitations](#known-limitations).
 
 ## Install
 
@@ -38,7 +38,7 @@ The CLI defaults to the production host `https://api.addigy.com` (API base path 
 addigy-cli doctor
 
 
-# Mirror devices, policies, facts, smart software, and applications into local SQLite. ~30s for a 1k-device fleet.
+# Mirror devices, policies, Smart Software, scripts, facts and more into local SQLite.
 addigy-cli sync --full
 
 
@@ -346,6 +346,245 @@ Manage users
 - **`addigy-cli users delete`** - Deletes a user from the organization. <br><b>Permission Required: </b>Remove User.
 - **`addigy-cli users update`** - Update a user. <br><b>Permission Required: </b>Edit User.
 
+### Commands added from the live spec
+
+These commands cover public Addigy v2 endpoints the original generator dropped. They are
+defined in `internal/cli/endpoints_<area>.go`; see
+[`docs/endpoint-gap-closure-2026-12-16.md`](docs/endpoint-gap-closure-2026-12-16.md) for the
+method and path behind each one. Writes ask for confirmation (or `--yes`) like every other write.
+
+**`configuration`**
+
+- **`addigy-cli configuration whoami`** - Get the organization and name of the calling API key
+
+**`events`**
+
+- **`addigy-cli events query`** - Get system events
+
+**`managed-app-configurations`**
+
+- **`addigy-cli managed-app-configurations assign`** - Assign or unassign a managed app configuration
+- **`addigy-cli managed-app-configurations search`** - List the managed app configurations of a location
+
+**`mdm device`**
+
+- **`addigy-cli mdm device airplay-start`** - Start AirPlay screen mirroring
+- **`addigy-cli mdm device airplay-stop`** - Stop AirPlay screen mirroring
+- **`addigy-cli mdm device clear-passcode`** - Clear the passcode of an iPhone or iPad
+- **`addigy-cli mdm device clear-restrictions-password`** - Clear the restrictions passcode of an iPhone or iPad
+- **`addigy-cli mdm device erase`** - Erases an MDM device
+- **`addigy-cli mdm device location`** - Get the last known location of a device
+- **`addigy-cli mdm device lock`** - Lock a device
+- **`addigy-cli mdm device lost-mode-disable`** - Turn off Lost Mode on an iPhone or iPad
+- **`addigy-cli mdm device lost-mode-enable`** - Turn on Lost Mode on an iPhone or iPad
+- **`addigy-cli mdm device lost-mode-play-sound`** - Play the Lost Mode sound on a device
+- **`addigy-cli mdm device refresh-users`** - Refresh the user list of a Mac or Shared iPad
+- **`addigy-cli mdm device remote-desktop-disable`** - Turn off Remote Desktop on a Mac
+- **`addigy-cli mdm device remote-desktop-enable`** - Turn on Remote Desktop on a Mac
+- **`addigy-cli mdm device request-location`** - Ask a device to report its location
+- **`addigy-cli mdm device rotate-filevault-key`** - Rotate the FileVault recovery key of a Mac
+- **`addigy-cli mdm device shutdown`** - Shutdown MDM device
+- **`addigy-cli mdm device unlock-user`** - Unlock a user account on a Mac
+
+**`mdm profiles`**
+
+- **`addigy-cli mdm profiles update-payloads`** - Update an MDM configuration profile
+
+**`mdm settings`**
+
+- **`addigy-cli mdm settings app-analytics`** - Turn app analytics sharing on or off
+- **`addigy-cli mdm settings bluetooth`** - Turn Bluetooth on or off
+- **`addigy-cli mdm settings data-roaming`** - Turn data roaming on or off
+- **`addigy-cli mdm settings device-name`** - Rename a device
+- **`addigy-cli mdm settings diagnostic-submission`** - Turn diagnostic submission on or off
+- **`addigy-cli mdm settings personal-hotspot`** - Turn Personal Hotspot on or off
+- **`addigy-cli mdm settings voice-roaming`** - Turn voice roaming on or off
+- **`addigy-cli mdm settings wallpaper`** - Set the wallpaper of a device
+
+**`o ddm`**
+
+- **`addigy-cli o ddm device-statuses <organization_id>`** - Get the DDM status reports of devices
+
+**`o ddm-updates`**
+
+- **`addigy-cli o ddm-updates effective-setting <organization_id>`** - Get the software update setting that applies to a device
+- **`addigy-cli o ddm-updates pending-updates <organization_id>`** - Get the pending DDM software updates of devices
+
+**`o devices`**
+
+- **`addigy-cli o devices assign <organization_id>`** - Assign devices to policies
+- **`addigy-cli o devices close-ticket`** - Close a device's ticket
+- **`addigy-cli o devices delete`** - Remove a device from Addigy
+- **`addigy-cli o devices managed-users <organization_id> <agent_id>`** - List the managed admin accounts of a Mac
+- **`addigy-cli o devices policy-assignments <organization_id> <agent_id>`** - List the policies of a device
+- **`addigy-cli o devices reveal-managed-user-password <organization_id> <agent_id> <account_name>`** - Reveals the managed admin password associated with a specific device
+- **`addigy-cli o devices rotate-managed-user-password <organization_id> <agent_id>`** - Rotate the password of a managed admin account
+- **`addigy-cli o devices tickets <organization_id> <agent_id>`** - List a device's tickets
+- **`addigy-cli o devices unassign <organization_id>`** - Unassign devices from policies
+
+**`o end-users`**
+
+- **`addigy-cli o end-users assign-device <organization_id>`** - Assign a device to an end user
+- **`addigy-cli o end-users device-imports <organization_id>`** - List end user device imports
+- **`addigy-cli o end-users devices <organization_id>`** - Search end user device assignments
+- **`addigy-cli o end-users get <organization_id> <end_user_id>`** - Get an end user
+- **`addigy-cli o end-users groups <organization_id>`** - Search end user groups
+- **`addigy-cli o end-users query <organization_id>`** - Search end users
+- **`addigy-cli o end-users unassign-devices <organization_id>`** - Unassign devices from an end user
+
+**`o end-users scim`**
+
+- **`addigy-cli o end-users scim delete <organization_id>`** - Delete SCIM integrations
+- **`addigy-cli o end-users scim disable-all`** - Remove all SCIM integrations
+- **`addigy-cli o end-users scim enable <organization_id>`** - Enable SCIM integration to manage end users
+- **`addigy-cli o end-users scim get <organization_id>`** - Get SCIM credentials
+- **`addigy-cli o end-users scim query <organization_id>`** - Query SCIM credentials
+- **`addigy-cli o end-users scim rename <organization_id>`** - Rename a SCIM integration
+- **`addigy-cli o end-users scim rotate-token <organization_id>`** - Rotate SCIM token
+
+**`o facts`**
+
+- **`addigy-cli o facts custom-usage <organization_id> <id>`** - Get where a custom fact is used
+- **`addigy-cli o facts get-custom <organization_id> <id>`** - Get a custom fact
+- **`addigy-cli o facts list <organization_id>`** - List available device facts
+
+**`o files`**
+
+- **`addigy-cli o files delete`** - Delete an uploaded file
+
+**`o integrations autotask`**
+
+- **`addigy-cli o integrations autotask account <organization_id> <account_id>`** - Get one Autotask account
+- **`addigy-cli o integrations autotask accounts <organization_id>`** - Find Autotask accounts
+
+**`o integrations connectwise`**
+
+- **`addigy-cli o integrations connectwise account <organization_id> <account_id>`** - Get one ConnectWise account
+- **`addigy-cli o integrations connectwise accounts <organization_id>`** - Find ConnectWise accounts
+
+**`o integrations sentinelone`**
+
+- **`addigy-cli o integrations sentinelone account <organization_id>`** - Get the SentinelOne account and licenses
+- **`addigy-cli o integrations sentinelone activities <organization_id>`** - List the SentinelOne activity log
+- **`addigy-cli o integrations sentinelone alerts <organization_id>`** - List SentinelOne alerts
+- **`addigy-cli o integrations sentinelone cves <organization_id>`** - List the CVEs of vulnerable applications
+- **`addigy-cli o integrations sentinelone scan`** - Start a SentinelOne vulnerability scan
+- **`addigy-cli o integrations sentinelone sites <organization_id>`** - List the SentinelOne sites
+- **`addigy-cli o integrations sentinelone status <organization_id>`** - Check whether the SentinelOne integration is enabled
+- **`addigy-cli o integrations sentinelone threat-notes <organization_id> <threat_id>`** - List the notes of a SentinelOne threat
+- **`addigy-cli o integrations sentinelone threats <organization_id>`** - List SentinelOne threats
+- **`addigy-cli o integrations sentinelone vulnerable-apps <organization_id>`** - List the vulnerable applications that SentinelOne found
+- **`addigy-cli o integrations sentinelone vulnerable-endpoints <organization_id>`** - List the devices that have a vulnerable application
+
+**`o os-users`**
+
+- **`addigy-cli o os-users delete`** - Delete an OS user
+
+**`o policies`**
+
+- **`addigy-cli o policies assign-os-user`** - Assign an OS user to a policy
+- **`addigy-cli o policies assign-smart-software`** - Assign a Smart Software version to a policy
+- **`addigy-cli o policies rules <organization_id>`** - List all automatic policy assignment rules
+- **`addigy-cli o policies unassign-os-user`** - Unassign an OS user from a policy
+- **`addigy-cli o policies unassign-smart-software`** - Unassign a Smart Software version from a policy
+
+**`o policies prebuilt-apps`**
+
+- **`addigy-cli o policies prebuilt-apps create <organization_id>`** - Add a Prebuilt App to a policy
+- **`addigy-cli o policies prebuilt-apps delete`** - Remove a Prebuilt App from a policy
+- **`addigy-cli o policies prebuilt-apps get <organization_id> <id>`** - Get one Prebuilt App configuration
+- **`addigy-cli o policies prebuilt-apps update <organization_id> <id>`** - Update a Prebuilt App configuration
+
+**`o scripts`**
+
+- **`addigy-cli o scripts create <organization_id>`** - Create saved scripts in the script library
+- **`addigy-cli o scripts update <organization_id>`** - Update a saved script in the script library
+
+**`o smart-software`**
+
+- **`addigy-cli o smart-software create <organization_id>`** - Create a Smart Software item
+- **`addigy-cli o smart-software delete`** - Delete one Smart Software version
+- **`addigy-cli o smart-software get <organization_id> <id>`** - Get one Smart Software version
+- **`addigy-cli o smart-software new-version <organization_id> <id>`** - Create a new version of a Smart Software item
+
+**`o temp-admins`**
+
+- **`addigy-cli o temp-admins cancel`** - Cancel a TempAdmin session for a Mac user
+- **`addigy-cli o temp-admins schedule <organization_id> <agent_id> <account_name>`** - Schedule temporary admin rights for a Mac user
+
+**`o tickets`**
+
+- **`addigy-cli o tickets add-note <organization_id> <ticket_id>`** - Add a note to a ticket
+- **`addigy-cli o tickets notes <organization_id> <ticket_id>`** - List the notes on a ticket
+
+**`o webhooks`**
+
+- **`addigy-cli o webhooks clear-schedule <organization_id>`** - Clear the queued events of a webhook
+
+**`oa alerts stats`**
+
+- **`addigy-cli oa alerts stats levels`** - Count received alerts by level
+- **`addigy-cli oa alerts stats names`** - Count received alerts per monitoring item
+- **`addigy-cli oa alerts stats remediations`** - Count received alerts by remediation result
+- **`addigy-cli oa alerts stats statuses`** - Count received alerts by status
+- **`addigy-cli oa alerts stats users`** - Count resolved alerts per user
+
+**`oa community facts`**
+
+- **`addigy-cli oa community facts featured`** - List featured Addigy Community facts
+- **`addigy-cli oa community facts get <id>`** - Get one Addigy Community fact
+- **`addigy-cli oa community facts query`** - Search Addigy Community facts
+
+**`oa community scripts`**
+
+- **`addigy-cli oa community scripts featured`** - List featured Addigy Community scripts
+- **`addigy-cli oa community scripts get <id>`** - Get one Addigy Community script
+- **`addigy-cli oa community scripts query`** - Search Addigy Community scripts
+
+**`oa exports`**
+
+- **`addigy-cli oa exports download <source_id>`** - Export the data of a source
+- **`addigy-cli oa exports sources`** - Get the data sources available for export
+
+**`oa files`**
+
+- **`addigy-cli oa files get <file_id>`** - Get one uploaded file by ID
+
+**`oa installed-apps`**
+
+- **`addigy-cli oa installed-apps query`** - List installed applications reported by the Addigy agent
+
+**`oa integrations entra-ca`**
+
+- **`addigy-cli oa integrations entra-ca accounts-status`** - Check if the Microsoft Conditional Access connections are enabled
+
+**`oa policies`**
+
+- **`addigy-cli oa policies prebuilt-apps-query`** - List the catalog apps assigned to policies
+
+**`oa smart-software`**
+
+- **`addigy-cli oa smart-software query`** - List or find Smart Software items
+
+**`prebuilt-apps cves`**
+
+- **`addigy-cli prebuilt-apps cves devices <cve_id>`** - Get the devices affected by a CVE
+- **`addigy-cli prebuilt-apps cves exclude`** - Exclude a device from a CVE
+- **`addigy-cli prebuilt-apps cves patch-report <cve_id>`** - Get the patch report for a CVE
+- **`addigy-cli prebuilt-apps cves remove-exclusion`** - Remove a device's CVE exclusion
+- **`addigy-cli prebuilt-apps cves summary`** - Get a CVE summary for prebuilt apps
+- **`addigy-cli prebuilt-apps cves table`** - Get CVEs affecting prebuilt apps
+
+**`self-service-configurations`**
+
+- **`addigy-cli self-service-configurations update`** - Update a Self Service configuration
+
+**`system-updates`**
+
+- **`addigy-cli system-updates catalog`** - Get all OS updates in the Apple catalog
+- **`addigy-cli system-updates device-updates`** - Get the OS updates Apple offers a device
+- **`addigy-cli system-updates installed-ddm`** - Get the OS updates a device installed through DDM
+
 
 ## Output Formats
 
@@ -466,16 +705,18 @@ Environment variables:
 - **HTTP 429 on every call** — Rate-limit lockout. Addigy locks API keys for 24 hours when the 1,000-req/10s budget is exceeded. Any live command will surface the `429` (exit code 7); wait for the lockout to clear before retrying.
 - **`auth status` returns 401** — Token missing or revoked. Regenerate at https://app.addigy.com/integrations and `export ADDIGY_DOCUMENTATION_API_KEY=...`.
 - **`compliance` returns empty against a known noncompliant fleet** — Mirror is stale. Run `addigy-cli sync --since 24h` to refresh policies, rules, and device facts; `compliance` reads only the local mirror.
-- **`rollout` shows zero devices for a Smart Software item that is clearly deployed** — Smart Software has no list endpoint in the Addigy v2 API, so its install state is not mirrored. See Known limitations below.
+- **`rollout` shows zero devices for a Smart Software item that is clearly deployed** — `sync` mirrors Smart Software items but not their per-device install state. See Known limitations below.
 
 ---
 
 ## Known limitations
 
-- **The mirror does not include devices, policies, or Smart Software.** The Addigy v2 API exposes devices through a query endpoint (`POST /devices`) rather than a flat list, policies are organization-scoped, and Smart Software has no list endpoint at all. `sync` therefore hydrates only the resources with bulk list endpoints (facts, MDM profiles/definitions, monitoring alerts, OmniAgent benchmarks and compliance rules, static fields, system updates). Compound commands that read device/policy data (`compliance`, `devices stale`, `fleet-summary`, `policy-coverage`, `rollout`) will return empty against a mirror that has no device rows.
+- **The mirror has gaps.** `sync` pages the search endpoints for devices, policies, Smart Software and the other resources above, but it does not mirror Smart Software install state per device (so `rollout` is incomplete), reads only one page of monitoring alerts, and never deletes rows that were removed upstream. Run `sync --full` to rebuild from scratch.
 - **A few resources sync with zero stored rows.** `device-script-assignments`, `mdm-configurations-definitions`, and `oa` reports emit a `sync_anomaly` event because their payloads have no extractable primary key; they are surfaced as warnings rather than failing the run.
 - **Output-format flags are limited on scalar-array payloads.** Endpoints that return an array of plain strings (e.g. `configuration`) render as JSON under `--csv`/`--plain`, and `--quiet` produces no output. Use `--json` for these. `--select`/`--compact` apply only to object-array responses.
-- **One upstream endpoint is currently broken server-side** (the CLI builds the request correctly): `oa create-prebuiltapps` (`POST /oa/prebuilt-apps/configurations/query`) returns HTTP 404 (route absent). This is an Addigy API issue, not a CLI defect.
+- **Some generated commands call endpoints Addigy has since removed.** For example `oa create-prebuiltapps` (`POST /oa/prebuilt-apps/configurations/query`) returns HTTP 404; use `oa policies prebuilt-apps-query` instead. Running bare `addigy-cli o` sends a POST to the removed Azure CA expand-request endpoint. The full list, with replacements, is in [`docs/endpoint-gap-closure-2026-12-16.md`](docs/endpoint-gap-closure-2026-12-16.md).
+- **File uploads are not supported.** The client sends JSON only, so the two multipart endpoints (custom MDM profile upload and end-user device CSV import) have no command. Use the Addigy console for those.
+- **The commands added from the live spec are not yet verified against a live tenant.** They are covered by the mock-server smoke test and `--dry-run`; report anything that behaves differently against the real API.
 - **Billing endpoints are not wrapped.** The `/o/{org}/billing/*` API surface (account, cards, invoices, contact) is deliberately excluded from this CLI.
 
 ## License
